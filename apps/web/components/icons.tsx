@@ -1,0 +1,295 @@
+import type { ReactNode, SVGProps } from "react";
+
+/**
+ * Phase 16.1 — inline SVG icons (emoji ki jagah).
+ *
+ * Sab icons 24×24 grid par hain, `currentColor` se rang lete hain (theme ke saath
+ * chalte hain) aur screen reader ke liye chhupe hue hain (`aria-hidden`) — matlab
+ * har icon ke saath asli label text hota hai, sirf icon par nahi.
+ *
+ * Naam ka matlab hi icon hai: `box` = stock, `megaphone` = campaigns,
+ * `rotate-ccw` = refunds, `ban` = 86 (kuch nahi bacha) wagaira.
+ */
+
+const PATHS: Record<string, ReactNode> = {
+  home: (
+    <>
+      <path d="M3 10.8 12 3l9 7.8" />
+      <path d="M5 9.6V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.6" />
+    </>
+  ),
+  "bar-chart": (
+    <>
+      <path d="M4 20V11" />
+      <path d="M10 20V4" />
+      <path d="M16 20v-6" />
+      <path d="M2.5 20h19" />
+    </>
+  ),
+  moon: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />,
+  utensils: (
+    <>
+      <path d="M3.2 2.5v6.2a2.4 2.4 0 0 0 2.4 2.4h1.6a2.4 2.4 0 0 0 2.4-2.4V2.5" />
+      <path d="M6.4 2.5v19" />
+      <path d="M20.8 14.6V2.5a4.6 4.6 0 0 0-4.6 4.6v6.3a2.2 2.2 0 0 0 2.2 2.2h2.4z" />
+      <path d="M20.8 14.6v6.9" />
+    </>
+  ),
+  box: (
+    <>
+      <path d="M21 8.2v7.6a1 1 0 0 1-.5.9l-8 4.4a1 1 0 0 1-1 0l-8-4.4a1 1 0 0 1-.5-.9V8.2a1 1 0 0 1 .5-.9l8-4.4a1 1 0 0 1 1 0l8 4.4a1 1 0 0 1 .5.9z" />
+      <path d="M3.3 7.6 12 12.1l8.7-4.5" />
+      <path d="M12 12.1V21" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M12 6.6C10 5.1 7.5 4.4 4 4.4v13.2c3.5 0 6 .7 8 2.2 2-1.5 4.5-2.2 8-2.2V4.4c-3.5 0-6 .7-8 2.2z" />
+      <path d="M12 6.6v13.2" />
+    </>
+  ),
+  users: (
+    <>
+      <path d="M16 21v-1.8a4 4 0 0 0-4-4H6.5a4 4 0 0 0-4 4V21" />
+      <circle cx="9.2" cy="7.4" r="3.9" />
+      <path d="M22 21v-1.8a4 4 0 0 0-3-3.85" />
+      <path d="M16.2 3.3a3.9 3.9 0 0 1 0 7.5" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="3" y="8.5" width="18" height="12.5" rx="1.5" />
+      <path d="M3 13.5h18" />
+      <path d="M12 8.5V21" />
+      <path d="M12 8.5c-1.6 0-4.6-.4-4.6-2.6A1.9 1.9 0 0 1 9.3 4c1.6 1.2 2.7 4.5 2.7 4.5z" />
+      <path d="M12 8.5c1.6 0 4.6-.4 4.6-2.6A1.9 1.9 0 0 0 14.7 4C13.1 5.2 12 8.5 12 8.5z" />
+    </>
+  ),
+  megaphone: (
+    <>
+      <path d="M3.2 10.8 20.4 5.4v13.2L3.2 13.2z" />
+      <path d="M3.2 10.8v2.4" />
+      <path d="M11.6 17.6a3 3 0 1 1-5.7-1.5" />
+      <path d="M20.4 9.4v5.2" />
+    </>
+  ),
+  wallet: (
+    <>
+      <path d="M3 7.8h18v10.7A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z" />
+      <path d="M3 7.8 6.6 3.4h10.8L21 7.8" />
+      <circle cx="16.2" cy="13.6" r="1.2" />
+    </>
+  ),
+  banknote: (
+    <>
+      <rect x="2.2" y="6" width="19.6" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.2" />
+      <path d="M6.2 12h.01" />
+      <path d="M17.8 12h.01" />
+    </>
+  ),
+  "trending-up": (
+    <>
+      <path d="M22 7 13.5 15.5 8.5 10.5 2 17" />
+      <path d="M16.5 7H22v5.5" />
+    </>
+  ),
+  receipt: (
+    <>
+      <path d="M6 2.6h12a1 1 0 0 1 1 1V21l-3-2-2 2-2-2-2 2-3-2V3.6a1 1 0 0 1 1-1z" />
+      <path d="M9 7.2h6" />
+      <path d="M9 11h6" />
+      <path d="M9 14.8h3.5" />
+    </>
+  ),
+  "rotate-ccw": (
+    <>
+      <path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1" />
+      <path d="M3 4.6V10h5.4" />
+    </>
+  ),
+  tag: (
+    <>
+      <path d="M20.6 13.3l-7.3 7.3a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4.6A1.6 1.6 0 0 1 4.6 3H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.5z" />
+      <circle cx="7.6" cy="7.6" r="1.3" />
+    </>
+  ),
+  building: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M5.5 21V5.6A1.6 1.6 0 0 1 7.1 4h6.3a1.6 1.6 0 0 1 1.6 1.6V21" />
+      <path d="M15 10.5h3.4A1.6 1.6 0 0 1 20 12.1V21" />
+      <path d="M8.5 8h3.5" />
+      <path d="M8.5 12h3.5" />
+      <path d="M8.5 16h3.5" />
+    </>
+  ),
+  "id-badge": (
+    <>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <circle cx="12" cy="10" r="2.6" />
+      <path d="M8.3 17.6a3.8 3.8 0 0 1 7.4 0" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M18 8.6a6 6 0 1 0-12 0c0 6.4-2.4 8.4-2.4 8.4h16.8S18 15 18 8.6z" />
+      <path d="M13.7 20.5a2 2 0 0 1-3.4 0" />
+    </>
+  ),
+  qr: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.2" />
+      <rect x="14" y="3" width="7" height="7" rx="1.2" />
+      <rect x="3" y="14" width="7" height="7" rx="1.2" />
+      <path d="M14 14h3v3h-3z" />
+      <path d="M20.5 14v.01" />
+      <path d="M20.5 17.5v3.5" />
+      <path d="M17.5 20.5h-3" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <rect x="5" y="4.2" width="14" height="16.8" rx="2" />
+      <path d="M9.2 4.2V3.2h5.6v1" />
+      <path d="M8.6 9h6.8" />
+      <path d="M8.6 13h6.8" />
+      <path d="M8.6 17h4" />
+    </>
+  ),
+  upload: (
+    <>
+      <path d="M12 16.5V4" />
+      <path d="M7 9l5-5 5 5" />
+      <path d="M4 20h16" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v12.5" />
+      <path d="M7 11.5l5 5 5-5" />
+      <path d="M4 20h16" />
+    </>
+  ),
+  sliders: (
+    <>
+      <path d="M3.5 7.5h9.5" />
+      <path d="M17.5 7.5h3" />
+      <circle cx="15" cy="7.5" r="2.2" />
+      <path d="M3.5 16.5h4" />
+      <path d="M12 16.5h8.5" />
+      <circle cx="9.5" cy="16.5" r="2.2" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 21a9 9 0 1 1 0-18c4.6 0 8 3 8 6.4 0 2.2-1.8 3.6-4 3.6h-1.4a1.8 1.8 0 0 0-1.3 3.05A1.8 1.8 0 0 1 12 21z" />
+      <circle cx="8.4" cy="9.4" r="1.1" />
+      <circle cx="12" cy="7.4" r="1.1" />
+      <circle cx="15.6" cy="9.4" r="1.1" />
+    </>
+  ),
+  "alert-triangle": (
+    <>
+      <path d="M10.3 4 2.7 17.1a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z" />
+      <path d="M12 9.2v3.9" />
+      <path d="M12 16.6h.01" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.2" />
+      <path d="M12 7.8h.01" />
+    </>
+  ),
+  "check-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.4 12.4l2.6 2.6 4.6-5.2" />
+    </>
+  ),
+  "plus-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8.2v7.6" />
+      <path d="M8.2 12h7.6" />
+    </>
+  ),
+  ban: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M5.6 5.6l12.8 12.8" />
+    </>
+  ),
+  flame: (
+    <path d="M12 21.5c3.9 0 6.8-2.6 6.8-6.2 0-3.9-2.5-6-4-8.3-.5 1.7-1.6 2.7-2.4 3.1-.3-1.4-.9-3.2-2.3-5-1.6 2.3-4.9 4.8-4.9 10.2 0 3.6 2.9 6.2 6.8 6.2z" />
+  ),
+  menu: (
+    <>
+      <path d="M3.5 6.5h17" />
+      <path d="M3.5 12h17" />
+      <path d="M3.5 17.5h17" />
+    </>
+  ),
+  "log-out": (
+    <>
+      <path d="M15 4.5h3.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H15" />
+      <path d="M10 8l-4 4 4 4" />
+      <path d="M6 12h9" />
+    </>
+  ),
+  "chevron-right": <path d="M9.5 6l6 6-6 6" />,
+  "arrow-up": (
+    <>
+      <path d="M12 19V5" />
+      <path d="M6 11l6-6 6 6" />
+    </>
+  ),
+  "arrow-down": (
+    <>
+      <path d="M12 5v14" />
+      <path d="M6 13l6 6 6-6" />
+    </>
+  ),
+  x: (
+    <>
+      <path d="M6 6l12 12" />
+      <path d="M18 6L6 18" />
+    </>
+  ),
+  check: <path d="M20 6.6 9.6 17 4 11.4" />,
+};
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({
+  name,
+  className = "size-4",
+  strokeWidth = 1.7,
+  ...rest
+}: { name: IconName; className?: string; strokeWidth?: number } & Omit<SVGProps<SVGSVGElement>, "name">) {
+  const path = PATHS[name];
+  if (!path) return null;
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={`inline-block shrink-0 ${className}`}
+      {...rest}
+    >
+      {path}
+    </svg>
+  );
+}
+
+export function iconExists(name: string): name is IconName {
+  return name in PATHS;
+}

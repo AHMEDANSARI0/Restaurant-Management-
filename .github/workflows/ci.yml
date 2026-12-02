@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --audit-level=high || true
+
+  security:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Supabase stubs + migrations
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f tests/security/setup.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/migrations/0001_foundation.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/migrations/0002_seed.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/migrations/0003_menu_tax.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/migrations/0004_orders.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/migrations/0005_seed_menu.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/migrations/0006_kds.sql
+      - name: Tenant isolation matrix
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/security/rls.sql
+      - name: Order + numbering invariants
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/security/orders.sql
+      - name: Kitchen + 86 invariants
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/security/kds.sql
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - name: Build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: build-time-placeholder
+          SUPABASE_SERVICE_ROLE_KEY: build-time-placeholder
+          SESSION_SECRET: build-time-placeholder-32-chars-long
+        run: npm run build

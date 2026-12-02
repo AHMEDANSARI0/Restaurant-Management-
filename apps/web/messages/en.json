@@ -1,0 +1,62 @@
+{
+  "app": {
+    "name": "Restaurant SaaS",
+    "tagline": "Complete restaurant management"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "theme": "Theme",
+    "staff": "Staff",
+    "platform": "Platform",
+    "logout": "Logout",
+    "menu": "Menu"
+  },
+  "auth": {
+    "login": "Login",
+    "email": "Email",
+    "password": "Password",
+    "pinLogin": "Staff PIN Login",
+    "pin": "PIN",
+    "selectStaff": "Select staff member",
+    "invalidCredentials": "Invalid credentials",
+    "locked": "Too many failed attempts. Try again later.",
+    "noStaff": "No staff configured for this location.",
+    "rateLimited": "Too many attempts. Try again in a minute.",
+    "unknownTenant": "This address is not linked to a restaurant.",
+    "sessionRequired": "Sign in to a register with your PIN first."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "publish": "Publish",
+    "rollback": "Rollback",
+    "draft": "Draft",
+    "published": "Published",
+    "active": "Active",
+    "suspended": "Suspended",
+    "activate": "Activate",
+    "suspend": "Suspend"
+  },
+  "pos": {
+    "title": "Point of Sale",
+    "endShift": "End shift",
+    "cart": "Cart",
+    "empty": "No items yet",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "service": "Service",
+    "rounding": "Rounding",
+    "total": "Total",
+    "send": "Send to kitchen",
+    "queueOffline": "Queue offline order",
+    "saving": "Saving…",
+    "online": "Online",
+    "offline": "Offline",
+    "queued": "{count} queued",
+    "addToCart": "Add to cart",
+    "cancel": "Cancel",
+    "unavailable": "Out of stock",
+    "kitchen": "Kitchen"
+  }
+}

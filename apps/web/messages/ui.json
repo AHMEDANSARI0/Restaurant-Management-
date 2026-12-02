@@ -1,0 +1,2598 @@
+{
+  "Kharcha save ho gaya.": {
+    "en": "Expense saved.",
+    "ur": "خرچہ محفوظ ہو گیا۔"
+  },
+  "Entry void ho gayi — hisaab se nikal gayi, record bacha hua hai.": {
+    "en": "Entry voided — removed from the accounts, record kept.",
+    "ur": "انٹری وائیڈ ہو گئی — حساب سے نکل گئی، ریکارڈ موجود ہے۔"
+  },
+  "Tenant resolve nahi hua.": {
+    "en": "Could not resolve this restaurant.",
+    "ur": "ریسٹورنٹ کی شناخت نہیں ہو سکی۔"
+  },
+  "Form ki values theek nahi thin.": {
+    "en": "Some form values are not valid.",
+    "ur": "فارم کی کچھ قدریں درست نہیں ہیں۔"
+  },
+  "Form ki values theek nahi hain.": {
+    "en": "Some form values are not valid.",
+    "ur": "فارم کی کچھ قدریں درست نہیں ہیں۔"
+  },
+  "Category theek chunein.": {
+    "en": "Pick a valid category.",
+    "ur": "درست کیٹیگری منتخب کریں۔"
+  },
+  "Amount positive number mein likhein (jaise 1250.50).": {
+    "en": "Enter the amount as a positive number (e.g. 1250.50).",
+    "ur": "رقم مثبت عدد میں لکھیں (مثلاً 1250.50)۔"
+  },
+  "Aane wali tareekh ki entry nahi ho sakti.": {
+    "en": "A future date cannot be used.",
+    "ur": "آنے والی تاریخ کی انٹری نہیں ہو سکتی۔"
+  },
+  "Kharcha save nahi hua.": {
+    "en": "Expense could not be saved.",
+    "ur": "خرچہ محفوظ نہیں ہو سکا۔"
+  },
+  "Void ke liye wajah likhna zaroori hai (3 harf se zyada).": {
+    "en": "A reason is required to void (more than 3 characters).",
+    "ur": "وائیڈ کرنے کے لیے وجہ لکھنا ضروری ہے (3 حروف سے زیادہ)۔"
+  },
+  "Ye entry nahi mili.": {
+    "en": "This entry could not be found.",
+    "ur": "یہ انٹری نہیں ملی۔"
+  },
+  "Void nahi ho saka.": {
+    "en": "Could not void this entry.",
+    "ur": "وائیڈ نہیں ہو سکا۔"
+  },
+  "Kuch ghalat hua.": {
+    "en": "Something went wrong.",
+    "ur": "کچھ غلط ہو گیا۔"
+  },
+  "Kuch ghalat ho gaya.": {
+    "en": "Something went wrong.",
+    "ur": "کچھ غلط ہو گیا۔"
+  },
+  "Kis se diya?": {
+    "en": "Paid from",
+    "ur": "کہاں سے دیا؟"
+  },
+  "Kisko diya (optional)": {
+    "en": "Paid to (optional)",
+    "ur": "کس کو دیا (اختیاری)"
+  },
+  "November ka bill": {
+    "en": "November bill",
+    "ur": "نومبر کا بل"
+  },
+  "Kharcha save karein": {
+    "en": "Save expense",
+    "ur": "خرچہ محفوظ کریں"
+  },
+  "Is period mein koi kharcha nahi likha gaya.": {
+    "en": "No expenses recorded for this period.",
+    "ur": "اس عرصے میں کوئی خرچہ درج نہیں ہوا۔"
+  },
+  "Diya": {
+    "en": "Paid from",
+    "ur": "ادائیگی"
+  },
+  "Aaj": {
+    "en": "Today",
+    "ur": "آج"
+  },
+  "Is period mein koi kharcha nahi.": {
+    "en": "No expenses in this period.",
+    "ur": "اس عرصے میں کوئی خرچہ نہیں۔"
+  },
+  "Is period mein tax wali koi sale nahi.": {
+    "en": "No taxable sales in this period.",
+    "ur": "اس عرصے میں ٹیکس والی کوئی فروخت نہیں۔"
+  },
+  "Tax sarkar ka paisa hai — profit mein nahi ginte.": {
+    "en": "Tax belongs to the government — it is not counted as profit.",
+    "ur": "ٹیکس حکومت کا پیسہ ہے — منافع میں شمار نہیں ہوتا۔"
+  },
+  "Roz ka hisaab": {
+    "en": "Day-by-day",
+    "ur": "روز کا حساب"
+  },
+  "Stock receive ho gaya.": {
+    "en": "Stock received.",
+    "ur": "اسٹاک موصول ہو گیا۔"
+  },
+  "Wastage record ho gaya.": {
+    "en": "Wastage recorded.",
+    "ur": "ضیاع درج ہو گیا۔"
+  },
+  "Adjustment save ho gaya.": {
+    "en": "Adjustment saved.",
+    "ur": "ایڈجسٹمنٹ محفوظ ہو گئی۔"
+  },
+  "Stock count finalize ho gaya — farq ledger mein likh diya.": {
+    "en": "Stock count finalised — the difference is in the ledger.",
+    "ur": "اسٹاک گنتی مکمل — فرق لیجر میں درج ہو گیا۔"
+  },
+  "Quantity positive number mein likhein (jaise 2.5).": {
+    "en": "Enter the quantity as a positive number (e.g. 2.5).",
+    "ur": "مقدار مثبت عدد میں لکھیں (مثلاً 2.5)۔"
+  },
+  "Cost Rs per kg/L mein likhein (jaise 700).": {
+    "en": "Enter the cost in Rs per kg/L (e.g. 700).",
+    "ur": "لاگت روپے فی کلو/لیٹر میں لکھیں (مثلاً 700)۔"
+  },
+  "Stock movement save nahi hua.": {
+    "en": "Stock movement could not be saved.",
+    "ur": "اسٹاک موومنٹ محفوظ نہیں ہوئی۔"
+  },
+  "Count ki koi value theek nahi thi.": {
+    "en": "None of the count values were valid.",
+    "ur": "گنتی کی کوئی قدر درست نہیں تھی۔"
+  },
+  "Kam az kam ek ingredient ka count likhein.": {
+    "en": "Enter a count for at least one ingredient.",
+    "ur": "کم از کم ایک اجزاء کی گنتی لکھیں۔"
+  },
+  "Stock count save nahi hua.": {
+    "en": "Stock count could not be saved.",
+    "ur": "اسٹاک گنتی محفوظ نہیں ہوئی۔"
+  },
+  "Count shuru karein": {
+    "en": "Start a count",
+    "ur": "گنتی شروع کریں"
+  },
+  "count ka note (optional)": {
+    "en": "count note (optional)",
+    "ur": "گنتی کا نوٹ (اختیاری)"
+  },
+  "Abhi koi movement nahi.": {
+    "en": "No movements yet.",
+    "ur": "ابھی کوئی موومنٹ نہیں۔"
+  },
+  "Customer save ho gaya.": {
+    "en": "Customer saved.",
+    "ur": "کسٹمر محفوظ ہو گیا۔"
+  },
+  "Voucher ban gaya": {
+    "en": "Voucher created",
+    "ur": "واؤچر بن گیا"
+  },
+  "Points ki value theek likhein (0 nahi).": {
+    "en": "Enter a valid points value (not 0).",
+    "ur": "پوائنٹس کی قدر درست لکھیں (0 نہیں)۔"
+  },
+  "Itne points redeem nahi ho sakte — minimum se kam hain.": {
+    "en": "That many points cannot be redeemed — below the minimum.",
+    "ur": "اتنے پوائنٹس ریڈیم نہیں ہو سکتے — کم از کم حد سے کم ہیں۔"
+  },
+  "Redeem nahi hua (points kam hain?).": {
+    "en": "Redemption failed (not enough points?).",
+    "ur": "ریڈیم نہیں ہوا (پوائنٹس کم ہیں؟)۔"
+  },
+  "Points adjust nahi hue — balance zero se neeche nahi ja sakta.": {
+    "en": "Points were not adjusted — the balance cannot go below zero.",
+    "ur": "پوائنٹس ایڈجسٹ نہیں ہوئے — بیلنس صفر سے کم نہیں ہو سکتا۔"
+  },
+  "Customer save nahi hua.": {
+    "en": "Customer could not be saved.",
+    "ur": "کسٹمر محفوظ نہیں ہو گیا۔"
+  },
+  "Order se mila": {
+    "en": "Earned from order",
+    "ur": "آرڈر سے ملا"
+  },
+  "Save ho gaya.": {
+    "en": "Saved.",
+    "ur": "محفوظ ہو گیا۔"
+  },
+  "— POS par discount code ki jagah ye code lagayein.": {
+    "en": "— Use this code as the discount code in POS.",
+    "ur": "— POS پر ڈسکاؤنٹ کوڈ کی جگہ یہی کوڈ لگائیں۔"
+  },
+  "Tags (comma se alag)": {
+    "en": "Tags (comma separated)",
+    "ur": "ٹیگز (کوما سے الگ)"
+  },
+  "Save karein": {
+    "en": "Save",
+    "ur": "محفوظ کریں"
+  },
+  "Abhi koi entry nahi.": {
+    "en": "No entries yet.",
+    "ur": "ابھی کوئی انٹری نہیں۔"
+  },
+  "Abhi koi order nahi.": {
+    "en": "No orders yet.",
+    "ur": "ابھی کوئی آرڈر نہیں۔"
+  },
+  "Abhi koi voucher nahi — points redeem karke banayein.": {
+    "en": "No vouchers yet — create one by redeeming points.",
+    "ur": "ابھی کوئی واؤچر نہیں — پوائنٹس ریڈیم کر کے بنائیں۔"
+  },
+  "Tenant subdomain se kholna zaroori hai (e.g. demo.localhost:3000).": {
+    "en": "Open this page from the restaurant subdomain (e.g. demo.localhost:3000).",
+    "ur": "یہ صفحہ ریسٹورنٹ کے سب ڈومین سے کھولیں (مثلاً demo.localhost:3000)۔"
+  },
+  "Refund paid amount se zyada nahi ho sakta.": {
+    "en": "A refund cannot exceed the paid amount.",
+    "ur": "رقم واپسی ادا شدہ رقم سے زیادہ نہیں ہو سکتی۔"
+  },
+  "Voided order par refund nahi ho sakta.": {
+    "en": "A voided order cannot be refunded.",
+    "ur": "وائیڈ شدہ آرڈر پر رقم واپس نہیں ہو سکتی۔"
+  },
+  "Refund save nahi hua. Dobara try karein.": {
+    "en": "Refund could not be saved. Please try again.",
+    "ur": "رقم واپسی محفوظ نہیں ہوئی۔ دوبارہ کوشش کریں۔"
+  },
+  "Ye refund pehle hi void ho chuka hai.": {
+    "en": "This refund is already voided.",
+    "ur": "یہ رقم واپسی پہلے ہی وائیڈ ہو چکی ہے۔"
+  },
+  "Refund void nahi hua.": {
+    "en": "The refund could not be voided.",
+    "ur": "رقم واپسی وائیڈ نہیں ہوئی۔"
+  },
+  "Voided order — refund nahi ho sakta.": {
+    "en": "Voided order — no refund possible.",
+    "ur": "وائیڈ شدہ آرڈر — رقم واپسی ممکن نہیں۔"
+  },
+  "Poora amount pehle hi refund ho chuka hai.": {
+    "en": "The full amount has already been refunded.",
+    "ur": "پوری رقم پہلے ہی واپس ہو چکی ہے۔"
+  },
+  "Is order ke refunds": {
+    "en": "Refunds for this order",
+    "ur": "اس آرڈر کی رقم واپسی"
+  },
+  "Abhi koi refund nahi.": {
+    "en": "No refunds yet.",
+    "ur": "ابھی کوئی رقم واپسی نہیں۔"
+  },
+  "Abhi tak koi refund nahi hua.": {
+    "en": "No refunds so far.",
+    "ur": "ابھی تک کوئی رقم واپسی نہیں ہوئی۔"
+  },
+  "Ordering ka status change nahi hua.": {
+    "en": "Online ordering status could not be changed.",
+    "ur": "آن لائن آرڈرنگ کا اسٹیٹس تبدیل نہیں ہوا۔"
+  },
+  "Link rotate nahi hua.": {
+    "en": "The link could not be rotated.",
+    "ur": "لنک تبدیل نہیں ہو سکا۔"
+  },
+  "Welcome message save nahi hua.": {
+    "en": "The welcome message could not be saved.",
+    "ur": "خوش آمدید پیغام محفوظ نہیں ہوا۔"
+  },
+  "Link generate nahi ho saka.": {
+    "en": "Could not generate the link.",
+    "ur": "لنک تیار نہیں ہو سکا۔"
+  },
+  "Online ordering band karein": {
+    "en": "Turn online ordering off",
+    "ur": "آن لائن آرڈرنگ بند کریں"
+  },
+  "Online ordering chalu karein": {
+    "en": "Turn online ordering on",
+    "ur": "آن لائن آرڈرنگ چالو کریں"
+  },
+  "Guest ke liye welcome message": {
+    "en": "Welcome message for guests",
+    "ur": "مہمانوں کے لیے خوش آمدید پیغام"
+  },
+  "Table se order karein — khana tayyar hone par bata denge.": {
+    "en": "Order from your table — we will tell you when it is ready.",
+    "ur": "میز سے آرڈر کریں — کھانا تیار ہونے پر بتا دیں گے۔"
+  },
+  "Abhi tak koi QR order nahi aya.": {
+    "en": "No QR orders yet.",
+    "ur": "ابھی تک کوئی QR آرڈر نہیں آیا۔"
+  },
+  "Value sahi nahi (percent 1-100 ya amount > 0).": {
+    "en": "Invalid value (percent 1-100 or amount > 0).",
+    "ur": "قدر درست نہیں (فیصد 1-100 یا رقم > 0)۔"
+  },
+  "Ye code pehle se mojood hai.": {
+    "en": "This code already exists.",
+    "ur": "یہ کوڈ پہلے سے موجود ہے۔"
+  },
+  "Coupon save nahi hua.": {
+    "en": "The coupon could not be saved.",
+    "ur": "کوپن محفوظ نہیں ہوا۔"
+  },
+  "Status change nahi hua.": {
+    "en": "Status could not be changed.",
+    "ur": "اسٹیٹس تبدیل نہیں ہوا۔"
+  },
+  "Naya coupon": {
+    "en": "New coupon",
+    "ur": "نیا کوپن"
+  },
+  "Gold tier ka threshold Silver se bara hona chahiye.": {
+    "en": "The Gold threshold must be greater than Silver.",
+    "ur": "گولڈ کی حد سلور سے زیادہ ہونی چاہیے۔"
+  },
+  "Settings save nahi huin — values check karein.": {
+    "en": "Settings were not saved — check the values.",
+    "ur": "سیٹنگز محفوظ نہیں ہوئیں — قدریں چیک کریں۔"
+  },
+  "1 point ki value (Rs)": {
+    "en": "Value of 1 point (Rs)",
+    "ur": "1 پوائنٹ کی قدر (روپے)"
+  },
+  "Abhi koi customer nahi.": {
+    "en": "No customers yet.",
+    "ur": "ابھی کوئی کسٹمر نہیں۔"
+  },
+  "Abhi koi activity nahi.": {
+    "en": "No activity yet.",
+    "ur": "ابھی کوئی سرگرمی نہیں۔"
+  },
+  "Voucher kaise kaam karta hai": {
+    "en": "How vouchers work",
+    "ur": "واؤچر کیسے کام کرتا ہے"
+  },
+  "3. Code 30 din tak chalta hai; ek dafa use hote hi khatam.": {
+    "en": "3. A code is valid for 30 days and ends after one use.",
+    "ur": "3. کوڈ 30 دن تک چلتا ہے؛ ایک بار استعمال پر ختم ہو جاتا ہے۔"
+  },
+  "Is range mein koi order nahi.": {
+    "en": "No orders in this range.",
+    "ur": "اس عرصے میں کوئی آرڈر نہیں۔"
+  },
+  "Koi payment nahi mili.": {
+    "en": "No payments found.",
+    "ur": "کوئی ادائیگی نہیں ملی۔"
+  },
+  "Data nahi hai.": {
+    "en": "No data available.",
+    "ur": "ڈیٹا موجود نہیں۔"
+  },
+  "Summary load nahi hui.": {
+    "en": "The summary could not be loaded.",
+    "ur": "خلاصہ لوڈ نہیں ہو سکا۔"
+  },
+  "Is din koi payment nahi.": {
+    "en": "No payments on this day.",
+    "ur": "اس دن کوئی ادائیگی نہیں۔"
+  },
+  "Is din koi item nahi bika.": {
+    "en": "Nothing sold on this day.",
+    "ur": "اس دن کوئی آئٹم فروخت نہیں ہوا۔"
+  },
+  "Poora tenant (JSON)": {
+    "en": "Whole restaurant (JSON)",
+    "ur": "پورا ریسٹورنٹ (JSON)"
+  },
+  "Kya milta hai": {
+    "en": "What is included",
+    "ur": "کیا کیا ملتا ہے"
+  },
+  "Naya import": {
+    "en": "New import",
+    "ur": "نئی امپورٹ"
+  },
+  "Abhi koi import nahi hua.": {
+    "en": "No imports yet.",
+    "ur": "ابھی کوئی امپورٹ نہیں ہوئی۔"
+  },
+  "recipe nahi": {
+    "en": "no recipe",
+    "ur": "ریسیپی نہیں"
+  },
+  "Is period mein koi movement nahi.": {
+    "en": "No stock movements in this period.",
+    "ur": "اس عرصے میں کوئی موومنٹ نہیں۔"
+  },
+  "Kuch nahi mila — sab saaf hai.": {
+    "en": "Nothing found — all clear.",
+    "ur": "کچھ نہیں ملا — سب صاف ہے۔"
+  },
+  "Koi menu item nahi mila.": {
+    "en": "No menu items found.",
+    "ur": "کوئی مینو آئٹم نہیں ملا۔"
+  },
+  "Aaj ka munafa": {
+    "en": "Today's profit",
+    "ur": "آج کا منافع"
+  },
+  "Scan karein aur order karein": {
+    "en": "Scan and order",
+    "ur": "اسکین کریں اور آرڈر کریں"
+  },
+  "Online ordering abhi band hai": {
+    "en": "Online ordering is currently off",
+    "ur": "آن لائن آرڈرنگ ابھی بند ہے"
+  },
+  "Ye code mojood nahi.": {
+    "en": "This code does not exist.",
+    "ur": "یہ کوڈ موجود نہیں۔"
+  },
+  "Ye code band kar diya gaya hai.": {
+    "en": "This code has been disabled.",
+    "ur": "یہ کوڈ بند کر دیا گیا ہے۔"
+  },
+  "Ye code abhi shuru nahi hua.": {
+    "en": "This code has not started yet.",
+    "ur": "یہ کوڈ ابھی شروع نہیں ہوا۔"
+  },
+  "Ye code ki date khatam ho chuki hai.": {
+    "en": "This code has expired.",
+    "ur": "اس کوڈ کی تاریخ ختم ہو چکی ہے۔"
+  },
+  "Ye code apni limit tak use ho chuka hai.": {
+    "en": "This code has reached its usage limit.",
+    "ur": "یہ کوڈ اپنی حد تک استعمال ہو چکا ہے۔"
+  },
+  "Is code ke liye order ka amount kam hai.": {
+    "en": "The order amount is too low for this code.",
+    "ur": "اس کوڈ کے لیے آرڈر کی رقم کم ہے۔"
+  },
+  "Is order par ye code koi discount nahi deta.": {
+    "en": "This code gives no discount on this order.",
+    "ur": "اس آرڈر پر یہ کوڈ کوئی ڈسکاؤنٹ نہیں دیتا۔"
+  },
+  "Code likhein.": {
+    "en": "Enter a code.",
+    "ur": "کوڈ لکھیں۔"
+  },
+  "Code 2 se 32 characters ka hona chahiye (A-Z, 0-9, - _).": {
+    "en": "A code must be 2-32 characters (A-Z, 0-9, - _).",
+    "ur": "کوڈ 2 سے 32 حروف کا ہونا چاہیے (A-Z، 0-9، - _)۔"
+  },
+  "Ye code apply nahi ho saka.": {
+    "en": "This code could not be applied.",
+    "ur": "یہ کوڈ لاگو نہیں ہو سکا۔"
+  },
+  "Pehle code check karein.": {
+    "en": "Check the code first.",
+    "ur": "پہلے کوڈ چیک کریں۔"
+  },
+  "Value sahi number nahi hai.": {
+    "en": "The value is not a valid number.",
+    "ur": "قدر درست عدد نہیں ہے۔"
+  },
+  "Opening float sahi amount nahi hai.": {
+    "en": "The opening float is not a valid amount.",
+    "ur": "اوپننگ فلوٹ درست رقم نہیں ہے۔"
+  },
+  "Is device par shift pehle se open hai.": {
+    "en": "A shift is already open on this device.",
+    "ur": "اس ڈیوائس پر شفٹ پہلے سے کھلی ہے۔"
+  },
+  "Shift open nahi ho saki.": {
+    "en": "The shift could not be opened.",
+    "ur": "شفٹ کھل نہیں سکی۔"
+  },
+  "Counted cash sahi amount nahi hai.": {
+    "en": "The counted cash is not a valid amount.",
+    "ur": "گنی گئی نقدی درست رقم نہیں ہے۔"
+  },
+  "Shift close nahi ho saki.": {
+    "en": "The shift could not be closed.",
+    "ur": "شفٹ بند نہیں ہو سکی۔"
+  },
+  "Kuch nahi.": {
+    "en": "None.",
+    "ur": "کچھ نہیں۔"
+  },
+  "Drawer mein jitna cash hai": {
+    "en": "Cash actually in the drawer",
+    "ur": "دراز میں جتنی نقدی ہے"
+  },
+  "Opening float (galle mein cash)": {
+    "en": "Opening float (cash in drawer)",
+    "ur": "اوپننگ فلوٹ (دراز میں نقدی)"
+  },
+  "Apna naam likhein.": {
+    "en": "Enter your name.",
+    "ur": "اپنا نام لکھیں۔"
+  },
+  "Sahi phone number likhein (staff isi par call karega).": {
+    "en": "Enter a valid phone number (staff will call this number).",
+    "ur": "درست فون نمبر لکھیں (عملہ اسی پر کال کرے گا)۔"
+  },
+  "Cart khaali hai.": {
+    "en": "Your cart is empty.",
+    "ur": "کارٹ خالی ہے۔"
+  },
+  "Bohat zyada orders — thodi der baad try karein.": {
+    "en": "Too many orders — please try again shortly.",
+    "ur": "بہت زیادہ آرڈرز — تھوڑی دیر بعد کوشش کریں۔"
+  },
+  "Is waqt online ordering band hai — counter par order karein.": {
+    "en": "Online ordering is off right now — please order at the counter.",
+    "ur": "اس وقت آن لائن آرڈرنگ بند ہے — کاؤنٹر پر آرڈر کریں۔"
+  },
+  "Aaj ka business day band ho chuka hai.": {
+    "en": "Today's business day is closed.",
+    "ur": "آج کا کاروباری دن بند ہو چکا ہے۔"
+  },
+  "Order nahi ho saka. Dobara try karein.": {
+    "en": "The order could not be placed. Please try again.",
+    "ur": "آرڈر نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
+  },
+  "Internet ka masla lagta hai — dobara try karein.": {
+    "en": "Looks like a connection problem — please try again.",
+    "ur": "انٹرنیٹ کا مسئلہ لگتا ہے — دوبارہ کوشش کریں۔"
+  },
+  "Order ki tafseel": {
+    "en": "Order details",
+    "ur": "آرڈر کی تفصیل"
+  },
+  "Koi hidayat? (optional)": {
+    "en": "Any instructions? (optional)",
+    "ur": "کوئی ہدایت؟ (اختیاری)"
+  },
+  "Order bheja ja raha hai…": {
+    "en": "Sending your order…",
+    "ur": "آرڈر بھیجا جا رہا ہے…"
+  },
+  "Kitchen ko bhej diya": {
+    "en": "Sent to the kitchen",
+    "ur": "کچن کو بھیج دیا"
+  },
+  "Tayyar ho raha hai": {
+    "en": "Being prepared",
+    "ur": "تیار ہو رہا ہے"
+  },
+  "Tayyar hai": {
+    "en": "Ready",
+    "ur": "تیار ہے"
+  },
+  "abhi": {
+    "en": "now",
+    "ur": "ابھی"
+  },
+  "Aap ka order": {
+    "en": "Your order",
+    "ur": "آپ کا آرڈر"
+  },
+  "Excel padhi nahi ja saki": {
+    "en": "The Excel file could not be read",
+    "ur": "ایکسل فائل پڑھی نہیں جا سکی"
+  },
+  "Kya import karna hai?": {
+    "en": "What do you want to import?",
+    "ur": "کیا امپورٹ کرنا ہے؟"
+  },
+  "File chunein (Excel ya CSV)": {
+    "en": "Choose a file (Excel or CSV)",
+    "ur": "فائل منتخب کریں (ایکسل یا CSV)"
+  },
+  "Excel padhi ja rahi hai…": {
+    "en": "Reading the Excel file…",
+    "ur": "ایکسل فائل پڑھی جا رہی ہے…"
+  },
+  "Recipe save karein": {
+    "en": "Save recipe",
+    "ur": "ریسیپی محفوظ کریں"
+  },
+  "Kharcha (expenses)": {
+    "en": "Expenses",
+    "ur": "اخراجات"
+  },
+  "Bijli, kiraya, tankha, gas — jo galla bahar gaya. Yehi P&L mein se minus hota hai.": {
+    "en": "Electricity, rent, salaries, gas — money that left the till. This is what P&L subtracts.",
+    "ur": "بجلی، کرایہ، تنخواہ، گیس — جو نقدی باہر گئی۔ یہی نفع و نقصان میں سے منفی ہوتا ہے۔"
+  },
+  "P&L dekhein →": {
+    "en": "View P&L →",
+    "ur": "نفع و نقصان دیکھیں →"
+  },
+  "CSV export": {
+    "en": "CSV export",
+    "ur": "CSV ایکسپورٹ"
+  },
+  "Naya kharcha": {
+    "en": "New expense",
+    "ur": "نیا خرچہ"
+  },
+  "Category": {
+    "en": "Category",
+    "ur": "کیٹیگری"
+  },
+  "Amount (Rs)": {
+    "en": "Amount (Rs)",
+    "ur": "رقم (روپے)"
+  },
+  "Tareekh": {
+    "en": "Date",
+    "ur": "تاریخ"
+  },
+  "Note (optional)": {
+    "en": "Note (optional)",
+    "ur": "نوٹ (اختیاری)"
+  },
+  "Detail": {
+    "en": "Detail",
+    "ur": "تفصیل"
+  },
+  "Halat": {
+    "en": "Status",
+    "ur": "حالت"
+  },
+  "Amount": {
+    "en": "Amount",
+    "ur": "رقم"
+  },
+  "wajah (3+ harf)": {
+    "en": "reason (3+ chars)",
+    "ur": "وجہ (3+ حروف)"
+  },
+  "Void": {
+    "en": "Void",
+    "ur": "وائیڈ"
+  },
+  "Entry delete nahi hoti — ghalti ho to void karein (wajah ke saath). Voided entry hisaab se nikal jati hai magar record rehta hai.": {
+    "en": "Entries are never deleted — if something is wrong, void it with a reason. A voided entry leaves the accounts but the record stays.",
+    "ur": "انٹری کبھی ڈیلیٹ نہیں ہوتی — غلطی ہو تو وجہ کے ساتھ وائیڈ کریں۔ وائیڈ شدہ انٹری حساب سے نکل جاتی ہے مگر ریکارڈ رہتا ہے۔"
+  },
+  "Se": {
+    "en": "From",
+    "ur": "سے"
+  },
+  "Tak": {
+    "en": "To",
+    "ur": "تک"
+  },
+  "Period badlein": {
+    "en": "Change period",
+    "ur": "عرصہ تبدیل کریں"
+  },
+  "{n} entry(s) · total {amount}": {
+    "en": "{n} entry(s) · total {amount}",
+    "ur": "{n} انٹریاں · کل {amount}"
+  },
+  "Profit & Loss": {
+    "en": "Profit & Loss",
+    "ur": "نفع و نقصان"
+  },
+  "Kharcha likhein →": {
+    "en": "Add expense →",
+    "ur": "خرچہ لکھیں →"
+  },
+  "Net revenue": {
+    "en": "Net revenue",
+    "ur": "خالص آمدنی"
+  },
+  "Food cost": {
+    "en": "Food cost",
+    "ur": "کھانے کی لاگت"
+  },
+  "Kharcha": {
+    "en": "Expenses",
+    "ur": "اخراجات"
+  },
+  "Net profit": {
+    "en": "Net profit",
+    "ur": "خالص منافع"
+  },
+  "Statement": {
+    "en": "Statement",
+    "ur": "گوشوارہ"
+  },
+  "Kharcha — category wise": {
+    "en": "Expenses — by category",
+    "ur": "اخراجات — کیٹیگری کے مطابق"
+  },
+  "Tax collected — rate wise": {
+    "en": "Tax collected — by rate",
+    "ur": "وصول شدہ ٹیکس — ریٹ کے مطابق"
+  },
+  "Entries": {
+    "en": "Entries",
+    "ur": "انٹریز"
+  },
+  "Rate": {
+    "en": "Rate",
+    "ur": "ریٹ"
+  },
+  "Taxable": {
+    "en": "Taxable",
+    "ur": "ٹیکس کے قابل"
+  },
+  "Tax": {
+    "en": "Tax",
+    "ur": "ٹیکس"
+  },
+  "Orders": {
+    "en": "Orders",
+    "ur": "آرڈرز"
+  },
+  "Sales": {
+    "en": "Sales",
+    "ur": "فروخت"
+  },
+  "Refunds": {
+    "en": "Refunds",
+    "ur": "رقم واپسی"
+  },
+  "Report banayein": {
+    "en": "Build report",
+    "ur": "رپورٹ بنائیں"
+  },
+  "7 din": {
+    "en": "7 days",
+    "ur": "7 دن"
+  },
+  "30 din": {
+    "en": "30 days",
+    "ur": "30 دن"
+  },
+  "Is mahine": {
+    "en": "This month",
+    "ur": "اس مہینے"
+  },
+  "Pichla mahina": {
+    "en": "Last month",
+    "ur": "پچھلا مہینہ"
+  },
+  "paisa tax ke baghair": {
+    "en": "amounts exclude tax",
+    "ur": "رقم ٹیکس کے بغیر"
+  },
+  "Gross sales (before discount)": {
+    "en": "Gross sales (before discount)",
+    "ur": "کل فروخت (ڈسکاؤنٹ سے پہلے)"
+  },
+  "Discounts": {
+    "en": "Discounts",
+    "ur": "ڈسکاؤنٹس"
+  },
+  "Tax collected": {
+    "en": "Tax collected",
+    "ur": "وصول شدہ ٹیکس"
+  },
+  "Food cost (recipes)": {
+    "en": "Food cost (recipes)",
+    "ur": "کھانے کی لاگت (ریسیپی)"
+  },
+  "Gross profit": {
+    "en": "Gross profit",
+    "ur": "مجموعی منافع"
+  },
+  "Expenses (kharcha)": {
+    "en": "Expenses",
+    "ur": "اخراجات"
+  },
+  "of revenue": {
+    "en": "of revenue",
+    "ur": "آمدنی کا"
+  },
+  "margin": {
+    "en": "margin",
+    "ur": "مارجن"
+  },
+  "coupons + manual": {
+    "en": "coupons + manual",
+    "ur": "کوپن + دستی"
+  },
+  "sarkar ka paisa": {
+    "en": "government's money",
+    "ur": "حکومت کا پیسہ"
+  },
+  "Revenue, profit: revenue = sales − refunds − tax; net profit = revenue − food cost − expenses. Wastage ({amount}) is tracked separately.": {
+    "en": "Revenue, profit: revenue = sales − refunds − tax; net profit = revenue − food cost − expenses. Wastage ({amount}) is tracked separately.",
+    "ur": "آمدنی اور منافع: آمدنی = فروخت − رقم واپسی − ٹیکس؛ خالص منافع = آمدنی − کھانے کی لاگت − اخراجات۔ ضیاع ({amount}) الگ ریکارڈ ہوتا ہے۔"
+  },
+  "Source": {
+    "en": "Source",
+    "ur": "ذریعہ"
+  },
+  "Kam stock": {
+    "en": "Low stock",
+    "ur": "کم اسٹاک"
+  },
+  "Khatam": {
+    "en": "Out of stock",
+    "ur": "ختم"
+  },
+  "invoice #, wajah…": {
+    "en": "invoice #, reason…",
+    "ur": "انوائس #، وجہ…"
+  },
+  "Jo mojood hai wo likhein — theoretical se farq khud calculate hoga aur ledger mein adjust ho jayega.": {
+    "en": "Enter what is actually there — the difference from theoretical is calculated and adjusted in the ledger.",
+    "ur": "جو موجود ہے وہ لکھیں — فرق خود حساب ہو کر لیجر میں ایڈجسٹ ہو جائے گا۔"
+  },
+  "Count finalize karein": {
+    "en": "Finalise the count",
+    "ur": "گنتی مکمل کریں"
+  },
+  "← Sab customers": {
+    "en": "← All customers",
+    "ur": "← تمام کسٹمرز"
+  },
+  "mirchi kam, regular customer…": {
+    "en": "less chilli, regular customer…",
+    "ur": "مرچی کم، ریگولر کسٹمر…"
+  },
+  "Marketing messages ke liye consent hai": {
+    "en": "Consent given for marketing messages",
+    "ur": "مارکیٹنگ پیغامات کے لیے رضامندی ہے"
+  },
+  "wajah": {
+    "en": "reason",
+    "ur": "وجہ"
+  },
+  "Order ke phone se customer khud ban jata hai — points aur history yahan.": {
+    "en": "A customer is created automatically from the order phone — points and history live here.",
+    "ur": "آرڈر کے فون نمبر سے کسٹمر خود بن جاتا ہے — پوائنٹس اور ہسٹری یہاں۔"
+  },
+  "Kuch ghalat hua — dobara koshish karein.": {
+    "en": "Something went wrong — please try again.",
+    "ur": "کچھ غلط ہوا — دوبارہ کوشش کریں۔"
+  },
+  "Naam ya phone se search…": {
+    "en": "Search by name or phone…",
+    "ur": "نام یا فون سے تلاش کریں…"
+  },
+  "Koi customer nahi mila. QR order ya counter par phone number lene se customer khud ban jayega.": {
+    "en": "No customer found. A customer is created automatically from a QR order or a phone number at the counter.",
+    "ur": "کوئی کسٹمر نہیں ملا۔ QR آرڈر یا کاؤنٹر پر فون نمبر لینے سے کسٹمر خود بن جائے گا۔"
+  },
+  "Refund save ho gaya.": {
+    "en": "Refund saved.",
+    "ur": "رقم واپسی محفوظ ہو گئی۔"
+  },
+  "Refund void ho gaya — amount dobara refundable hai.": {
+    "en": "Refund voided — the amount is refundable again.",
+    "ur": "رقم واپسی وائیڈ ہو گئی — رقم دوبارہ واپس کی جا سکتی ہے۔"
+  },
+  "Naya link ban gaya — purana QR ab kaam nahi karega, naye QR print karein.": {
+    "en": "New link created — the old QR no longer works, print the new one.",
+    "ur": "نیا لنک بن گیا — پرانا QR اب کام نہیں کرے گا، نیا QR پرنٹ کریں۔"
+  },
+  "Welcome message save ho gaya.": {
+    "en": "Welcome message saved.",
+    "ur": "خوش آمدید پیغام محفوظ ہو گیا۔"
+  },
+  "Ye QR har table par rakh dein. Guest scan kar ke khud order karega — order seedha KDS par aayega.": {
+    "en": "Put this QR on every table. Guests scan and order themselves — the order goes straight to the KDS.",
+    "ur": "یہ QR ہر میز پر رکھیں۔ مہمان اسکین کر کے خود آرڈر کریں گے — آرڈر سیدھا KDS پر آئے گا۔"
+  },
+  "Link rotate karein (purana QR band)": {
+    "en": "Rotate link (old QR disabled)",
+    "ur": "لنک بدلیں (پرانا QR بند)"
+  },
+  "Ctrl+P se print karein — card table par rakhne ke liye tayyar hai.": {
+    "en": "Press Ctrl+P to print — the card is ready to place on the table.",
+    "ur": "Ctrl+P سے پرنٹ کریں — کارڈ میز پر رکھنے کے لیے تیار ہے۔"
+  },
+  "Coupon ban gaya — POS par code likh kar use ho sakta hai.": {
+    "en": "Coupon created — use it by typing the code in POS.",
+    "ur": "کوپن بن گیا — POS پر کوڈ لکھ کر استعمال کریں۔"
+  },
+  "Coupon ka status update ho gaya.": {
+    "en": "Coupon status updated.",
+    "ur": "کوپن کا اسٹیٹس اپ ڈیٹ ہو گیا۔"
+  },
+  "Abhi koi coupon nahi. Right side se naya banayein.": {
+    "en": "No coupons yet. Create one from the right side.",
+    "ur": "ابھی کوئی کوپن نہیں۔ دائیں طرف سے نیا بنائیں۔"
+  },
+  "Discount cashier ke POS par code daal kar lagega — amount DB par dobara check hota hai.": {
+    "en": "The cashier applies the discount by entering the code in POS — the amount is re-checked in the database.",
+    "ur": "کیشیئر POS پر کوڈ ڈال کر ڈسکاؤنٹ لگائے گا — رقم ڈیٹابیس پر دوبارہ چیک ہوتی ہے۔"
+  },
+  "Points ka rate, redeem ki value aur tiers — sab yahin se set hote hain.": {
+    "en": "Points rate, redemption value and tiers — all set from here.",
+    "ur": "پوائنٹس کا ریٹ، ریڈیم کی قدر اور ٹائرز — سب یہیں سے سیٹ ہوتے ہیں۔"
+  },
+  "Loyalty program chalu hai": {
+    "en": "Loyalty programme is on",
+    "ur": "لائلٹی پروگرام چالو ہے"
+  },
+  "2. POS par discount code ki jagah wahi code likhein — discount engine khud amount laga deta hai (single use).": {
+    "en": "2. Enter that code as the discount code in POS — the engine applies the amount itself (single use).",
+    "ur": "2. POS پر ڈسکاؤنٹ کوڈ کی جگہ وہی کوڈ لکھیں — انجن خود رقم لگا دیتا ہے (ایک بار استعمال)۔"
+  },
+  "Report load nahi ho saki. Thodi der baad try karein.": {
+    "en": "The report could not be loaded. Please try again shortly.",
+    "ur": "رپورٹ لوڈ نہیں ہو سکی۔ تھوڑی دیر بعد کوشش کریں۔"
+  },
+  "Dekhein": {
+    "en": "View",
+    "ur": "دیکھیں"
+  },
+  "Copy karke WhatsApp/SMS par bhej dein. (Auto-delivery aglay phase mein.)": {
+    "en": "Copy and send via WhatsApp/SMS. (Automatic delivery comes in a later phase.)",
+    "ur": "کاپی کر کے واٹس ایپ/SMS پر بھیجیں۔ (خودکار ترسیل اگلے مرحلے میں۔)"
+  },
+  "Aapka data aapka hai — kabhi bhi poora nikaal lein (CSV ya JSON). Koi lock-in nahi.": {
+    "en": "Your data is yours — export everything any time (CSV or JSON). No lock-in.",
+    "ur": "آپ کا ڈیٹا آپ کا ہے — کسی بھی وقت پورا نکال لیں (CSV یا JSON)۔ کوئی پابندی نہیں۔"
+  },
+  "Menu, orders, payments, customers, inventory, loyalty — sab kuch ek file mein.": {
+    "en": "Menu, orders, payments, customers, inventory, loyalty — everything in one file.",
+    "ur": "مینو، آرڈرز، ادائیگیاں، کسٹمرز، انوینٹری، لائلٹی — سب ایک فائل میں۔"
+  },
+  "Purane system se CSV laayein — preview, phir commit. Ghalat lage to ek click rollback.": {
+    "en": "Bring CSV from your old system — preview, then commit. If it looks wrong, one-click rollback.",
+    "ur": "پرانے سسٹم سے CSV لائیں — پیش منظر، پھر کمٹ۔ غلط لگے تو ایک کلک میں واپس۔"
+  },
+  "naya import": {
+    "en": "new import",
+    "ur": "نئی امپورٹ"
+  },
+  "Har item ki recipe — order jate hi stock khud kam hota hai, cost per portion yahan se aata hai.": {
+    "en": "A recipe for every item — stock is deducted as orders come in, and cost per portion comes from here.",
+    "ur": "ہر آئٹم کی ریسیپی — آرڈر جاتے ہی اسٹاک خود کم ہوتا ہے، فی حصہ لاگت یہیں سے آتی ہے۔"
+  },
+  "Recipe save ho gayi.": {
+    "en": "Recipe saved.",
+    "ur": "ریسیپی محفوظ ہو گئی۔"
+  },
+  "Recipe save nahi hui — ingredients aur quantity check karein.": {
+    "en": "Recipe could not be saved — check ingredients and quantity.",
+    "ur": "ریسیپی محفوظ نہیں ہوئی — اجزاء اور مقدار چیک کریں۔"
+  },
+  "Poora P&L dekhein →": {
+    "en": "View full P&L →",
+    "ur": "مکمل نفع و نقصان دیکھیں →"
+  },
+  "POS, KDS, QR ordering, inventory, CRM, import/export aur P&L — sab live hain.": {
+    "en": "POS, KDS, QR ordering, inventory, CRM, import/export and P&L — all live.",
+    "ur": "POS، KDS، QR آرڈرنگ، انوینٹری، CRM، امپورٹ/ایکسپورٹ اور نفع و نقصان — سب فعال ہیں۔"
+  },
+  "Menu dekh sakte hain — order ke liye counter par tashreefat layein.": {
+    "en": "You can browse the menu — please order at the counter.",
+    "ur": "مینو دیکھ سکتے ہیں — آرڈر کے لیے کاؤنٹر پر تشریف لائیں۔"
+  },
+  "Manual discount sirf manager ya owner de sakta hai. Is device par coupon code use karein.": {
+    "en": "Only a manager or owner can give a manual discount. Use a coupon code on this device.",
+    "ur": "دستی ڈسکاؤنٹ صرف مینیجر یا مالک دے سکتا ہے۔ اس ڈیوائس پر کوپن کوڈ استعمال کریں۔"
+  },
+  "Khana tayyar hone par staff aap ko bata dega. Neeche se status dekhte rahein.": {
+    "en": "Staff will tell you when the food is ready. Watch the status below.",
+    "ur": "کھانا تیار ہونے پر عملہ آپ کو بتا دے گا۔ نیچے سے اسٹیٹس دیکھتے رہیں۔"
+  },
+  "Order status dekhein": {
+    "en": "View order status",
+    "ur": "آرڈر کا اسٹیٹس دیکھیں"
+  },
+  "Naya order": {
+    "en": "New order",
+    "ur": "نیا آرڈر"
+  },
+  "Order karein": {
+    "en": "Order",
+    "ur": "آرڈر کریں"
+  },
+  "Kam mirch, extra raita…": {
+    "en": "Less chilli, extra raita…",
+    "ur": "مرچ کم، رائتہ زیادہ…"
+  },
+  "Wapas menu par": {
+    "en": "Back to menu",
+    "ur": "مینو پر واپس"
+  },
+  "Payment counter par — abhi kuch nahi kata jayega.": {
+    "en": "Pay at the counter — nothing is charged now.",
+    "ur": "ادائیگی کاؤنٹر پر — ابھی کچھ نہیں کٹے گا۔"
+  },
+  "Payment counter par · Status khud update hota rehta hai (har 15 second).": {
+    "en": "Pay at the counter · status updates itself (every 15 seconds).",
+    "ur": "ادائیگی کاؤنٹر پر · اسٹیٹس خود اپ ڈیٹ ہوتا رہتا ہے (ہر 15 سیکنڈ)۔"
+  },
+  "Menu par wapas": {
+    "en": "Back to menu",
+    "ur": "مینو پر واپس"
+  },
+  "`.xlsx` seedha chal jayegi (pehli sheet) — CSV bhi. Ya neeche paste karein.": {
+    "en": "`.xlsx` works directly (first sheet) — so does CSV. Or paste below.",
+    "ur": "`.xlsx` سیدھی چل جائے گی (پہلی شیٹ) — CSV بھی۔ یا نیچے پیسٹ کریں۔"
+  },
+  "Preview mein kuch save nahi hota — pehle validation report dekh lein, phir commit karein.": {
+    "en": "Nothing is saved in preview — check the validation report, then commit.",
+    "ur": "پیش منظر میں کچھ محفوظ نہیں ہوتا — پہلے ویلیڈیشن رپورٹ دیکھیں، پھر کمٹ کریں۔"
+  },
+  "{n} order(s) · tax excluded": {
+    "en": "{n} order(s) · tax excluded",
+    "ur": "{n} آرڈر · ٹیکس کے بغیر"
+  },
+  "{n} entry(s)": {
+    "en": "{n} entry(s)",
+    "ur": "{n} انٹریاں"
+  },
+  "Amount plain number hona chahiye, jaise 1250.00": {
+    "en": "The amount must be a plain number, e.g. 1250.00",
+    "ur": "رقم سادہ عدد ہونی چاہیے، مثلاً 1250.00"
+  },
+  "Points adjust ho gaye.": {
+    "en": "Points adjusted.",
+    "ur": "پوائنٹس ایڈجسٹ ہو گئے۔"
+  },
+  "Dashboard": {
+    "en": "Dashboard",
+    "ur": "ڈیش بورڈ"
+  },
+  "Menu": {
+    "en": "Menu",
+    "ur": "مینو"
+  },
+  "Import": {
+    "en": "Import",
+    "ur": "امپورٹ"
+  },
+  "Export": {
+    "en": "Export",
+    "ur": "ایکسپورٹ"
+  },
+  "Settings": {
+    "en": "Settings",
+    "ur": "سیٹنگز"
+  },
+  "Theme": {
+    "en": "Theme",
+    "ur": "تھیم"
+  },
+  "Staff": {
+    "en": "Staff",
+    "ur": "عملہ"
+  },
+  "QR menu": {
+    "en": "QR menu",
+    "ur": "QR مینو"
+  },
+  "Customers": {
+    "en": "Customers",
+    "ur": "کسٹمرز"
+  },
+  "Loyalty": {
+    "en": "Loyalty",
+    "ur": "لائلٹی"
+  },
+  "Daily summary": {
+    "en": "Daily summary",
+    "ur": "روزانہ خلاصہ"
+  },
+  "Inventory": {
+    "en": "Inventory",
+    "ur": "انوینٹری"
+  },
+  "P&L": {
+    "en": "P&L",
+    "ur": "نفع و نقصان"
+  },
+  "Recipes": {
+    "en": "Recipes",
+    "ur": "ریسیپیز"
+  },
+  "Reports": {
+    "en": "Reports",
+    "ur": "رپورٹس"
+  },
+  "Close day": {
+    "en": "Close day",
+    "ur": "دن بند کریں"
+  },
+  "Logout": {
+    "en": "Logout",
+    "ur": "لاگ آؤٹ"
+  },
+  "Kiraya (rent)": {
+    "en": "Rent",
+    "ur": "کرایہ"
+  },
+  "Dukan / floor ka mahana kiraya": {
+    "en": "Shop / floor monthly rent",
+    "ur": "دکان یا فلور کا ماہانہ کرایہ"
+  },
+  "Bijli / pani": {
+    "en": "Electricity / water",
+    "ur": "بجلی / پانی"
+  },
+  "K-Electric, WASA, internet": {
+    "en": "Electricity, water, internet",
+    "ur": "بجلی، واٹر بورڈ، انٹرنیٹ"
+  },
+  "Tankha (salaries)": {
+    "en": "Salaries",
+    "ur": "تنخواہیں"
+  },
+  "Staff ki tankha, daily wages": {
+    "en": "Staff salaries, daily wages",
+    "ur": "عملے کی تنخواہ، روزانہ مزدوری"
+  },
+  "Gas / cylinder": {
+    "en": "Gas / cylinder",
+    "ur": "گیس / سلنڈر"
+  },
+  "Sui gas, LPG cylinder": {
+    "en": "Sui gas, LPG cylinders",
+    "ur": "سوئی گیس، ایل پی جی سلنڈر"
+  },
+  "Packaging": {
+    "en": "Packaging",
+    "ur": "پیکنگ"
+  },
+  "Box, bag, tissue, cutlery": {
+    "en": "Boxes, bags, tissue, cutlery",
+    "ur": "ڈبے، تھیلے، ٹشو، کٹلری"
+  },
+  "Repair / maintenance": {
+    "en": "Repair / maintenance",
+    "ur": "مرمت / دیکھ بھال"
+  },
+  "AC, fridge, chulha ki marammat": {
+    "en": "AC, fridge, stove repairs",
+    "ur": "اے سی، فریج، چولہے کی مرمت"
+  },
+  "Marketing": {
+    "en": "Marketing",
+    "ur": "مارکیٹنگ"
+  },
+  "Ads, banners, Facebook boost": {
+    "en": "Ads, banners, Facebook boosts",
+    "ur": "اشتہارات، بینرز، فیس بک بوسٹ"
+  },
+  "Transport": {
+    "en": "Transport",
+    "ur": "ٹرانسپورٹ"
+  },
+  "Delivery fuel, loading": {
+    "en": "Delivery fuel, loading",
+    "ur": "ڈیلیوری ایندھن، لوڈنگ"
+  },
+  "Supplies": {
+    "en": "Supplies",
+    "ur": "سامان"
+  },
+  "Safai, stationery, chhoti cheezein": {
+    "en": "Cleaning, stationery, small items",
+    "ur": "صفائی، اسٹیشنری، چھوٹی چیزیں"
+  },
+  "Other": {
+    "en": "Other",
+    "ur": "دیگر"
+  },
+  "Jo upar ki kisi list mein nahi": {
+    "en": "Anything not in the list above",
+    "ur": "جو اوپر کی فہرست میں نہ ہو"
+  },
+  "Cash (galla)": {
+    "en": "Cash (till)",
+    "ur": "نقد (گلا)"
+  },
+  "Bank transfer (IBFT)": {
+    "en": "Bank transfer (IBFT)",
+    "ur": "بینک ٹرانسفر (IBFT)"
+  },
+  "JazzCash / Easypaisa": {
+    "en": "JazzCash / Easypaisa",
+    "ur": "جاز کیش / ایزی پیسہ"
+  },
+  "Other ": {
+    "en": "Other",
+    "ur": "دیگر"
+  },
+  "Naya": {
+    "en": "New",
+    "ur": "نیا"
+  },
+  "Repeat": {
+    "en": "Repeat",
+    "ur": "دوبارہ"
+  },
+  "Lapsed": {
+    "en": "Lapsed",
+    "ur": "غیر فعال"
+  },
+  "High value": {
+    "en": "High value",
+    "ur": "ہائی ویلیو"
+  },
+  "Gold": {
+    "en": "Gold",
+    "ur": "گولڈ"
+  },
+  "Silver": {
+    "en": "Silver",
+    "ur": "سلور"
+  },
+  "Bronze": {
+    "en": "Bronze",
+    "ur": "برونز"
+  },
+  "kabhi nahi": {
+    "en": "never",
+    "ur": "کبھی نہیں"
+  },
+  "aaj": {
+    "en": "today",
+    "ur": "آج"
+  },
+  "kal": {
+    "en": "yesterday",
+    "ur": "کل"
+  },
+  "{days} din pehle": {
+    "en": "{days} days ago",
+    "ur": "{days} دن پہلے"
+  },
+  "Chalu": {
+    "en": "Active",
+    "ur": "فعال"
+  },
+  "Use ho gaya": {
+    "en": "Used",
+    "ur": "استعمال ہو گیا"
+  },
+  "Expire": {
+    "en": "Expired",
+    "ur": "ختم شدہ"
+  },
+  "Sales: {amount} ({orders} orders)": {
+    "en": "Sales: {amount} ({orders} orders)",
+    "ur": "فروخت: {amount} ({orders} آرڈر)"
+  },
+  "Average ticket: {amount}": {
+    "en": "Average ticket: {amount}",
+    "ur": "اوسط بل: {amount}"
+  },
+  "Discounts: {amount}": {
+    "en": "Discounts: {amount}",
+    "ur": "رعایت: {amount}"
+  },
+  "Voids: {orders} ({amount}) — check karein": {
+    "en": "Voids: {orders} ({amount}) — please check",
+    "ur": "وائڈ: {orders} ({amount}) — براہ کرم جائزہ لیں"
+  },
+  "Top items: {items}": {
+    "en": "Top items: {items}",
+    "ur": "سب سے زیادہ فروخت: {items}"
+  },
+  "QR orders: {qr} · Counter: {pos}": {
+    "en": "QR orders: {qr} · Counter: {pos}",
+    "ur": "QR آرڈر: {qr} · کاؤنٹر: {pos}"
+  },
+  "Naye customers: {count}": {
+    "en": "New customers: {count}",
+    "ur": "نئے گاہک: {count}"
+  },
+  "Loyalty: +{earned} / -{redeemed} points": {
+    "en": "Loyalty: +{earned} / -{redeemed} points",
+    "ur": "لائلٹی: +{earned} / -{redeemed} پوائنٹس"
+  },
+  "Theek hai": {
+    "en": "OK",
+    "ur": "ٹھیک ہے"
+  },
+  "Void wapas": {
+    "en": "Void reversal",
+    "ur": "وائڈ واپسی"
+  },
+  "Discount value theek nahi hai.": {
+    "en": "The discount value is not valid.",
+    "ur": "رعایت کی رقم درست نہیں ہے۔"
+  },
+  "Percentage 0 se 100 ke darmiyan honi chahiye.": {
+    "en": "The percentage must be between 0 and 100.",
+    "ur": "فیصد 0 سے 100 کے درمیان ہونا چاہیے۔"
+  },
+  "Discount order subtotal se zyada nahi ho sakta.": {
+    "en": "The discount cannot be more than the order subtotal.",
+    "ur": "رعایت آرڈر کی کل رقم سے زیادہ نہیں ہو سکتی۔"
+  },
+  "Manual discount ke liye reason likhna zaroori hai.": {
+    "en": "A reason is required for a manual discount.",
+    "ur": "مینول رعایت کے لیے وجہ لکھنا ضروری ہے۔"
+  },
+  "Biryani, BBQ, Drinks — menu ke group.": {
+    "en": "Biryani, BBQ, Drinks — groups the menu.",
+    "ur": "بریانی، بی بی کیو، ڈرنکس — مینو کے گروپ۔"
+  },
+  "Item ka naam, category (pehle se mojood), price.": {
+    "en": "Item name, category (must already exist), price.",
+    "ur": "آئٹم کا نام، کیٹیگری (پہلے سے موجود)، قیمت۔"
+  },
+  "Phone se dedupe hota hai; marketing consent bhi save hota hai.": {
+    "en": "Rows are de-duplicated by phone; marketing consent is saved too.",
+    "ur": "فون نمبر سے ڈپلیکیٹ ملتے ہیں؛ مارکیٹنگ کی اجازت بھی محفوظ ہوتی ہے۔"
+  },
+  "Purchase ke waqt supplier chunne ke liye.": {
+    "en": "Used to pick the supplier during a purchase.",
+    "ur": "خریداری کے وقت سپلائر منتخب کرنے کے لیے۔"
+  },
+  "Ingredient ka aaj ka stock (kg/L/pcs). Ledger mein 'opening' entry banti hai.": {
+    "en": "The ingredient's stock today (kg/L/pcs). An 'opening' entry is written to the ledger.",
+    "ur": "اجزاء کا آج کا اسٹاک (کلو/لیٹر/عدد)۔ لیجر میں 'opening' انٹری بنتی ہے۔"
+  },
+  "Ye file ZIP/XLSX jaisi nahi lagti (adhoori ya kharab file?).": {
+    "en": "This file does not look like a ZIP/XLSX (incomplete or corrupt file?).",
+    "ur": "یہ فائل ZIP/XLSX جیسی نہیں لگتی (ادھوری یا خراب فائل؟)۔"
+  },
+  "ZIP entry kharab hai (local header nahi mila).": {
+    "en": "The ZIP entry is corrupt (local header not found).",
+    "ur": "ZIP اندراج خراب ہے (لوکل ہیڈر نہیں ملا)۔"
+  },
+  "ZIP compression method {method} support nahi (Excel 2007+ .xlsx bhejein).": {
+    "en": "ZIP compression method {method} is not supported (send an Excel 2007+ .xlsx).",
+    "ur": "ZIP کمپریشن کا طریقہ {method} سپورٹ نہیں (Excel 2007+ کی .xlsx بھیجیں)۔"
+  },
+  "Is file mein koi worksheet nahi mili.": {
+    "en": "No worksheet was found in this file.",
+    "ur": "اس فائل میں کوئی ورک شیٹ نہیں ملی۔"
+  },
+  "File khali hai.": {
+    "en": "The file is empty.",
+    "ur": "فائل خالی ہے۔"
+  },
+  "File bohot bari hai ({mb} MB) — 5 MB tak chalti hai.": {
+    "en": "The file is too large ({mb} MB) — the limit is 5 MB.",
+    "ur": "فائل بہت بڑی ہے ({mb} MB) — حد 5 MB ہے۔"
+  },
+  "Ye purani .xls file hai. Excel mein khol kar 'Save as → Excel Workbook (.xlsx)' karein.": {
+    "en": "This is an old .xls file. Open it in Excel and use 'Save as → Excel Workbook (.xlsx)'.",
+    "ur": "یہ پرانی .xls فائل ہے۔ Excel میں کھول کر 'Save as → Excel Workbook (.xlsx)' کریں۔"
+  },
+  "Pehli sheet khali hai (koi data nahi mila).": {
+    "en": "The first sheet is empty (no data found).",
+    "ur": "پہلی شیٹ خالی ہے (کوئی ڈیٹا نہیں ملا)۔"
+  },
+  "Sheet mein sirf header hai — kam az kam ek data row chahiye.": {
+    "en": "The sheet has only a header — at least one data row is required.",
+    "ur": "شیٹ میں صرف ہیڈر ہے — کم از کم ایک ڈیٹا سطر چاہیے۔"
+  },
+  "Refund sirf manager ya owner kar sakta hai.": {
+    "en": "Only a manager or owner can issue a refund.",
+    "ur": "رقم واپسی صرف مینیجر یا مالک کر سکتا ہے۔"
+  },
+  "Refund paid amount se zyada hai.": {
+    "en": "The refund is more than the amount paid.",
+    "ur": "رقم واپسی ادا شدہ رقم سے زیادہ ہے۔"
+  },
+  "batch nahi mila": {
+    "en": "Batch not found.",
+    "ur": "بیچ نہیں ملا۔"
+  },
+  "is batch mein koi error row nahi hai": {
+    "en": "This batch has no error rows.",
+    "ur": "اس بیچ میں کوئی غلطی والی سطر نہیں ہے۔"
+  },
+  "file nahi mili": {
+    "en": "No file was received.",
+    "ur": "فائل موصول نہیں ہوئی۔"
+  },
+  "file khali hai": {
+    "en": "The file is empty.",
+    "ur": "فائل خالی ہے۔"
+  },
+  "file bohot bari hai ({mb} MB) — 5 MB tak chalti hai": {
+    "en": "The file is too large ({mb} MB) — the limit is 5 MB.",
+    "ur": "فائل بہت بڑی ہے ({mb} MB) — حد 5 MB ہے۔"
+  },
+  "ye CSV hai — CSV seedha paste/upload karein, parse ki zaroorat nahi": {
+    "en": "This is a CSV — paste or upload the CSV directly, no conversion needed.",
+    "ur": "یہ CSV ہے — CSV براہ راست پیسٹ یا اپ لوڈ کریں، تبدیل کرنے کی ضرورت نہیں۔"
+  },
+  "purani .xls support nahi — Excel mein 'Save as → Excel Workbook (.xlsx)' karein": {
+    "en": "Old .xls files are not supported — in Excel use 'Save as → Excel Workbook (.xlsx)'.",
+    "ur": "پرانی .xls سپورٹ نہیں — Excel میں 'Save as → Excel Workbook (.xlsx)' کریں۔"
+  },
+  "Excel file padhi nahi ja saki": {
+    "en": "The Excel file could not be read.",
+    "ur": "Excel فائل پڑھی نہیں جا سکی۔"
+  },
+  "Order confirm karein · {amount}": {
+    "en": "Confirm order · {amount}",
+    "ur": "آرڈر کی تصدیق کریں · {amount}"
+  },
+  "{count} failed (see reason below)": {
+    "en": "{count} failed (see reason below)",
+    "ur": "{count} ناکام (وجہ نیچے دیکھیں)"
+  },
+  "set nahi hai": {
+    "en": "is not set",
+    "ur": "سیٹ نہیں ہے"
+  },
+  "example value hai": {
+    "en": "still holds the example value",
+    "ur": "ابھی مثال والی ویلیو ہے"
+  },
+  "bohat chhoti value hai": {
+    "en": "value is too short",
+    "ur": "ویلیو بہت چھوٹی ہے"
+  },
+  "URL sahi nahi hai": {
+    "en": "URL is not valid",
+    "ur": "URL درست نہیں ہے"
+  },
+  "Supabase → Settings → API → service_role key (secret rakhein)": {
+    "en": "Supabase → Settings → API → service_role key (keep it secret)",
+    "ur": "Supabase → Settings → API → service_role key (خفیہ رکھیں)"
+  },
+  "Kam az kam 32 random characters — `npm run setup` khud bana deta hai": {
+    "en": "At least 32 random characters — `npm run setup` generates one for you",
+    "ur": "کم از کم 32 بے ترتیب حروف — `npm run setup` خود بنا دیتا ہے"
+  },
+  " · marketing ok": {
+    "en": " · marketing ok",
+    "ur": " · مارکیٹنگ کی اجازت ہے"
+  },
+  "Import ho gaya — {inserted} rows save huin": {
+    "en": "Import complete — {inserted} rows saved",
+    "ur": "امپورٹ مکمل ہو گیا — {inserted} سطریں محفوظ ہوئیں"
+  },
+  "{count} refund(s)": {
+    "en": "{count} refund(s)",
+    "ur": "{count} رقم واپسی"
+  },
+  "{percent} of revenue": {
+    "en": "{percent} of revenue",
+    "ur": "آمدنی کا {percent}"
+  },
+  "{count} entry(s)": {
+    "en": "{count} entry(s)",
+    "ur": "{count} اندراج"
+  },
+  "{percent} margin": {
+    "en": "{percent} margin",
+    "ur": "{percent} مارجن"
+  },
+  "is not set": {
+    "en": "is not set",
+    "ur": "سیٹ نہیں ہے"
+  },
+  "still holds the example value": {
+    "en": "still holds the example value",
+    "ur": "ابھی مثال والی ویلیو ہے"
+  },
+  "is too short": {
+    "en": "is too short",
+    "ur": "بہت چھوٹی ہے"
+  },
+  "is not a valid URL": {
+    "en": "is not a valid URL",
+    "ur": "درست URL نہیں ہے"
+  },
+  "Setup incomplete": {
+    "en": "Setup incomplete",
+    "ur": "سیٹ اپ ادھورا ہے"
+  },
+  "Setup is incomplete": {
+    "en": "Setup is incomplete",
+    "ur": "سیٹ اپ ادھورا ہے"
+  },
+  "The app is running, but some values in <code>.env.local</code> are missing — so the Supabase client cannot be created.": {
+    "en": "The app is running, but some values in <code>.env.local</code> are missing — so the Supabase client cannot be created.",
+    "ur": "ایپ چل رہی ہے، لیکن <code>.env.local</code> میں کچھ ویلیوز غائب ہیں — اسی لیے Supabase کلائنٹ نہیں بن پا رہا۔"
+  },
+  "Variable": {
+    "en": "Variable",
+    "ur": "ویری ایبل"
+  },
+  "Problem": {
+    "en": "Problem",
+    "ur": "مسئلہ"
+  },
+  "Where to get it": {
+    "en": "Where to get it",
+    "ur": "کہاں سے ملے گا"
+  },
+  "Fastest way (Windows/Mac/Linux):": {
+    "en": "Fastest way (Windows/Mac/Linux):",
+    "ur": "سب سے تیز طریقہ (Windows/Mac/Linux):"
+  },
+  "This command creates <code>.env.local</code>, generates <code>SESSION_SECRET</code> for you, and tells you which values to copy from Supabase.": {
+    "en": "This command creates <code>.env.local</code>, generates <code>SESSION_SECRET</code> for you, and tells you which values to copy from Supabase.",
+    "ur": "یہ کمانڈ <code>.env.local</code> بنا دیتی ہے، <code>SESSION_SECRET</code> خود بناتی ہے، اور بتاتی ہے کہ Supabase سے کون سی ویلیوز لینی ہیں۔"
+  },
+  "Manual way:": {
+    "en": "Manual way:",
+    "ur": "دستی طریقہ:"
+  },
+  "Copy <code>.env.example</code> from the project root to <code>apps/web/.env.local</code>": {
+    "en": "Copy <code>.env.example</code> from the project root to <code>apps/web/.env.local</code>",
+    "ur": "پروجیکٹ روٹ کی <code>.env.example</code> کو <code>apps/web/.env.local</code> پر کاپی کریں"
+  },
+  "In the Supabase dashboard go to <strong>Settings → API</strong> and paste the URL, anon key and service_role key": {
+    "en": "In the Supabase dashboard go to <strong>Settings → API</strong> and paste the URL, anon key and service_role key",
+    "ur": "Supabase ڈیش بورڈ میں <strong>Settings → API</strong> پر جائیں اور URL، anon key اور service_role key پیسٹ کریں"
+  },
+  "Put 32+ random characters in <code>SESSION_SECRET</code>": {
+    "en": "Put 32+ random characters in <code>SESSION_SECRET</code>",
+    "ur": "<code>SESSION_SECRET</code> میں 32 یا زیادہ بے ترتیب حروف ڈالیں"
+  },
+  "Keep <code>DEV_TENANT_SLUG=demo</code> (for local testing)": {
+    "en": "Keep <code>DEV_TENANT_SLUG=demo</code> (for local testing)",
+    "ur": "<code>DEV_TENANT_SLUG=demo</code> رکھیں (لوکل ٹیسٹنگ کے لیے)"
+  },
+  "Press <code>Ctrl+C</code> in the terminal, then run <code>npm run dev</code> again": {
+    "en": "Press <code>Ctrl+C</code> in the terminal, then run <code>npm run dev</code> again",
+    "ur": "ٹرمینل میں <code>Ctrl+C</code> دبائیں، پھر <code>npm run dev</code> دوبارہ چلائیں"
+  },
+  "The database also has to be set up:": {
+    "en": "The database also has to be set up:",
+    "ur": "ڈیٹا بیس بھی چلانا ضروری ہے:"
+  },
+  "Run the files in <code>supabase/migrations/</code> in order in the Supabase SQL Editor: from <code>0001_foundation.sql</code> to the last file.": {
+    "en": "Run the files in <code>supabase/migrations/</code> in order in the Supabase SQL Editor: from <code>0001_foundation.sql</code> to the last file.",
+    "ur": "Supabase SQL Editor میں <code>supabase/migrations/</code> کی فائلیں ترتیب سے چلائیں: <code>0001_foundation.sql</code> سے آخری فائل تک۔"
+  },
+  "Diagnostics:": {
+    "en": "Diagnostics:",
+    "ur": "تشخیص:"
+  },
+  "Health:": {
+    "en": "Health:",
+    "ur": "ہیلتھ:"
+  },
+  "Cash shift": {
+    "en": "Cash shift",
+    "ur": "کیش شفٹ"
+  },
+  "End shift": {
+    "en": "End shift",
+    "ur": "شفٹ ختم کریں"
+  },
+  "Kitchen display": {
+    "en": "Kitchen display",
+    "ur": "کچن ڈسپلے"
+  },
+  "POS": {
+    "en": "POS",
+    "ur": "POS"
+  },
+  "Language": {
+    "en": "Language",
+    "ur": "زبان"
+  },
+  "Revenue = sales − refunds − tax. Net profit = revenue − food cost − expenses. Wastage ({amount}) is tracked separately.": {
+    "en": "Revenue = sales − refunds − tax. Net profit = revenue − food cost − expenses. Wastage ({amount}) is tracked separately.",
+    "ur": "آمدنی = فروخت − واپسی − ٹیکس۔ خالص نفع = آمدنی − خوراک کی لاگت − اخراجات۔ ضائع شدہ ({amount}) الگ ریکارڈ ہوتا ہے۔"
+  },
+  "Branch": {
+    "en": "Branch",
+    "ur": "برانچ"
+  },
+  "Branches": {
+    "en": "Branches",
+    "ur": "برانچز"
+  },
+  "inactive": {
+    "en": "inactive",
+    "ur": "بند"
+  },
+  "chalu": {
+    "en": "active",
+    "ur": "چالو"
+  },
+  "band": {
+    "en": "inactive",
+    "ur": "بند"
+  },
+  "Har branch ka apna stock, kharcha, staff aur hisaab. Switcher se branch badlein — saari screens us branch ki ho jati hain.": {
+    "en": "Every branch has its own stock, expenses, staff and books. Use the switcher to change branch — every screen then shows that branch.",
+    "ur": "ہر برانچ کا اپنا اسٹاک، اخراجات، عملہ اور حساب ہے۔ سوئچر سے برانچ بدلیں — پھر ہر اسکرین اسی برانچ کی ہو جاتی ہے۔"
+  },
+  "Kuch ghalat hua:": {
+    "en": "Something went wrong:",
+    "ur": "کچھ غلط ہو گیا:"
+  },
+  "Branch comparison": {
+    "en": "Branch comparison",
+    "ur": "برانچز کا موازنہ"
+  },
+  "Aaj ka kaam aur is mahine ka hisaab — {from} se {to} tak.": {
+    "en": "Today's activity and this month's books — {from} to {to}.",
+    "ur": "آج کا کام اور اس ماہ کا حساب — {from} سے {to} تک۔"
+  },
+  "Aaj orders": {
+    "en": "Orders today",
+    "ur": "آج کے آرڈر"
+  },
+  "Aaj sales": {
+    "en": "Sales today",
+    "ur": "آج کی فروخت"
+  },
+  "Month sales": {
+    "en": "Sales (month)",
+    "ur": "ماہ کی فروخت"
+  },
+  "Margin": {
+    "en": "Margin",
+    "ur": "مارجن"
+  },
+  "Kaam": {
+    "en": "Action",
+    "ur": "کارروائی"
+  },
+  "chuni hui": {
+    "en": "selected",
+    "ur": "منتخب"
+  },
+  "Yehi chuni hui": {
+    "en": "Currently selected",
+    "ur": "فی الحال منتخب"
+  },
+  "Is branch par jayein": {
+    "en": "Switch to this branch",
+    "ur": "اس برانچ پر جائیں"
+  },
+  "Total ({count} branches)": {
+    "en": "Total ({count} branches)",
+    "ur": "کل ({count} برانچز)"
+  },
+  "Nayi branch banayein": {
+    "en": "Add a new branch",
+    "ur": "نئی برانچ شامل کریں"
+  },
+  "Code khaali chhor dein to khud ban jayega (MAIN, BR-2 …).": {
+    "en": "Leave the code empty and it is generated for you (MAIN, BR-2 …).",
+    "ur": "کوڈ خالی چھوڑ دیں تو خود بن جائے گا (MAIN, BR-2 …)۔"
+  },
+  "Naam": {
+    "en": "Name",
+    "ur": "نام"
+  },
+  "Code": {
+    "en": "Code",
+    "ur": "کوڈ"
+  },
+  "City": {
+    "en": "City",
+    "ur": "شہر"
+  },
+  "Phone": {
+    "en": "Phone",
+    "ur": "فون"
+  },
+  "Branch banayein": {
+    "en": "Create branch",
+    "ur": "برانچ بنائیں"
+  },
+  "Staff: {count}": {
+    "en": "Staff: {count}",
+    "ur": "عملہ: {count}"
+  },
+  "Branch chalu hai": {
+    "en": "Branch is active",
+    "ur": "برانچ چالو ہے"
+  },
+  "Is branch par kaun kaam karta hai": {
+    "en": "Who works at this branch",
+    "ur": "اس برانچ پر کون کام کرتا ہے"
+  },
+  "Owner ko assign karne ki zaroorat nahi — usko saari branches dikhti hain.": {
+    "en": "The owner does not need to be assigned — they can see every branch.",
+    "ur": "مالک کو تفویض کرنے کی ضرورت نہیں — اسے تمام برانچز نظر آتی ہیں۔"
+  },
+  "Abhi koi staff nahi.": {
+    "en": "No staff yet.",
+    "ur": "ابھی کوئی عملہ نہیں۔"
+  },
+  "Assignment save karein": {
+    "en": "Save assignment",
+    "ur": "تفویض محفوظ کریں"
+  },
+  "Branch ban gayi — ab switcher se us par ja sakte hain.": {
+    "en": "Branch created — you can now switch to it.",
+    "ur": "برانچ بن گئی — اب سوئچر سے اس پر جا سکتے ہیں۔"
+  },
+  "Branch ki tafseel save ho gayi.": {
+    "en": "Branch details saved.",
+    "ur": "برانچ کی تفصیل محفوظ ہو گئی۔"
+  },
+  "Staff assignment save ho gaya.": {
+    "en": "Staff assignment saved.",
+    "ur": "عملے کی تفویض محفوظ ہو گئی۔"
+  },
+  "Ye branch mojood nahi ya band hai.": {
+    "en": "This branch does not exist or is inactive.",
+    "ur": "یہ برانچ موجود نہیں یا بند ہے۔"
+  },
+  "Shift usi branch par khulegi jo yahan chuni hai.": {
+    "en": "The shift opens on the branch selected here.",
+    "ur": "شفٹ اسی برانچ پر کھلے گی جو یہاں منتخب کی ہے۔"
+  },
+  "Is waqt: {name}": {
+    "en": "Current: {name}",
+    "ur": "اس وقت: {name}"
+  },
+  "Branches manage karein →": {
+    "en": "Manage branches →",
+    "ur": "برانچز کا انتظام کریں →"
+  },
+  "Notifications": {
+    "en": "Notifications",
+    "ur": "اطلاعات"
+  },
+  "Notifications (WhatsApp / SMS)": {
+    "en": "Notifications (WhatsApp / SMS)",
+    "ur": "اطلاعات (واٹس ایپ / ایس ایم ایس)"
+  },
+  "Naya order, kam stock, refund aur din ka summary seedha owner ke WhatsApp/SMS par.": {
+    "en": "New order, low stock, refunds and the daily summary straight to the owner's WhatsApp/SMS.",
+    "ur": "نیا آرڈر، کم اسٹاک، رقم واپسی اور دن کا خلاصہ سیدھا مالک کے واٹس ایپ / ایس ایم ایس پر۔"
+  },
+  "Sent: {sent} · Failed: {failed}": {
+    "en": "Sent: {sent} · Failed: {failed}",
+    "ur": "بھیجے: {sent} · ناکام: {failed}"
+  },
+  "Is mahine bheje": {
+    "en": "Sent this month",
+    "ur": "اس ماہ بھیجے"
+  },
+  "Total {total} · Pending {pending}": {
+    "en": "Total {total} · Pending {pending}",
+    "ur": "کل {total} · زیرِ التوا {pending}"
+  },
+  "Fail hue": {
+    "en": "Failed",
+    "ur": "ناکام"
+  },
+  "Outbox se retry kar sakte hain": {
+    "en": "You can retry them from the outbox",
+    "ur": "آؤٹ باکس سے دوبارہ بھیج سکتے ہیں"
+  },
+  "WhatsApp": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ"
+  },
+  "SMS": {
+    "en": "SMS",
+    "ur": "ایس ایم ایس"
+  },
+  "connected": {
+    "en": "connected",
+    "ur": "منسلک"
+  },
+  "credentials nahi": {
+    "en": "no credentials",
+    "ur": "کریڈنشل نہیں"
+  },
+  "Bheje: {count}": {
+    "en": "Sent: {count}",
+    "ur": "بھیجے: {count}"
+  },
+  "Credentials ke baghair messages sirf outbox (dev log) mein jate hain.": {
+    "en": "Without credentials messages only go to the outbox (dev log).",
+    "ur": "کریڈنشل کے بغیر پیغامات صرف آؤٹ باکس (ڈیو لاگ) میں جاتے ہیں۔"
+  },
+  "apps/web/.env.local mein daalein:": {
+    "en": "Add these to apps/web/.env.local:",
+    "ur": "یہ apps/web/.env.local میں ڈالیں:"
+  },
+  "Yahan numbers likhein — comma se alag karke kai numbers bhi de sakte hain.": {
+    "en": "Enter the numbers here — separate several numbers with commas.",
+    "ur": "یہاں نمبر لکھیں — کئی نمبر کوما سے الگ کر کے بھی دے سکتے ہیں۔"
+  },
+  "Owner WhatsApp": {
+    "en": "Owner WhatsApp",
+    "ur": "مالک کا واٹس ایپ"
+  },
+  "Manager WhatsApp": {
+    "en": "Manager WhatsApp",
+    "ur": "مینیجر کا واٹس ایپ"
+  },
+  "Owner SMS": {
+    "en": "Owner SMS",
+    "ur": "مالک کا ایس ایم ایس"
+  },
+  "Daily summary ka waqt": {
+    "en": "Daily summary time",
+    "ur": "روزانہ خلاصے کا وقت"
+  },
+  "Message ki zubaan": {
+    "en": "Message language",
+    "ur": "پیغام کی زبان"
+  },
+  "English": {
+    "en": "English",
+    "ur": "انگریزی"
+  },
+  "Urdu (اردو)": {
+    "en": "Urdu (اردو)",
+    "ur": "اردو"
+  },
+  "WhatsApp par bhejein": {
+    "en": "Send on WhatsApp",
+    "ur": "واٹس ایپ پر بھیجیں"
+  },
+  "SMS par bhejein": {
+    "en": "Send on SMS",
+    "ur": "ایس ایم ایس پر بھیجیں"
+  },
+  "Naya order aane par": {
+    "en": "When a new order arrives",
+    "ur": "نیا آرڈر آنے پر"
+  },
+  "Order tayyar hone par": {
+    "en": "When an order is ready",
+    "ur": "آرڈر تیار ہونے پر"
+  },
+  "Kam stock par": {
+    "en": "On low stock",
+    "ur": "کم اسٹاک پر"
+  },
+  "Refund hone par": {
+    "en": "On refund",
+    "ur": "رقم واپسی پر"
+  },
+  "Roz ka summary": {
+    "en": "Daily summary",
+    "ur": "روزانہ خلاصہ"
+  },
+  "Settings save karein": {
+    "en": "Save settings",
+    "ur": "سیٹنگز محفوظ کریں"
+  },
+  "Test message bhejein": {
+    "en": "Send a test message",
+    "ur": "ٹیسٹ پیغام بھیجیں"
+  },
+  "Abhi queue bhejein": {
+    "en": "Dispatch the queue now",
+    "ur": "ابھی قطار بھیجیں"
+  },
+  "Outbox": {
+    "en": "Outbox",
+    "ur": "آؤٹ باکس"
+  },
+  "Aakhri 30 messages — jo text bahar gaya bilkul wahi yahan bhi hai.": {
+    "en": "Last 30 messages — the text that went out is exactly what you see here.",
+    "ur": "آخری 30 پیغامات — جو متن باہر گیا وہی یہاں بھی ہے۔"
+  },
+  "Abhi koi message nahi bheja gaya.": {
+    "en": "No messages sent yet.",
+    "ur": "ابھی کوئی پیغام نہیں بھیجا گیا۔"
+  },
+  "Waqt": {
+    "en": "Time",
+    "ur": "وقت"
+  },
+  "Event": {
+    "en": "Event",
+    "ur": "ایونٹ"
+  },
+  "Channel": {
+    "en": "Channel",
+    "ur": "چینل"
+  },
+  "Number": {
+    "en": "Number",
+    "ur": "نمبر"
+  },
+  "Text": {
+    "en": "Text",
+    "ur": "متن"
+  },
+  "Status": {
+    "en": "Status",
+    "ur": "حالت"
+  },
+  "Credentials na hone par dev log": {
+    "en": "Dev log when credentials are missing",
+    "ur": "کریڈنشل نہ ہوں تو ڈیو لاگ"
+  },
+  "dev log": {
+    "en": "dev log",
+    "ur": "ڈیو لاگ"
+  },
+  "Dobara": {
+    "en": "Retry",
+    "ur": "دوبارہ"
+  },
+  "Auto dispatch (cron)": {
+    "en": "Auto dispatch (cron)",
+    "ur": "خودکار ڈسپیچ (کرون)"
+  },
+  "Queue khud bhejne ke liye ye endpoint har 5–15 minute par chalayein:": {
+    "en": "Run this endpoint every 5–15 minutes to flush the queue automatically:",
+    "ur": "قطار خودکار بھیجنے کے لیے یہ اینڈ پوائنٹ ہر 5–15 منٹ بعد چلائیں:"
+  },
+  "CRON_SECRET set na ho to sirf admin session se dispatch chalta hai (owner/manager).": {
+    "en": "If CRON_SECRET is not set, dispatch only runs from an admin session (owner/manager).",
+    "ur": "اگر CRON_SECRET سیٹ نہ ہو تو ڈسپیچ صرف ایڈمن سیشن (مالک/مینیجر) سے چلتا ہے۔"
+  },
+  "Roz ka summary bhi isi dispatch se jata hai — waqt settings mein set karein.": {
+    "en": "The daily summary also goes out from this dispatch — set its time in the settings.",
+    "ur": "روزانہ خلاصہ بھی اسی ڈسپیچ سے جاتا ہے — وقت سیٹنگز میں مقرر کریں۔"
+  },
+  "Notification settings save ho gayin.": {
+    "en": "Notification settings saved.",
+    "ur": "اطلاعات کی سیٹنگز محفوظ ہو گئیں۔"
+  },
+  "Test message bhej diya — neeche outbox mein status dekhein.": {
+    "en": "Test message sent — check its status in the outbox below.",
+    "ur": "ٹیسٹ پیغام بھیج دیا — نیچے آؤٹ باکس میں حالت دیکھیں۔"
+  },
+  "Dispatch chal gaya.": {
+    "en": "Dispatch completed.",
+    "ur": "ڈسپیچ مکمل ہو گیا۔"
+  },
+  "Message dobara queue mein daal diya.": {
+    "en": "Message queued again.",
+    "ur": "پیغام دوبارہ قطار میں ڈال دیا۔"
+  },
+  "Form ki values theek nahi hain (time HH:MM format mein likhein).": {
+    "en": "The form values are not valid (write the time as HH:MM).",
+    "ur": "فارم کی ویلیوز درست نہیں (وقت HH:MM میں لکھیں)۔"
+  },
+  "Phone number theek nahi — misaal: 03001234567 ya +923001234567.": {
+    "en": "Phone number is not valid — example: 03001234567 or +923001234567.",
+    "ur": "فون نمبر درست نہیں — مثال: 03001234567 یا +923001234567۔"
+  },
+  "Settings save nahi hui — dobara koshish karein.": {
+    "en": "Settings could not be saved — please try again.",
+    "ur": "سیٹنگز محفوظ نہیں ہوئیں — دوبارہ کوشش کریں۔"
+  },
+  "Pehle owner ka WhatsApp number likhein, phir test bhejein.": {
+    "en": "Enter the owner's WhatsApp number first, then send a test.",
+    "ur": "پہلے مالک کا واٹس ایپ نمبر لکھیں، پھر ٹیسٹ بھیجیں۔"
+  },
+  "Ye message retry nahi ho saka.": {
+    "en": "This message could not be retried.",
+    "ur": "یہ پیغام دوبارہ نہیں بھیجا جا سکا۔"
+  },
+  "Request theek nahi thi.": {
+    "en": "The request was not valid.",
+    "ur": "درخواست درست نہیں تھی۔"
+  },
+  "Order tayyar": {
+    "en": "Order ready",
+    "ur": "آرڈر تیار"
+  },
+  "Din ka summary": {
+    "en": "Daily summary",
+    "ur": "دن کا خلاصہ"
+  },
+  "Refund": {
+    "en": "Refund",
+    "ur": "رقم واپسی"
+  },
+  "Shift close": {
+    "en": "Shift close",
+    "ur": "شفٹ بند"
+  },
+  "Test": {
+    "en": "Test",
+    "ur": "ٹیسٹ"
+  },
+  "sent": {
+    "en": "sent",
+    "ur": "بھیج دیا"
+  },
+  "pending": {
+    "en": "pending",
+    "ur": "زیرِ التوا"
+  },
+  "sending": {
+    "en": "sending",
+    "ur": "بھیجا جا رہا ہے"
+  },
+  "failed": {
+    "en": "failed",
+    "ur": "ناکام"
+  },
+  "skipped": {
+    "en": "skipped",
+    "ur": "چھوڑ دیا"
+  },
+  "Campaigns": {
+    "en": "Campaigns",
+    "ur": "مہمات"
+  },
+  "Campaigns (WhatsApp / SMS)": {
+    "en": "Campaigns (WhatsApp / SMS)",
+    "ur": "مہمات (واٹس ایپ / ایس ایم ایس)"
+  },
+  "Customers ko offer bhejein — segment chunein, message likhein, baqi outbox khud karta hai.": {
+    "en": "Send offers to customers — pick a segment, write the message, the outbox does the rest.",
+    "ur": "گاہکوں کو آفر بھیجیں — سیگمنٹ چنیں، پیغام لکھیں، باقی آؤٹ باکس خود کرتا ہے۔"
+  },
+  "Audience: {count} customers": {
+    "en": "Audience: {count} customers",
+    "ur": "آڈینس: {count} گاہک"
+  },
+  "Queue: {queued} · Bheje: {sent}": {
+    "en": "Queued: {queued} · Sent: {sent}",
+    "ur": "قطار: {queued} · بھیجے: {sent}"
+  },
+  "Skip hue: {count}": {
+    "en": "Skipped: {count}",
+    "ur": "چھوڑے: {count}"
+  },
+  "Credentials na hon to messages sirf outbox (dev log) mein jate hain — Campaigns test karne ke liye kaafi hai.": {
+    "en": "Without credentials messages only go to the outbox (dev log) — enough to test campaigns.",
+    "ur": "کریڈنشل نہ ہوں تو پیغامات صرف آؤٹ باکس (ڈیو لاگ) میں جاتے ہیں — مہمات ٹیسٹ کرنے کے لیے کافی ہے۔"
+  },
+  "Audience (kitne customers hain)": {
+    "en": "Audience (how many customers)",
+    "ur": "آڈینس (کتنے گاہک ہیں)"
+  },
+  "Marketing consent sirf opted-in customers ko message bhejne deta hai.": {
+    "en": "Marketing consent means only opted-in customers get the message.",
+    "ur": "مارکیٹنگ کنسینٹ کا مطلب ہے کہ صرف رضامند گاہکوں کو پیغام جاتا ہے۔"
+  },
+  "{total} total · {opted} opted-in": {
+    "en": "{total} total · {opted} opted-in",
+    "ur": "کل {total} · رضامند {opted}"
+  },
+  "Nayi campaign": {
+    "en": "New campaign",
+    "ur": "نئی مہم"
+  },
+  "Message mein {name}, {phone} aur {restaurant} placeholders use kar sakte hain.": {
+    "en": "You can use {name}, {phone} and {restaurant} placeholders in the message.",
+    "ur": "پیغام میں {name}، {phone} اور {restaurant} پلیس ہولڈر استعمال کر سکتے ہیں۔"
+  },
+  "Campaign ka naam": {
+    "en": "Campaign name",
+    "ur": "مہم کا نام"
+  },
+  "Kisko bhejein": {
+    "en": "Send to",
+    "ur": "کس کو بھیجیں"
+  },
+  "Zubaan": {
+    "en": "Language",
+    "ur": "زبان"
+  },
+  "Kab bhejein (khali = abhi nahi)": {
+    "en": "When to send (empty = not now)",
+    "ur": "کب بھیجیں (خالی = ابھی نہیں)"
+  },
+  "Sirf opted-in customers": {
+    "en": "Only opted-in customers",
+    "ur": "صرف رضامند گاہک"
+  },
+  "Message": {
+    "en": "Message",
+    "ur": "پیغام"
+  },
+  "Assalam-o-Alaikum {name}! Aaj {restaurant} par 20% chhoot — code EID20. Offer sirf aaj tak.": {
+    "en": "Hello {name}! 20% off at {restaurant} today — code EID20. Today only.",
+    "ur": "اسلام علیکم {name}! آج {restaurant} پر 20% رعایت — کوڈ EID20۔ آفر صرف آج تک۔"
+  },
+  "Assalam-o-Alaikum {name}! {restaurant} par aaj 20% chhoot — code EID20.": {
+    "en": "Hello {name}! 20% off at {restaurant} today — code EID20.",
+    "ur": "اسلام علیکم {name}! آج {restaurant} پر 20% رعایت — کوڈ EID20۔"
+  },
+  "Misaal:": {
+    "en": "Example:",
+    "ur": "مثال:"
+  },
+  "Campaign banaen": {
+    "en": "Create campaign",
+    "ur": "مہم بنائیں"
+  },
+  "Campaign banate waqt audience ka snapshot le liya jata hai — count kabhi badalta nahi.": {
+    "en": "The audience is snapshotted when the campaign is created — the count never changes.",
+    "ur": "مہم بناتے وقت آڈینس کا اسنیپ شاٹ لے لیا جاتا ہے — تعداد کبھی نہیں بدلتی۔"
+  },
+  "Abhi koi campaign nahi bani.": {
+    "en": "No campaigns yet.",
+    "ur": "ابھی کوئی مہم نہیں بنی۔"
+  },
+  "Audience": {
+    "en": "Audience",
+    "ur": "آڈینس"
+  },
+  "Recipients": {
+    "en": "Recipients",
+    "ur": "وصول کنندگان"
+  },
+  "scheduled": {
+    "en": "scheduled",
+    "ur": "شیڈول"
+  },
+  "Tafseel": {
+    "en": "Details",
+    "ur": "تفصیل"
+  },
+  "Abhi bhejein": {
+    "en": "Send now",
+    "ur": "ابھی بھیجیں"
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ"
+  },
+  "Total": {
+    "en": "Total",
+    "ur": "کل"
+  },
+  "Bheje": {
+    "en": "Sent",
+    "ur": "بھیجے"
+  },
+  "Baqi": {
+    "en": "Remaining",
+    "ur": "باقی"
+  },
+  "Fail": {
+    "en": "Failed",
+    "ur": "ناکام"
+  },
+  "Skip": {
+    "en": "Skipped",
+    "ur": "چھوڑے"
+  },
+  "Message (jaise customer ko jayega)": {
+    "en": "Message (as the customer will get it)",
+    "ur": "پیغام (جیسے گاہک کو جائے گا)"
+  },
+  "Customer": {
+    "en": "Customer",
+    "ur": "گاہک"
+  },
+  "Guest": {
+    "en": "Guest",
+    "ur": "گاہک"
+  },
+  "Scheduled campaigns aur outbox bhejne ke liye ye endpoint chalayein:": {
+    "en": "Run this endpoint to send scheduled campaigns and the outbox:",
+    "ur": "شیڈول مہمات اور آؤٹ باکس بھیجنے کے لیے یہ اینڈ پوائنٹ چلائیں:"
+  },
+  "Ye route /api/notifications/dispatch ki tarah CRON_SECRET ya owner/manager session se chalta hai.": {
+    "en": "Like /api/notifications/dispatch, this route works with CRON_SECRET or an owner/manager session.",
+    "ur": "/api/notifications/dispatch کی طرح یہ روٹ CRON_SECRET یا مالک/مینیجر سیشن سے چلتا ہے۔"
+  },
+  "Sab customers": {
+    "en": "All customers",
+    "ur": "تمام گاہک"
+  },
+  "Naye customers (1 order)": {
+    "en": "New customers (1 order)",
+    "ur": "نئے گاہک (1 آرڈر)"
+  },
+  "Repeat customers": {
+    "en": "Repeat customers",
+    "ur": "بار بار آنے والے گاہک"
+  },
+  "Lapsed (30 din se nahi aaye)": {
+    "en": "Lapsed (no visit in 30 days)",
+    "ur": "غائب (30 دن سے نہیں آئے)"
+  },
+  "High value (gold)": {
+    "en": "High value (gold)",
+    "ur": "ہائی ویلیو (گولڈ)"
+  },
+  "Poori list — sabse zyada reach, magar sabse zyada kharcha.": {
+    "en": "The whole list — biggest reach, biggest cost.",
+    "ur": "پوری فہرست — سب سے زیادہ رسائی، مگر سب سے زیادہ خرچ۔"
+  },
+  "Pehli dafa aaye — inko dobara laane ka mauqa sabse zyada.": {
+    "en": "First-time visitors — the biggest chance to bring them back.",
+    "ur": "پہلی بار آئے — انہیں دوبارہ لانے کا سب سے بڑا موقع۔"
+  },
+  "2+ orders — loyal log, inhe naya item try karwayen.": {
+    "en": "2+ orders — loyal guests, get them to try something new.",
+    "ur": "2+ آرڈر — وفادار گاہک، انہیں نیا آئٹم آزمانے دیں۔"
+  },
+  "30 din se zyada ho gaye — win-back offer (sabse zyada faida).": {
+    "en": "More than 30 days — a win-back offer pays off the most.",
+    "ur": "30 دن سے زیادہ ہو گئے — واپسی کی آفر سب سے زیادہ فائدہ دیتی ہے۔"
+  },
+  "Gold tier — premium items aur early access.": {
+    "en": "Gold tier — premium items and early access.",
+    "ur": "گولڈ ٹیر — پریمیم آئٹمز اور ارلی ایکسس۔"
+  },
+  "Draft": {
+    "en": "Draft",
+    "ur": "ڈرافٹ"
+  },
+  "Scheduled": {
+    "en": "Scheduled",
+    "ur": "شیڈول"
+  },
+  "Ja rahi hai": {
+    "en": "Sending",
+    "ur": "جا رہی ہے"
+  },
+  "Bhej di gayi": {
+    "en": "Sent",
+    "ur": "بھیج دی گئی"
+  },
+  "Cancelled": {
+    "en": "Cancelled",
+    "ur": "منسوخ"
+  },
+  "Campaign ban gayi — audience ka snapshot le liya gaya hai.": {
+    "en": "Campaign created — the audience has been snapshotted.",
+    "ur": "مہم بن گئی — آڈینس کا اسنیپ شاٹ لے لیا گیا ہے۔"
+  },
+  "Messages outbox mein chale gaye.": {
+    "en": "Messages are in the outbox.",
+    "ur": "پیغامات آؤٹ باکس میں چلے گئے۔"
+  },
+  "Campaign cancel ho gayi.": {
+    "en": "Campaign cancelled.",
+    "ur": "مہم منسوخ ہو گئی۔"
+  },
+  "Form theek nahi hai — naam 2+ characters aur message khali na ho.": {
+    "en": "The form is not valid — the name needs 2+ characters and the message cannot be empty.",
+    "ur": "فارم درست نہیں — نام 2+ حروف اور پیغام خالی نہ ہو۔"
+  },
+  "Sirf {name}, {phone} aur {restaurant} placeholders chalte hain.": {
+    "en": "Only {name}, {phone} and {restaurant} placeholders are supported.",
+    "ur": "صرف {name}، {phone} اور {restaurant} پلیس ہولڈر چلتے ہیں۔"
+  },
+  "Campaign save nahi hui — dobara koshish karein.": {
+    "en": "The campaign could not be saved — please try again.",
+    "ur": "مہم محفوظ نہیں ہوئی — دوبارہ کوشش کریں۔"
+  },
+  "Campaign cancel nahi ho saki.": {
+    "en": "The campaign could not be cancelled.",
+    "ur": "مہم منسوخ نہیں ہو سکی۔"
+  },
+  "Assalam-o-Alaikum": {
+    "en": "Welcome back",
+    "ur": "خوش آمدید"
+  },
+  "aaj ka hisaab": {
+    "en": "today's numbers",
+    "ur": "آج کا حساب"
+  },
+  "Din band karein": {
+    "en": "Close the day",
+    "ur": "دن بند کریں"
+  },
+  "Dhyan dein": {
+    "en": "Needs attention",
+    "ur": "توجہ دیں"
+  },
+  "dekhein": {
+    "en": "open",
+    "ur": "دیکھیں"
+  },
+  "Aaj ki sale": {
+    "en": "Today's sales",
+    "ur": "آج کی فروخت"
+  },
+  "Average bill": {
+    "en": "Average bill",
+    "ur": "اوسط بل"
+  },
+  "Gallay mein cash": {
+    "en": "Cash in the drawer",
+    "ur": "گلے میں نقد"
+  },
+  "Cash orders se aaj": {
+    "en": "From today's cash orders",
+    "ur": "آج کے نقد آرڈرز سے"
+  },
+  "Kal {amount} ka farq tha": {
+    "en": "Yesterday had a {amount} difference",
+    "ur": "کل {amount} کا فرق تھا"
+  },
+  "Sab se zyada bikne wale": {
+    "en": "Best sellers",
+    "ur": "سب سے زیادہ بکنے والے"
+  },
+  "Aaj abhi koi order nahi hua": {
+    "en": "No orders yet today",
+    "ur": "آج ابھی کوئی آرڈر نہیں ہوا"
+  },
+  "Stock dekhein": {
+    "en": "Open stock",
+    "ur": "اسٹاک دیکھیں"
+  },
+  "Aaj ke 3 kaam": {
+    "en": "Three things for today",
+    "ur": "آج کے تین کام"
+  },
+  "Naya order lagayein (POS)": {
+    "en": "Take a new order (POS)",
+    "ur": "نیا آرڈر لگائیں (POS)"
+  },
+  "Koi item khatam ho gaya? yahan 86 karein": {
+    "en": "An item ran out? mark it 86 here",
+    "ur": "کوئی آئٹم ختم ہو گیا؟ یہاں 86 کریں"
+  },
+  "Aaj ka kharcha likh dein": {
+    "en": "Log today's expense",
+    "ur": "آج کا خرچ لکھ دیں"
+  },
+  "Tafseel (technical)": {
+    "en": "Details (technical)",
+    "ur": "تفصیل (تکنیکی)"
+  },
+  "Tax (aaj)": {
+    "en": "Tax (today)",
+    "ur": "ٹیکس (آج)"
+  },
+  "Kharcha (aaj)": {
+    "en": "Expenses (today)",
+    "ur": "خرچ (آج)"
+  },
+  "Branches / zubaan": {
+    "en": "Branches / language",
+    "ur": "برانچیں / زبان"
+  },
+  "Tenant": {
+    "en": "Business",
+    "ur": "کاروبار"
+  },
+  "Tenant nahi mila — app ko subdomain se kholein (jaise demo.localhost:3000).": {
+    "en": "Business not found — open the app through its subdomain (e.g. demo.localhost:3000).",
+    "ur": "کاروبار نہیں ملا — ایپ کو اس کے سب ڈومین سے کھولیں (مثلاً demo.localhost:3000)۔"
+  },
+  "Kal kuch nahi bika": {
+    "en": "Nothing sold yesterday",
+    "ur": "کل کچھ نہیں بکا"
+  },
+  "kal se": {
+    "en": "vs yesterday",
+    "ur": "کل کے مقابلے"
+  },
+  "{count} cheezein khatam hone wali hain": {
+    "en": "{count} items are about to run out",
+    "ur": "{count} چیزیں ختم ہونے والی ہیں"
+  },
+  "Kal ka din band nahi hua — cash ka hisaab baqi hai": {
+    "en": "Yesterday was not closed — cash count is pending",
+    "ur": "کل کا دن بند نہیں ہوا — نقد کا حساب باقی ہے"
+  },
+  "Aaj {count} refund hue ({amount})": {
+    "en": "{count} refunds today ({amount})",
+    "ur": "آج {count} رقم واپسی ہوئی ({amount})"
+  },
+  "Gallay mein {amount} ka farq tha": {
+    "en": "The drawer was off by {amount}",
+    "ur": "گلے میں {amount} کا فرق تھا"
+  },
+  "{count} campaign draft mein pari hai": {
+    "en": "{count} campaign is still a draft",
+    "ur": "{count} مہم ڈرافٹ میں پڑی ہے"
+  },
+  "Kal": {
+    "en": "Yesterday",
+    "ur": "کل"
+  },
+  "Roz ka kaam": {
+    "en": "Everyday",
+    "ur": "روزمرہ"
+  },
+  "Aaj ki sale, munafa aur zaroori baatein": {
+    "en": "Today's sales, profit and things to know",
+    "ur": "آج کی فروخت، منافع اور ضروری باتیں"
+  },
+  "Sale, orders aur din ka hisaab": {
+    "en": "Sales, orders and day-by-day numbers",
+    "ur": "فروخت، آرڈرز اور دن کا حساب"
+  },
+  "Cash gin kar din ka hisaab band": {
+    "en": "Count the cash and close the day",
+    "ur": "نقد گن کر دن کا حساب بند کریں"
+  },
+  "Menu aur stock": {
+    "en": "Menu & stock",
+    "ur": "مینو اور اسٹاک"
+  },
+  "Items, price aur 86 (khatam) control": {
+    "en": "Items, prices and 86 (out of stock)",
+    "ur": "آئٹمز، قیمت اور 86 (ختم) کنٹرول"
+  },
+  "Stock": {
+    "en": "Stock",
+    "ur": "اسٹاک"
+  },
+  "Maal kitna hai, kya kharidna hai": {
+    "en": "How much is left, what to buy",
+    "ur": "مال کتنا ہے، کیا خریدنا ہے"
+  },
+  "Ek plate mein kitna maal lagta hai": {
+    "en": "How much stock one plate uses",
+    "ur": "ایک پلیٹ میں کتنا مال لگتا ہے"
+  },
+  "Kaun kitni dafa aaya, kitna kharch kiya": {
+    "en": "Who came how often and spent how much",
+    "ur": "کون کتنی بار آیا، کتنا خرچ کیا"
+  },
+  "Points aur vouchers ka program": {
+    "en": "Points and voucher program",
+    "ur": "پوائنٹس اور واؤچر پروگرام"
+  },
+  "Sab customers ko offer bhejein": {
+    "en": "Send an offer to all customers",
+    "ur": "تمام گاہکوں کو آفر بھیجیں"
+  },
+  "Paisa": {
+    "en": "Money",
+    "ur": "پیسہ"
+  },
+  "Munafa / nuqsan": {
+    "en": "Profit / loss",
+    "ur": "منافع / نقصان"
+  },
+  "Kamai, kharcha aur bacha hua": {
+    "en": "Earnings, spending and what is left",
+    "ur": "کمائی، خرچ اور بچا ہوا"
+  },
+  "Kiraya, bijli, tankha wagaira": {
+    "en": "Rent, electricity, wages and more",
+    "ur": "کرایہ، بجلی، تنخواہ وغیرہ"
+  },
+  "Paise wapas kiye gaye orders": {
+    "en": "Orders that were refunded",
+    "ur": "جن آرڈرز کے پیسے واپس کیے"
+  },
+  "Coupon aur chhoot ke code": {
+    "en": "Coupon and discount codes",
+    "ur": "کوپن اور رعایت کے کوڈ"
+  },
+  "Advanced (setup)": {
+    "en": "Advanced (setup)",
+    "ur": "ایڈوانس (سیٹ اپ)"
+  },
+  "Doosri branch jodein ya badlein": {
+    "en": "Add or edit another branch",
+    "ur": "دوسری برانچ جوڑیں یا بدلیں"
+  },
+  "Kasai/waiter ka login aur PIN": {
+    "en": "Staff logins and PINs",
+    "ur": "عملے کا لاگ ان اور پن"
+  },
+  "WhatsApp/SMS par khabar": {
+    "en": "Alerts on WhatsApp/SMS",
+    "ur": "واٹس ایپ / ایس ایم ایس پر خبر"
+  },
+  "Customer apne phone se order kare": {
+    "en": "Let customers order from their phone",
+    "ur": "گاہک اپنے فون سے آرڈر کرے"
+  },
+  "Roz ka summary ka text": {
+    "en": "The daily summary text",
+    "ur": "روزانہ خلاصے کا متن"
+  },
+  "Excel/CSV se data laayein": {
+    "en": "Bring data in from Excel/CSV",
+    "ur": "ایکسل/سی ایس وی سے ڈیٹا لائیں"
+  },
+  "Data bahar nikaalein (backup)": {
+    "en": "Take your data out (backup)",
+    "ur": "ڈیٹا باہر نکالیں (بیک اپ)"
+  },
+  "Receipt, tax aur app setting": {
+    "en": "Receipt, tax and app settings",
+    "ur": "رسید، ٹیکس اور ایپ سیٹنگ"
+  },
+  "Rang aur look badlein": {
+    "en": "Change colours and look",
+    "ur": "رنگ اور لُک بدلیں"
+  },
+  "Mukammal": {
+    "en": "Completed",
+    "ur": "مکمل"
+  },
+  "Line hatao": {
+    "en": "Remove line",
+    "ur": "لائن ہٹائیں"
+  },
+  "Order #{number} mil gaya": {
+    "en": "Order #{number} placed",
+    "ur": "آرڈر #{number} مل گیا"
+  },
+  "Opted in — offers bhej sakte hain": {
+    "en": "Opted in — you can send offers",
+    "ur": "رضامند — آفرز بھیج سکتے ہیں"
+  },
+  "Opted out — offers nahi bhejein": {
+    "en": "Opted out — do not send offers",
+    "ur": "انکار — آفرز نہ بھیجیں"
+  },
+  "Sab kuch stock mein hai": {
+    "en": "Everything is in stock",
+    "ur": "سب کچھ اسٹاک میں ہے"
+  },
+  "Kam stock items: {count}": {
+    "en": "Low stock items: {count}",
+    "ur": "کم اسٹاک اشیاء: {count}"
+  },
+  "Stock reports": {
+    "en": "Stock reports",
+    "ur": "اسٹاک رپورٹس"
+  },
+  "Khapat, wastage aur stock ki value": {
+    "en": "Usage, wastage and stock value",
+    "ur": "خرچ، ضیاع اور اسٹاک کی قیمت"
+  },
+  "Item tap karein, phir Send to kitchen": {
+    "en": "Tap an item, then Send to kitchen",
+    "ur": "آئٹم پر ٹیپ کریں، پھر کچن بھیجیں"
+  },
+  "Order (bill)": {
+    "en": "Order (bill)",
+    "ur": "آرڈر (بل)"
+  },
+  "No items yet — tap an item": {
+    "en": "No items yet — tap an item",
+    "ur": "ابھی کوئی آئٹم نہیں — آئٹم پر ٹیپ کریں"
+  },
+  "Subtotal": {
+    "en": "Subtotal",
+    "ur": "ذیلی رقم"
+  },
+  "Add discount": {
+    "en": "Add discount",
+    "ur": "رعایت لگائیں"
+  },
+  "Send to kitchen": {
+    "en": "Send to kitchen",
+    "ur": "کچن بھیجیں"
+  },
+  "Saving…": {
+    "en": "Saving…",
+    "ur": "محفوظ ہو رہا ہے…"
+  },
+  "Online": {
+    "en": "Online",
+    "ur": "آن لائن"
+  },
+  "Offline": {
+    "en": "Offline",
+    "ur": "آف لائن"
+  },
+  "Tafseel (tax, service, rounding)": {
+    "en": "Details (tax, service, rounding)",
+    "ur": "تفصیل (ٹیکس، سروس، راؤنڈنگ)"
+  },
+  "Queue offline order": {
+    "en": "Queue offline order",
+    "ur": "آف لائن آرڈر قطار میں لگائیں"
+  },
+  "Open menu": {
+    "en": "Open menu",
+    "ur": "مینو کھولیں"
+  },
+  "POS screen": {
+    "en": "POS screen",
+    "ur": "پی او ایس اسکرین"
+  },
+  "Kitchen screen": {
+    "en": "Kitchen screen",
+    "ur": "کچن اسکرین"
+  },
+  "View cart": {
+    "en": "View cart",
+    "ur": "بل دیکھیں"
+  },
+  "Close cart": {
+    "en": "Close cart",
+    "ur": "بل بند کریں"
+  },
+  "items": {
+    "en": "items",
+    "ur": "آئٹمز"
+  },
+  "Install app": {
+    "en": "Install app",
+    "ur": "ایپ انسٹال کریں"
+  },
+  "Add to your home screen — one tap to open": {
+    "en": "Add to your home screen — one tap to open",
+    "ur": "ہوم اسکرین پر لگائیں — ایک ٹیپ میں کھلے"
+  },
+  "Not now": {
+    "en": "Not now",
+    "ur": "ابھی نہیں"
+  },
+  "You are offline — orders are saved and will sync": {
+    "en": "You are offline — orders are saved and will sync",
+    "ur": "آپ آف لائن ہیں — آرڈر محفوظ ہیں، خود بھیج دیے جائیں گے"
+  },
+  "Back online": {
+    "en": "Back online",
+    "ur": "دوبارہ آن لائن"
+  },
+  "No internet": {
+    "en": "No internet",
+    "ur": "انٹرنیٹ نہیں ہے"
+  },
+  "This screen needs internet. Saved orders are safe and will sync by themselves.": {
+    "en": "This screen needs internet. Saved orders are safe and will sync by themselves.",
+    "ur": "یہ اسکرین انٹرنیٹ مانگتی ہے۔ محفوظ آرڈر محفوظ ہیں اور خود بھیج دیے جائیں گے۔"
+  },
+  "Try again": {
+    "en": "Try again",
+    "ur": "دوبارہ کوشش کریں"
+  }
+}

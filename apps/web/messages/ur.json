@@ -1,0 +1,62 @@
+{
+  "app": {
+    "name": "ریسٹورنٹ SaaS",
+    "tagline": "مکمل ریسٹورنٹ مینجمنٹ"
+  },
+  "nav": {
+    "dashboard": "ڈیش بورڈ",
+    "settings": "سیٹنگز",
+    "theme": "تھیم",
+    "staff": "عملہ",
+    "platform": "پلیٹ فارم",
+    "logout": "لاگ آؤٹ",
+    "menu": "مینو"
+  },
+  "auth": {
+    "login": "لاگ ان",
+    "email": "ای میل",
+    "password": "پاس ورڈ",
+    "pinLogin": "عملے کا PIN لاگ ان",
+    "pin": "PIN",
+    "selectStaff": "عملے کا رکن منتخب کریں",
+    "invalidCredentials": "غلط معلومات",
+    "locked": "بہت زیادہ ناکام کوششیں۔ بعد میں دوبارہ کوشش کریں۔",
+    "noStaff": "اس مقام کے لیے کوئی اسٹاف مقرر نہیں ہے۔",
+    "rateLimited": "بہت زیادہ کوششیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔",
+    "unknownTenant": "یہ پتہ کسی ریستوران سے منسلک نہیں ہے۔",
+    "sessionRequired": "پہلے اپنے PIN سے رجسٹر پر لاگ ان کریں۔"
+  },
+  "common": {
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ",
+    "publish": "شائع کریں",
+    "rollback": "واپس لیں",
+    "draft": "مسودہ",
+    "published": "شائع شدہ",
+    "active": "فعال",
+    "suspended": "معطل",
+    "activate": "فعال کریں",
+    "suspend": "معطل کریں"
+  },
+  "pos": {
+    "title": "پوائنٹ آف سیل",
+    "endShift": "شفٹ ختم کریں",
+    "cart": "ٹوکری",
+    "empty": "ابھی کوئی آئٹم نہیں",
+    "subtotal": "ذیلی رقم",
+    "tax": "ٹیکس",
+    "service": "سروس",
+    "rounding": "راؤنڈنگ",
+    "total": "کل",
+    "send": "کچن بھیجیں",
+    "queueOffline": "آف لائن آرڈر قطار میں رکھیں",
+    "saving": "محفوظ ہو رہا ہے…",
+    "online": "آن لائن",
+    "offline": "آف لائن",
+    "queued": "{count} قطار میں",
+    "addToCart": "ٹوکری میں ڈالیں",
+    "cancel": "منسوخ",
+    "unavailable": "دستیاب نہیں",
+    "kitchen": "کچن"
+  }
+}

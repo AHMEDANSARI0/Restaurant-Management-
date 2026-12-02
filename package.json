@@ -1,0 +1,41 @@
+{
+  "name": "restaurant-saas",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --workspace web",
+    "setup": "node scripts/setup-env.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "conn": "node scripts/check-conn.mjs",
+    "db:check": "node scripts/check-conn.mjs",
+    "sql:all": "node scripts/combine-migrations.mjs",
+    "build": "npm run build --workspace web",
+    "start": "npm run start --workspace web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace web",
+    "test:security": "npm run test:security --workspace web",
+    "test:security:sql": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f tests/security/setup.sql -f supabase/migrations/0001_foundation.sql -f supabase/migrations/0002_seed.sql -f supabase/migrations/0003_menu_tax.sql -f supabase/migrations/0004_orders.sql -f supabase/migrations/0005_seed_menu.sql -f supabase/migrations/0006_kds.sql -f supabase/migrations/0007_payments.sql -f supabase/migrations/0008_refunds_reports.sql -f supabase/migrations/0009_discounts.sql -f supabase/migrations/0010_public_ordering.sql -f supabase/migrations/0011_inventory.sql -f supabase/migrations/0012_crm.sql -f supabase/migrations/0013_imports.sql -f supabase/migrations/0014_expenses.sql -f supabase/migrations/0015_branches.sql -f tests/security/rls.sql -f tests/security/orders.sql -f tests/security/kds.sql -f tests/security/payments.sql -f tests/security/refunds.sql -f tests/security/discounts.sql -f tests/security/public_ordering.sql -f tests/security/inventory.sql -f tests/security/crm.sql -f tests/security/imports.sql -f tests/security/expenses.sql -f tests/security/branches.sql -f tests/security/notifications.sql -f tests/security/campaigns.sql",
+    "test:e2e": "npm run test:e2e --workspace web",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.6.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
