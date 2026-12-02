@@ -17,6 +17,8 @@ export type OrderPayloadInput = {
   totals: OrderTotals;
   cart: readonly CartLine[];
   tableLabel?: string | null;
+  /** Phase 22: dine-in table (dining_tables). RPC isay nahi parhta — API attach karta hai. */
+  tableId?: string | null;
   customerName?: string | null;
   customerPhone?: string | null;
   notes?: string | null;
@@ -41,6 +43,7 @@ export function buildOrderPayload(input: OrderPayloadInput): Record<string, unkn
     status: input.status ?? "sent_to_kitchen",
     source: input.source ?? "pos",
     table_label: input.tableLabel ?? null,
+    table_id: input.tableId ?? null,
     customer_name: input.customerName ?? null,
     customer_phone: input.customerPhone ?? null,
     notes: input.notes ?? null,

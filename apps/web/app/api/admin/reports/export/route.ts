@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { enforceLimit, limitHeaders } from "@/lib/api/limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createServerClient_ } from "@/lib/supabase/server";
 import { resolveAdminScope, todayISO } from "@/lib/reports/access";
@@ -24,6 +25,15 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const supabase = await createServerClient_();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  // Phase 21: report export 10 dafa per minute.
+  const limited = await enforceLimit(`reports-export:${auth.user.id}`, 10, 60);
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "too_many_exports", retryAfter: limited.retryAfterSeconds },
+      { status: 429, headers: limitHeaders(limited.retryAfterSeconds) },
+    );
+  }
 
   const scope = await resolveAdminScope();
   if (!scope) return NextResponse.json({ error: "no_tenant" }, { status: 400 });

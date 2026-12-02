@@ -38,12 +38,23 @@ type CartLine = {
   modifiers: { optionId: string; name: string; priceDeltaMinor: number; quantity: number }[];
 };
 
+/** Phase 22 — dine-in table ka chhota view (POS ko poora board nahi chahiye). */
+export type PosTableOption = {
+  id: string;
+  label: string;
+  code: string;
+  seats: number;
+  busy: boolean;
+  dueMinor: number;
+};
+
 type Props = {
   menu: PosMenu;
   settings: TerminalSettings;
   tenantId: string;
   profileRole: string;
   paymentMethods: PaymentMethod[];
+  tables?: PosTableOption[];
 };
 
 type PendingOrder = {
@@ -52,7 +63,7 @@ type PendingOrder = {
   totalMinor: number;
 };
 
-export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMethods }: Props) {
+export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMethods, tables = [] }: Props) {
   const tr = useTr();
   const canManageDiscounts = profileRole === "owner" || profileRole === "manager";
   const [cart, setCart] = useState<CartLine[]>([]);
@@ -68,6 +79,10 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
   const [discount, setDiscount] = useState<AppliedDiscount | null>(null);
   /** Phase 19 — mobile par cart ek slide-up sheet hai (desktop par side panel). */
   const [cartOpen, setCartOpen] = useState(false);
+  /** Phase 22 — dine-in ya takeaway, aur kaunsi table. */
+  const [orderType, setOrderType] = useState<"dine_in" | "takeaway">("takeaway");
+  const [tableId, setTableId] = useState<string>("");
+  const [tableState, setTableState] = useState<PosTableOption[]>(tables);
   const syncing = useRef(false);
 
   const currency = useMemo(() => {
@@ -300,13 +315,20 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
 
   const submitOrder = useCallback(async () => {
     if (cart.length === 0 || submitting) return;
+
+    // Phase 22: dine-in order table ke baghair nahi — warna bill kis par jaye
+    if (orderType === "dine_in" && tableState.length > 0 && !tableId) {
+      setFlash({ kind: "error", text: tr("Pick a table first") });
+      return;
+    }
     setSubmitting(true);
 
     const clientOrderId = crypto.randomUUID();
     const payload = JSON.stringify({
       clientOrderId,
       idempotencyKey: `${tenantId}:${clientOrderId}`,
-      orderType: "takeaway" as const,
+      orderType,
+      tableId: orderType === "dine_in" && tableId ? tableId : undefined,
       discount:
         discount?.type === "coupon"
           ? { type: "coupon" as const, code: discount.code }
@@ -358,6 +380,17 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
           totals: { totalMinor: number };
         };
         setFlash({ kind: "ok", text: `Order #${data.orderNumber} saved` });
+
+        // Phase 22: table ka bill foran update (page refresh ka intezaar nahi)
+        if (orderType === "dine_in" && tableId) {
+          setTableState((previous) =>
+            previous.map((table) =>
+              table.id === tableId
+                ? { ...table, busy: true, dueMinor: table.dueMinor + data.totals.totalMinor }
+                : table,
+            ),
+          );
+        }
         setPendingOrder({
           orderId: data.orderId,
           orderNumber: data.orderNumber,
@@ -376,12 +409,14 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
 
     setDiscount(null);
     setSubmitting(false);
-  }, [cart, discount, online, submitting, tenantId]);
+  }, [cart, discount, online, submitting, tenantId, orderType, tableId, tableState.length, tr]);
 
   const categories = menu.categories;
   const visibleItems = categories.find((c) => c.id === activeCategory)?.items ?? [];
   const queued = pendingCount(queue);
   const modifierGroups = modifierSheetItem ? groupsForItem(modifierSheetItem.id) : [];
+  const selectedTable = orderType === "dine_in" ? (tableState.find((t) => t.id === tableId) ?? null) : null;
+  const dineInMissing = orderType === "dine_in" && tableState.length > 0 && !tableId;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 pb-28 lg:flex-row lg:pb-3">
@@ -429,7 +464,9 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
             <p className="text-[11px] text-muted-foreground">
               {cart.length === 0
                 ? tr("No items yet — tap an item")
-                : `${cart.length} ${tr("items")} · ${online ? tr("Online") : tr("Offline")}`}
+                : `${cart.length} ${tr("items")} · ${online ? tr("Online") : tr("Offline")}${
+                    selectedTable ? ` · ${selectedTable.label}` : ""
+                  }`}
             </p>
             <p className="font-heading text-lg font-semibold tabular-nums">{money(totals?.totalMinor ?? 0)}</p>
           </div>
@@ -470,6 +507,66 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
               <Icon name="x" className="size-4" />
             </button>
           </div>
+        </div>
+
+        {/* Phase 22 — takeaway ya dine-in, aur dine-in par table (dropdown) */}
+        <div className="rounded-md border p-2">
+          <div className="flex items-center gap-1">
+            {(
+              [
+                ["takeaway", tr("Takeaway")],
+                ["dine_in", tr("Dine-in")],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setOrderType(value)}
+                aria-pressed={orderType === value}
+                className={`min-h-[40px] flex-1 rounded-md border px-2 text-sm ${
+                  orderType === value ? "bg-primary text-primary-foreground" : "bg-card"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {orderType === "dine_in" && (
+            <div className="mt-2">
+              {tableState.length === 0 ? (
+                <p className="text-xs text-muted-foreground">{tr("No tables yet — add them under Tables")}</p>
+              ) : (
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs text-muted-foreground">{tr("Table")}</span>
+                  <select
+                    aria-label={tr("Table")}
+                    value={tableId}
+                    onChange={(event) => setTableId(event.target.value)}
+                    className="h-11 w-full rounded-md border bg-card px-2 text-sm"
+                  >
+                    <option value="">{tr("Pick a table")}</option>
+                    {tableState.map((table) => (
+                      <option key={table.id} value={table.id}>
+                        {table.busy
+                          ? `${table.label} · ${money(table.dueMinor)} ${tr("due")}`
+                          : `${table.label} · ${tr("free")}`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {selectedTable && (
+                <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                  <Icon name="table" className="size-3.5" />
+                  {selectedTable.busy
+                    ? `${tr("Bill so far")} ${money(selectedTable.dueMinor)}`
+                    : `${selectedTable.seats} ${tr("seats")} · ${tr("free")}`}
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         <ul className="flex min-h-[120px] flex-1 flex-col gap-2 overflow-y-auto overscroll-contain">

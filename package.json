@@ -18,7 +18,9 @@
     "test:e2e": "npm run test:e2e --workspace web",
     "db:push": "supabase db push",
     "db:reset": "supabase db reset",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "backup": "node scripts/backup.mjs",
+    "load:test": "node scripts/load-test.mjs"
   },
   "devDependencies": {
     "husky": "^9.1.7",

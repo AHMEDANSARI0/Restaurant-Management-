@@ -1,19 +1,35 @@
 import { getTr } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
 import { loadPublicBranch } from "@/lib/public/menu";
+import { loadTableByQrToken } from "@/lib/tables/data";
+import { tableLabel } from "@/lib/tables/board";
 import { MenuOrdering } from "@/components/public/menu-ordering";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { getLocale } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 
-export default async function PublicMenuPage({ params }: { params: Promise<{ token: string }> }) {
+export default async function PublicMenuPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ table?: string }>;
+}) {
   const tr = await getTr();
   const locale = await getLocale();
   const { token } = await params;
+  const { table: tableToken } = await searchParams;
   const branch = await loadPublicBranch(token);
 
   if (!branch) notFound();
+
+  // Phase 22: table ke QR se aaya ho to table pehle se maloom — customer ko likhna nahi parta
+  const scanned = tableToken ? await loadTableByQrToken(tableToken) : null;
+  const table =
+    scanned && scanned.tenantId === branch.tenantId && scanned.branchId === branch.branchId
+      ? { token: tableToken as string, label: tableLabel(scanned) }
+      : null;
 
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col gap-4 p-4">
@@ -46,7 +62,7 @@ export default async function PublicMenuPage({ params }: { params: Promise<{ tok
           </ul>
         </div>
       ) : (
-        <MenuOrdering branch={branch} publicToken={token} />
+        <MenuOrdering branch={branch} publicToken={token} table={table} />
       )}
 
       <footer className="mt-auto pt-4 text-center text-xs text-muted-foreground">

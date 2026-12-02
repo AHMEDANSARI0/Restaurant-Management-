@@ -8,6 +8,8 @@ import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { loadPosMenu } from "@/lib/pos/menu";
 import { loadPosSettings } from "@/lib/pos/settings";
 import { loadPaymentMethods } from "@/lib/payments/methods";
+import { loadTableBoard } from "@/lib/tables/data";
+import { tableLabel } from "@/lib/tables/board";
 import { PosTerminal } from "@/components/pos/pos-terminal";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +23,22 @@ export default async function PosPage() {
     redirect("/pin?error=session-required");
   }
 
-  const [menu, settings, paymentMethods] = await Promise.all([
+  const [menu, settings, paymentMethods, board] = await Promise.all([
     loadPosMenu(session.tenantId),
     loadPosSettings(session.tenantId, session.branchId),
     loadPaymentMethods(session.tenantId),
+    // Phase 22: dine-in tables (kaunsi khali, kis par kitna baqi)
+    loadTableBoard(session.tenantId, session.branchId),
   ]);
+
+  const tables = board.tables.map((card) => ({
+    id: card.id,
+    label: tableLabel(card),
+    code: card.code,
+    seats: card.seats,
+    busy: card.busy,
+    dueMinor: card.dueMinor,
+  }));
 
   const t = await getTranslations("pos");
   const locale = await getLocale();
@@ -90,6 +103,7 @@ export default async function PosPage() {
         tenantId={session.tenantId}
         profileRole={session.role}
         paymentMethods={paymentMethods}
+        tables={tables}
       />
     </main>
   );

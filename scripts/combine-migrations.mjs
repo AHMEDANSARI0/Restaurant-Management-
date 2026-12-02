@@ -40,6 +40,7 @@ export const ORDER = [
   "0015_branches.sql",
   "0016_notifications.sql",
   "0017_campaigns.sql",
+  "0018_tables.sql",
 ];
 
 function log(message = "") {

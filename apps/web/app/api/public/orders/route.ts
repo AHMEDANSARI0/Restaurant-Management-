@@ -9,12 +9,16 @@ import { buildOrderPayload } from "@/lib/pos/payload";
 import { businessDateFor } from "@/lib/pos/settings";
 import { rateLimit } from "@/lib/ratelimit";
 import { error as logError, info } from "@/lib/logger";
+import { loadTableByQrToken } from "@/lib/tables/data";
+import { tableLabel as labelForTable } from "@/lib/tables/board";
 
 const bodySchema = z.object({
   publicToken: z.string().uuid(),
   clientOrderId: z.string().uuid(),
   orderType: z.enum(["dine_in", "takeaway", "pickup", "delivery"]),
   tableLabel: z.string().max(40).optional(),
+  /** Phase 22: table ke QR ka token — table number customer se poochne ki zaroorat nahi. */
+  tableToken: z.string().min(8).max(40).optional(),
   customerName: z.string().min(2).max(80),
   customerPhone: z.string().min(7).max(20),
   notes: z.string().max(200).optional(),
@@ -64,6 +68,21 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (!limited.allowed) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
+
+  // Phase 22: table token diya ho to wo isi branch ki active table honi chahiye
+  let tableId: string | null = null;
+  let tableText: string | null = input.tableLabel?.trim() || null;
+
+  if (input.tableToken) {
+    const table = await loadTableByQrToken(input.tableToken);
+    if (!table || table.tenantId !== branch.tenantId || table.branchId !== branch.branchId) {
+      return NextResponse.json({ error: "unknown_table" }, { status: 400 });
+    }
+    tableId = table.id;
+    tableText = labelForTable(table);
+  }
+
+  const orderType = tableId ? "dine_in" : input.orderType;
 
   const supabase = createAdminClient();
   const settings = await loadPosSettings(branch.tenantId, branch.branchId);
@@ -137,13 +156,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     businessDate,
     clientOrderId: input.clientOrderId,
     idempotencyKey: `qr:${input.clientOrderId}`,
-    orderType: input.orderType,
+    orderType,
     profileId: null,
     currency: settings.currency,
     taxMode: settings.taxMode,
     totals,
     cart,
-    tableLabel: input.tableLabel ?? null,
+    tableLabel: tableText,
+    tableId,
     customerName: input.customerName,
     customerPhone: input.customerPhone,
     notes: input.notes ?? null,
@@ -178,6 +198,17 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     | undefined;
 
   if (!row) return NextResponse.json({ error: "order_failed" }, { status: 500 });
+
+  // Phase 22: QR se aaya order khud us table par bandh jata hai
+  if (tableId) {
+    const { error: attachError } = await supabase
+      .from("orders")
+      .update({ table_id: tableId })
+      .eq("tenant_id", branch.tenantId)
+      .eq("id", row.order_id);
+
+    if (attachError) logError("public.order.table_attach_failed", { error: attachError.message });
+  }
 
   await supabase.rpc("log_public_order_attempt", {
     p_tenant: branch.tenantId,

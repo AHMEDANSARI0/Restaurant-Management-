@@ -17,7 +17,16 @@ import {
   type CartLine as Line,
 } from "@/lib/public/cart";
 
-export function MenuOrdering({ branch, publicToken }: { branch: PublicBranch; publicToken: string }) {
+export function MenuOrdering({
+  branch,
+  publicToken,
+  table = null,
+}: {
+  branch: PublicBranch;
+  publicToken: string;
+  /** Phase 22: table ke QR se aaye to table pehle se maloom hai. */
+  table?: { token: string; label: string } | null;
+}) {
   const tr = useTr();
   const base = CURRENCIES[(branch.currency as CurrencyCode) in CURRENCIES ? (branch.currency as CurrencyCode) : "PKR"];
   const currency = { ...base, exponent: branch.currencyExponent };
@@ -28,7 +37,7 @@ export function MenuOrdering({ branch, publicToken }: { branch: PublicBranch; pu
   const [checkout, setCheckout] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [table, setTable] = useState("");
+  const [tableText, setTableText] = useState("");
   const [orderType, setOrderType] = useState<"dine_in" | "takeaway">("dine_in");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -54,9 +63,6 @@ export function MenuOrdering({ branch, publicToken }: { branch: PublicBranch; pu
 
     if (name.trim().length < 2) return setError(tr("Apna naam likhein."));
     if (phone.trim().length < 7) return setError(tr("Sahi phone number likhein (staff isi par call karega)."));
-    if (orderType === "dine_in" && table.trim() === "" && cart.length > 0) {
-      // table optional rakha gaya hai — counter se bhi mil sakta hai
-    }
     if (cart.length === 0) return setError(tr("Cart khaali hai."));
 
     setBusy(true);
@@ -69,7 +75,8 @@ export function MenuOrdering({ branch, publicToken }: { branch: PublicBranch; pu
           publicToken,
           clientOrderId: crypto.randomUUID(),
           orderType,
-          tableLabel: table.trim() || undefined,
+          tableLabel: table ? undefined : tableText.trim() || undefined,
+          ...(table ? { tableToken: table.token } : {}),
           customerName: name.trim(),
           customerPhone: phone.trim(),
           notes: notes.trim() || undefined,
@@ -243,10 +250,23 @@ export function MenuOrdering({ branch, publicToken }: { branch: PublicBranch; pu
                 maxLength={20}
               />
             </div>
-            <div className="flex flex-col gap-1">
-              <Label htmlFor="qr-table">Table number {orderType === "takeaway" ? "(optional)" : ""}</Label>
-              <Input id="qr-table" value={table} onChange={(event) => setTable(event.target.value)} maxLength={40} />
-            </div>
+            {table ? (
+              <div className="flex items-center gap-2 rounded-md border bg-muted/40 px-2 py-2 text-sm">
+                <Icon name="table" className="size-4 text-muted-foreground" />
+                <span className="font-medium">{table.label}</span>
+                <span className="ms-auto text-xs text-muted-foreground">{tr("QR se")}</span>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="qr-table">{tr("Table number (optional)")}</Label>
+                <Input
+                  id="qr-table"
+                  value={tableText}
+                  onChange={(event) => setTableText(event.target.value)}
+                  maxLength={40}
+                />
+              </div>
+            )}
             <div className="flex flex-col gap-1">
               <Label htmlFor="qr-notes">{tr("Koi hidayat? (optional)")}</Label>
               <Input

@@ -131,8 +131,8 @@ describe("compact sidebar", () => {
     expect(ADMIN_LAYOUT).not.toContain('className="mb-4 flex justify-end"');
   });
 
-  it("nav data 22 areas ka hai aur har item translate hota hai", () => {
-    expect(adminNavItemCount()).toBe(22);
+  it("nav data mein saare areas hain aur har item translate hota hai", () => {
+    expect(adminNavItemCount()).toBe(24);
     const ids = (source: string) => source;
     const nav = buildAdminNav(ids);
     for (const group of nav) {

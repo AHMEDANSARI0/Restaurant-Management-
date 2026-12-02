@@ -2594,5 +2594,401 @@
   "Try again": {
     "en": "Try again",
     "ur": "دوبارہ کوشش کریں"
+  },
+  "Audit log": {
+    "en": "Audit log",
+    "ur": "آڈٹ لاگ"
+  },
+  "Kaun ne kya badla — poora record": {
+    "en": "Who changed what — the full record",
+    "ur": "کس نے کیا بدلا — پورا ریکارڈ"
+  },
+  "Filter": {
+    "en": "Filter",
+    "ur": "فلٹر"
+  },
+  "Kya hua": {
+    "en": "What happened",
+    "ur": "کیا ہوا"
+  },
+  "Sab kuch": {
+    "en": "Everything",
+    "ur": "سب کچھ"
+  },
+  "{count} entries": {
+    "en": "{count} entries",
+    "ur": "{count} اندراج"
+  },
+  "Is waqt koi entry nahi": {
+    "en": "Nothing recorded yet",
+    "ur": "ابھی کوئی اندراج نہیں"
+  },
+  "System": {
+    "en": "System",
+    "ur": "سسٹم"
+  },
+  "Owner": {
+    "en": "Owner",
+    "ur": "مالک"
+  },
+  "Manager": {
+    "en": "Manager",
+    "ur": "منیجر"
+  },
+  "Waiter": {
+    "en": "Waiter",
+    "ur": "ویٹر"
+  },
+  "Kitchen": {
+    "en": "Kitchen",
+    "ur": "کچن"
+  },
+  "New order": {
+    "en": "New order",
+    "ur": "نیا آرڈر"
+  },
+  "Order status changed": {
+    "en": "Order status changed",
+    "ur": "آرڈر کا اسٹیٹس بدلا"
+  },
+  "Order cancelled": {
+    "en": "Order cancelled",
+    "ur": "آرڈر منسوخ"
+  },
+  "Payment received": {
+    "en": "Payment received",
+    "ur": "ادائیگی موصول"
+  },
+  "Money refunded": {
+    "en": "Money refunded",
+    "ur": "رقم واپس کی"
+  },
+  "Refund cancelled": {
+    "en": "Refund cancelled",
+    "ur": "رقم واپسی منسوخ"
+  },
+  "Cash shift started": {
+    "en": "Cash shift started",
+    "ur": "کیش شفٹ شروع"
+  },
+  "Cash shift closed": {
+    "en": "Cash shift closed",
+    "ur": "کیش شفٹ بند"
+  },
+  "Business day closed": {
+    "en": "Business day closed",
+    "ur": "کاروباری دن بند"
+  },
+  "Menu item added": {
+    "en": "Menu item added",
+    "ur": "مینو آئٹم شامل"
+  },
+  "Menu item changed": {
+    "en": "Menu item changed",
+    "ur": "مینو آئٹم بدلا"
+  },
+  "Menu item removed": {
+    "en": "Menu item removed",
+    "ur": "مینو آئٹم ہٹایا"
+  },
+  "Menu category added": {
+    "en": "Menu category added",
+    "ur": "مینو کیٹیگری شامل"
+  },
+  "Menu category changed": {
+    "en": "Menu category changed",
+    "ur": "مینو کیٹیگری بدلی"
+  },
+  "Menu category removed": {
+    "en": "Menu category removed",
+    "ur": "مینو کیٹیگری ہٹائی"
+  },
+  "Discount code created": {
+    "en": "Discount code created",
+    "ur": "ڈسکاؤنٹ کوڈ بنایا"
+  },
+  "Staff member added": {
+    "en": "Staff member added",
+    "ur": "عملے کا فرد شامل"
+  },
+  "Staff logged in with PIN": {
+    "en": "Staff logged in with PIN",
+    "ur": "عملے نے پن سے لاگ ان کیا"
+  },
+  "Branch added": {
+    "en": "Branch added",
+    "ur": "برانچ شامل"
+  },
+  "Branch changed": {
+    "en": "Branch changed",
+    "ur": "برانچ بدلی"
+  },
+  "Branch staff changed": {
+    "en": "Branch staff changed",
+    "ur": "برانچ کا عملہ بدلا"
+  },
+  "Settings saved as draft": {
+    "en": "Settings saved as draft",
+    "ur": "سیٹنگز ڈرافٹ میں محفوظ"
+  },
+  "Settings published": {
+    "en": "Settings published",
+    "ur": "سیٹنگز شائع"
+  },
+  "Settings rolled back": {
+    "en": "Settings rolled back",
+    "ur": "سیٹنگز واپس"
+  },
+  "Notification settings saved": {
+    "en": "Notification settings saved",
+    "ur": "اطلاعات کی سیٹنگز محفوظ"
+  },
+  "Campaign created": {
+    "en": "Campaign created",
+    "ur": "مہم بنائی"
+  },
+  "Campaign sent": {
+    "en": "Campaign sent",
+    "ur": "مہم بھیجی"
+  },
+  "Campaign cancelled": {
+    "en": "Campaign cancelled",
+    "ur": "مہم منسوخ"
+  },
+  "QR code renewed": {
+    "en": "QR code renewed",
+    "ur": "کیو آر کوڈ نیا"
+  },
+  "Account status changed": {
+    "en": "Account status changed",
+    "ur": "اکاؤنٹ کا اسٹیٹس بدلا"
+  },
+  "Tables": {
+    "en": "Tables",
+    "ur": "میز"
+  },
+  "Dine-in tables aur har table ka QR": {
+    "en": "Dine-in tables and a QR for each table",
+    "ur": "ڈائن اِن میزیں اور ہر میز کا اپنا کیو آر"
+  },
+  "Takeaway": {
+    "en": "Takeaway",
+    "ur": "پارسل"
+  },
+  "Dine-in": {
+    "en": "Dine-in",
+    "ur": "ڈائن اِن"
+  },
+  "Table": {
+    "en": "Table",
+    "ur": "میز"
+  },
+  "Pick a table": {
+    "en": "Pick a table",
+    "ur": "میز چنیں"
+  },
+  "Pick a table first": {
+    "en": "Pick a table first",
+    "ur": "پہلے میز چنیں"
+  },
+  "No tables yet — add them under Tables": {
+    "en": "No tables yet — add them under Tables",
+    "ur": "ابھی کوئی میز نہیں — Tables میں شامل کریں"
+  },
+  "free": {
+    "en": "free",
+    "ur": "خالی"
+  },
+  "busy": {
+    "en": "busy",
+    "ur": "مصروف"
+  },
+  "due": {
+    "en": "due",
+    "ur": "باقی"
+  },
+  "Due": {
+    "en": "Due",
+    "ur": "باقی"
+  },
+  "seats": {
+    "en": "seats",
+    "ur": "نشستیں"
+  },
+  "orders": {
+    "en": "orders",
+    "ur": "آرڈر"
+  },
+  "Bill so far": {
+    "en": "Bill so far",
+    "ur": "اب تک کا بل"
+  },
+  "Add table": {
+    "en": "Add table",
+    "ur": "میز شامل کریں"
+  },
+  "Print all QR codes": {
+    "en": "Print all QR codes",
+    "ur": "سب کیو آر پرنٹ کریں"
+  },
+  "No open order": {
+    "en": "No open order",
+    "ur": "کوئی کھلا آرڈر نہیں"
+  },
+  "Name": {
+    "en": "Name",
+    "ur": "نام"
+  },
+  "Name (optional)": {
+    "en": "Name (optional)",
+    "ur": "نام (اختیاری)"
+  },
+  "Seats": {
+    "en": "Seats",
+    "ur": "نشستیں"
+  },
+  "Zone": {
+    "en": "Zone",
+    "ur": "حصہ"
+  },
+  "Edit": {
+    "en": "Edit",
+    "ur": "تبدیل کریں"
+  },
+  "Save": {
+    "en": "Save",
+    "ur": "محفوظ کریں"
+  },
+  "Restore": {
+    "en": "Restore",
+    "ur": "دوبارہ چالو کریں"
+  },
+  "QR": {
+    "en": "QR",
+    "ur": "کیو آر"
+  },
+  "New QR": {
+    "en": "New QR",
+    "ur": "نیا کیو آر"
+  },
+  "Close table": {
+    "en": "Close table",
+    "ur": "میز بند کریں"
+  },
+  "Closed tables": {
+    "en": "Closed tables",
+    "ur": "بند میزیں"
+  },
+  "No tables yet — add the first one below": {
+    "en": "No tables yet — add the first one below",
+    "ur": "ابھی کوئی میز نہیں — نیچے سے پہلی شامل کریں"
+  },
+  "Ground, Terrace…": {
+    "en": "Ground, Terrace…",
+    "ur": "گراؤنڈ، ٹیرس…"
+  },
+  "Ground": {
+    "en": "Ground",
+    "ur": "گراؤنڈ"
+  },
+  "Window side": {
+    "en": "Window side",
+    "ur": "کھڑکی کی طرف"
+  },
+  "A table frees up as soon as every order on it is paid.": {
+    "en": "A table frees up as soon as every order on it is paid.",
+    "ur": "میز اُس وقت خالی ہوتی ہے جب اُس کے سارے آرڈر کی رقم مل جائے۔"
+  },
+  "Table add ho gayi — ab POS par nazar aayegi.": {
+    "en": "Table added — it now shows on the POS.",
+    "ur": "میز شامل ہو گئی — اب POS پر نظر آئے گی۔"
+  },
+  "Table ki tafseel save ho gayi.": {
+    "en": "Table details saved.",
+    "ur": "میز کی تفصیل محفوظ ہو گئی۔"
+  },
+  "Table band kar di gayi (purana record safe hai).": {
+    "en": "Table closed (the old record stays).",
+    "ur": "میز بند کر دی گئی (پرانا ریکارڈ محفوظ ہے)۔"
+  },
+  "Table dobara chalu hai.": {
+    "en": "Table is active again.",
+    "ur": "میز دوبارہ چالو ہے۔"
+  },
+  "Naya QR ban gaya — purana QR ab kaam nahi karega.": {
+    "en": "New QR made — the old one no longer works.",
+    "ur": "نیا کیو آر بن گیا — پرانا کیو آر اب کام نہیں کرے گا۔"
+  },
+  "Table ka code theek nahi (A-Z, 0-9, dash; 1 se 12 harf).": {
+    "en": "Table code is not valid (A-Z, 0-9 and dash; 1 to 12 characters).",
+    "ur": "میز کا کوڈ درست نہیں (A-Z، 0-9 اور ڈیش؛ 1 سے 12 حروف)۔"
+  },
+  "Is code ki table pehle se mojood hai.": {
+    "en": "A table with this code already exists.",
+    "ur": "اِس کوڈ کی میز پہلے سے موجود ہے۔"
+  },
+  "Ye table mojood nahi.": {
+    "en": "This table does not exist.",
+    "ur": "یہ میز موجود نہیں۔"
+  },
+  "Save nahi hua — dobara koshish karein.": {
+    "en": "Could not save — try again.",
+    "ur": "محفوظ نہیں ہوا — دوبارہ کوشش کریں۔"
+  },
+  "Table QR codes": {
+    "en": "Table QR codes",
+    "ur": "میزوں کے کیو آر"
+  },
+  "Har table ka apna QR — customer scan kar ke order kare": {
+    "en": "A QR for each table — customers scan and order",
+    "ur": "ہر میز کا اپنا کیو آر — گاہک اسکین کر کے آرڈر کرے"
+  },
+  "Back to tables": {
+    "en": "Back to tables",
+    "ur": "میزوں پر واپس"
+  },
+  "This branch has no public link yet — open the QR menu page once.": {
+    "en": "This branch has no public link yet — open the QR menu page once.",
+    "ur": "اِس برانچ کا عوامی لنک ابھی نہیں — ایک بار QR menu کا صفحہ کھولیں۔"
+  },
+  "No tables to print — add a table first.": {
+    "en": "No tables to print — add a table first.",
+    "ur": "پرنٹ کے لیے کوئی میز نہیں — پہلے میز شامل کریں۔"
+  },
+  "Scan to order": {
+    "en": "Scan to order",
+    "ur": "آرڈر کے لیے اسکین کریں"
+  },
+  "QR se": {
+    "en": "via QR",
+    "ur": "کیو آر سے"
+  },
+  "Table number (optional)": {
+    "en": "Table number (optional)",
+    "ur": "میز نمبر (اختیاری)"
+  },
+  "Table added": {
+    "en": "Table added",
+    "ur": "میز شامل کی گئی"
+  },
+  "Table changed": {
+    "en": "Table changed",
+    "ur": "میز تبدیل کی گئی"
+  },
+  "Table closed": {
+    "en": "Table closed",
+    "ur": "میز بند کی گئی"
+  },
+  "Table reopened": {
+    "en": "Table reopened",
+    "ur": "میز دوبارہ چالو کی گئی"
+  },
+  "Table QR renewed": {
+    "en": "Table QR renewed",
+    "ur": "میز کا کیو آر نیا بنایا گیا"
+  },
+  "tables": {
+    "en": "tables",
+    "ur": "میزوں"
   }
 }

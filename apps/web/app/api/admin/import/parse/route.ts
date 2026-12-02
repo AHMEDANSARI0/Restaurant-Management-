@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { enforceLimit, limitHeaders } from "@/lib/api/limit";
 import { createServerClient_ } from "@/lib/supabase/server";
 import { MAX_XLSX_BYTES, XlsxError, xlsxToCsv } from "@/lib/import/xlsx";
 import { apiTr } from "@/lib/i18n/api";
@@ -18,6 +19,15 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const supabase = await createServerClient_();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  // Phase 21: file parse CPU leta hai — 20 dafa per minute.
+  const limited = await enforceLimit(`import-parse:${auth.user.id}`, 20, 60);
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "too_many_uploads", retryAfter: limited.retryAfterSeconds },
+      { status: 429, headers: limitHeaders(limited.retryAfterSeconds) },
+    );
+  }
 
   let formData: FormData;
   try {

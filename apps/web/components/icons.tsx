@@ -35,6 +35,15 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M20.8 14.6v6.9" />
     </>
   ),
+  // Phase 22 — mez (dine-in table): tabletop + do paye + cross bar
+  table: (
+    <>
+      <path d="M3 9.5h18" />
+      <path d="M6 9.5V20" />
+      <path d="M18 9.5V20" />
+      <path d="M8.5 15h7" />
+    </>
+  ),
   box: (
     <>
       <path d="M21 8.2v7.6a1 1 0 0 1-.5.9l-8 4.4a1 1 0 0 1-1 0l-8-4.4a1 1 0 0 1-.5-.9V8.2a1 1 0 0 1 .5-.9l8-4.4a1 1 0 0 1 1 0l8 4.4a1 1 0 0 1 .5.9z" />
@@ -237,6 +246,13 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M15 4.5h3.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H15" />
       <path d="M10 8l-4 4 4 4" />
       <path d="M6 12h9" />
+    </>
+  ),
+  history: (
+    <>
+      <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
+      <path d="M3 4.6V10h5.4" />
+      <path d="M12 7.8V12l3 1.8" />
     </>
   ),
   "chevron-right": <path d="M9.5 6l6 6-6 6" />,

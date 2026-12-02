@@ -29,6 +29,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     defaultOpen: true,
     items: [
       { href: "/admin", label: "Dashboard", hint: "Aaj ki sale, munafa aur zaroori baatein", icon: "home" },
+      { href: "/admin/tables", label: "Tables", hint: "Dine-in tables aur har table ka QR", icon: "table" },
       { href: "/admin/reports", label: "Reports", hint: "Sale, orders aur din ka hisaab", icon: "bar-chart" },
       { href: "/admin/day-close", label: "Din band karein", hint: "Cash gin kar din ka hisaab band", icon: "moon" },
     ],
@@ -70,6 +71,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/export", label: "Export", hint: "Data bahar nikaalein (backup)", icon: "download" },
       { href: "/admin/settings", label: "Settings", hint: "Receipt, tax aur app setting", icon: "sliders" },
       { href: "/admin/theme", label: "Theme", hint: "Rang aur look badlein", icon: "palette" },
+      { href: "/admin/audit", label: "Audit log", hint: "Kaun ne kya badla — poora record", icon: "history" },
     ],
   },
 ];

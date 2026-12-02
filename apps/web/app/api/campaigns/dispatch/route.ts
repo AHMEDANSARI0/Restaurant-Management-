@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { enforceLimit, limitHeaders } from "@/lib/api/limit";
 import { timingSafeEqual } from "node:crypto";
 import { queueDueCampaigns } from "@/lib/campaigns/queue";
 import { dispatchPending } from "@/lib/notifications/send";
@@ -41,6 +42,15 @@ async function handle(request: NextRequest) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     actor = "session";
+
+    // Phase 21: cron ke ilawa (session se) bar bar chalane par limit.
+    const limited = await enforceLimit(`dispatch:${session.profileId}`, 10, 60);
+    if (!limited.ok) {
+      return NextResponse.json(
+        { error: "too_many_dispatches", retryAfter: limited.retryAfterSeconds },
+        { status: 429, headers: limitHeaders(limited.retryAfterSeconds) },
+      );
+    }
   }
 
   const limitParam = Number(request.nextUrl.searchParams.get("limit") ?? "50");

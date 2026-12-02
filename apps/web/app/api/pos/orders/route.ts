@@ -10,6 +10,9 @@ import { loadPosSettings, businessDateFor } from "@/lib/pos/settings";
 import { rateLimit } from "@/lib/ratelimit";
 import { writeAudit } from "@/lib/audit";
 import { info, error as logError } from "@/lib/logger";
+import { notifyOrderCreated } from "@/lib/notifications/events";
+import { findActiveTable } from "@/lib/tables/data";
+import { tableLabel as labelForTable } from "@/lib/tables/board";
 
 const cartLineSchema = z.object({
   lineId: z.string().min(1),
@@ -32,6 +35,8 @@ const orderRequestSchema = z.object({
   idempotencyKey: z.string().min(8).max(120),
   orderType: z.enum(["dine_in", "takeaway", "delivery", "pickup"]),
   tableLabel: z.string().max(40).optional(),
+  /** Phase 22: dine-in table. Diya jaye to order us table par bandhta hai. */
+  tableId: z.string().uuid().optional(),
   customerName: z.string().max(80).optional(),
   customerPhone: z.string().max(20).optional(),
   notes: z.string().max(500).optional(),
@@ -149,6 +154,21 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
   }
 
+  // Phase 22: table di gayi ho to wo isi branch ki active table honi chahiye
+  let tableId: string | null = null;
+  let tableText: string | null = input.tableLabel ?? null;
+
+  if (input.tableId) {
+    const table = await findActiveTable(tenantId, branchId, input.tableId);
+    if (!table) {
+      return NextResponse.json({ error: "unknown_table" }, { status: 400 });
+    }
+    tableId = table.id;
+    tableText = labelForTable(table);
+  }
+
+  const orderType = tableId ? "dine_in" : input.orderType;
+
   const settings = await loadPosSettings(tenantId, branchId);
 
   const cart: CartLine[] = input.lines.map((line) => ({
@@ -258,13 +278,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     businessDate,
     clientOrderId: input.clientOrderId,
     idempotencyKey: input.idempotencyKey,
-    orderType: input.orderType,
+    orderType,
     profileId: session.profileId,
     currency: settings.currency,
     taxMode: settings.taxMode,
     totals,
     cart,
-    tableLabel: input.tableLabel ?? null,
+    tableLabel: tableText,
+    tableId,
     customerName: input.customerName ?? null,
     customerPhone: input.customerPhone ?? null,
     notes: input.notes ?? null,
@@ -292,6 +313,20 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "order_failed" }, { status: 500 });
   }
 
+  // Phase 22: RPC pura payload column-by-column parhta hai — table_id alag se lagate hain.
+  // Idempotent retry mein bhi safe hai (wahi value dobara likhi jati hai).
+  if (tableId) {
+    const { error: attachError } = await supabase
+      .from("orders")
+      .update({ table_id: tableId })
+      .eq("tenant_id", tenantId)
+      .eq("id", row.created_order_id);
+
+    if (attachError) {
+      logError("pos.order.table_attach_failed", { error: attachError.message });
+    }
+  }
+
   if (!row.idempotent) {
     await writeAudit({
       tenantId,
@@ -305,10 +340,29 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         discountMinor,
         discountCode,
         discountKind,
+        ...(tableId ? { tableId, tableLabel: tableText } : {}),
       },
       correlationId: request.headers.get("x-correlation-id"),
     });
     info("pos.order.created", { orderNumber: row.order_number, totalMinor: totals.totalMinor });
+
+    // Phase 12: owner/manager ko naya order alert (best-effort — order rukta nahi)
+    const itemsLabel = totals.lines
+      .map((line) => `${Math.max(1, Math.round(line.quantityMilli / 1000))}× ${line.name}`)
+      .slice(0, 6)
+      .join(", ");
+
+    void notifyOrderCreated({
+      tenantId,
+      branchId: session.branchId,
+      orderId: row.created_order_id,
+      orderNumber: row.order_number,
+      orderType,
+      items: itemsLabel,
+      totalMinor: totals.totalMinor,
+      currencyExponent: settings.currency.exponent,
+      createdBy: session.profileId,
+    });
   }
 
   return NextResponse.json({
