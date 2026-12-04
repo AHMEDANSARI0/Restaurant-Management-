@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/icons";
+import { COURSE_CHOICES } from "@/lib/pos/courses";
 import { useTr } from "@/lib/i18n/client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -20,6 +21,7 @@ import {
 import { deleteQueuedOrder, readQueue, writeCachedMenu, writeQueuedOrder } from "@/lib/offline/store";
 import { PaymentSheet, type PaymentMethod } from "@/components/pos/payment-sheet";
 import { DiscountSheet, type AppliedDiscount } from "@/components/pos/discount-sheet";
+import { TableBillSheet } from "@/components/pos/table-bill-sheet";
 
 type TerminalSettings = {
   currencyCode: string;
@@ -36,6 +38,8 @@ type CartLine = {
   item: PosMenuItem;
   quantityMilli: number;
   modifiers: { optionId: string; name: string; priceDeltaMinor: number; quantity: number }[];
+  /** Phase 34 — course (1 = foran, 2+ = hold). */
+  course: number;
 };
 
 /** Phase 22 — dine-in table ka chhota view (POS ko poora board nahi chahiye). */
@@ -46,6 +50,9 @@ export type PosTableOption = {
   seats: number;
   busy: boolean;
   dueMinor: number;
+  /** Phase 23 — is table ka waiter aur kya ye meri table hai. */
+  waiterName?: string | null;
+  mine?: boolean;
 };
 
 type Props = {
@@ -83,6 +90,12 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
   const [orderType, setOrderType] = useState<"dine_in" | "takeaway">("takeaway");
   const [tableId, setTableId] = useState<string>("");
   const [tableState, setTableState] = useState<PosTableOption[]>(tables);
+  /** Phase 24 — table ka poora bill (kai order, split). */
+  const [billOpen, setBillOpen] = useState(false);
+  /** Phase 43 — settled bill ke baad dusra round. */
+  const [addon, setAddon] = useState<{ parentOrderId: string; round: number; tableId: string } | null>(
+    null,
+  );
   const syncing = useRef(false);
 
   const currency = useMemo(() => {
@@ -239,6 +252,9 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
     return () => window.clearTimeout(timer);
   }, [flash]);
 
+  // Phase 34 — naye items kis course mein jayen (KDS par hold dikhta hai)
+  const [course, setCourse] = useState(1);
+
   const groupsForItem = useCallback(
     (itemId: string): PosModifierGroup[] =>
       menu.modifierGroups.filter((group) => group.itemIds.includes(itemId)),
@@ -253,6 +269,7 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
         item,
         quantityMilli: 1000,
         modifiers,
+        course,
       },
     ]);
   }, []);
@@ -329,6 +346,10 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
       idempotencyKey: `${tenantId}:${clientOrderId}`,
       orderType,
       tableId: orderType === "dine_in" && tableId ? tableId : undefined,
+      addonOf:
+        orderType === "dine_in" && tableId && addon && addon.tableId === tableId
+          ? addon.parentOrderId
+          : undefined,
       discount:
         discount?.type === "coupon"
           ? { type: "coupon" as const, code: discount.code }
@@ -345,6 +366,7 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
         itemId: line.item.id,
         quantityMilli: line.quantityMilli,
         modifiers: line.modifiers.map((m) => ({ optionId: m.optionId, quantity: m.quantity })),
+        course: line.course,
       })),
     });
 
@@ -378,8 +400,16 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
           orderId: string;
           orderNumber: number;
           totals: { totalMinor: number };
+          addonRound?: number | null;
         };
-        setFlash({ kind: "ok", text: `Order #${data.orderNumber} saved` });
+        setFlash({
+          kind: "ok",
+          text:
+            data.addonRound && data.addonRound > 1
+              ? `Add-on order #${data.orderNumber} · Round ${data.addonRound} saved`
+              : `Order #${data.orderNumber} saved`,
+        });
+        if (addon) setAddon(null);
 
         // Phase 22: table ka bill foran update (page refresh ka intezaar nahi)
         if (orderType === "dine_in" && tableId) {
@@ -409,7 +439,7 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
 
     setDiscount(null);
     setSubmitting(false);
-  }, [cart, discount, online, submitting, tenantId, orderType, tableId, tableState.length, tr]);
+  }, [cart, discount, online, submitting, tenantId, orderType, tableId, tableState.length, addon, tr]);
 
   const categories = menu.categories;
   const visibleItems = categories.find((c) => c.id === activeCategory)?.items ?? [];
@@ -542,28 +572,55 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
                   <select
                     aria-label={tr("Table")}
                     value={tableId}
-                    onChange={(event) => setTableId(event.target.value)}
+                    onChange={(event) => {
+                      setTableId(event.target.value);
+                      setAddon(null);
+                    }}
                     className="h-11 w-full rounded-md border bg-card px-2 text-sm"
                   >
                     <option value="">{tr("Pick a table")}</option>
                     {tableState.map((table) => (
                       <option key={table.id} value={table.id}>
-                        {table.busy
-                          ? `${table.label} · ${money(table.dueMinor)} ${tr("due")}`
-                          : `${table.label} · ${tr("free")}`}
+                        {`${table.label} · ${
+                          table.busy ? `${money(table.dueMinor)} ${tr("due")}` : tr("free")
+                        }${table.mine ? ` · ${tr("mine")}` : table.waiterName ? ` · ${table.waiterName}` : ""}`}
                       </option>
                     ))}
                   </select>
                 </label>
               )}
 
+              {addon && addon.tableId === tableId && (
+                <div className="mt-2 flex items-center justify-between gap-2 rounded-md border border-dashed p-2">
+                  <p className="text-xs">
+                    {tr("Add-on order")} · {tr("Round")} {addon.round} · {tr("Previous bill stays paid")}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setAddon(null)}
+                    className="min-h-[32px] rounded-md border px-2 text-xs"
+                  >
+                    {tr("Cancel")}
+                  </button>
+                </div>
+              )}
+
               {selectedTable && (
-                <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                  <Icon name="table" className="size-3.5" />
-                  {selectedTable.busy
-                    ? `${tr("Bill so far")} ${money(selectedTable.dueMinor)}`
-                    : `${selectedTable.seats} ${tr("seats")} · ${tr("free")}`}
-                </p>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <Icon name="table" className="size-3.5" />
+                    {selectedTable.busy
+                      ? `${tr("Bill so far")} ${money(selectedTable.dueMinor)}`
+                      : `${selectedTable.seats} ${tr("seats")} · ${tr("free")}`}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setBillOpen(true)}
+                    className="min-h-[36px] rounded-md border px-2 text-xs"
+                  >
+                    {tr("Table bill")}
+                  </button>
+                </div>
               )}
             </div>
           )}
@@ -573,11 +630,36 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
           {cart.length === 0 && (
             <li className="text-sm text-muted-foreground">{tr("No items yet — tap an item")}</li>
           )}
+          {/* Phase 34 — course: naye items kis course mein jayen */}
+          <li className="flex items-center gap-1.5">
+            <span className="text-[11px] uppercase tracking-wide text-muted-foreground">{tr("Course")}</span>
+            {COURSE_CHOICES.map((choice) => (
+              <button
+                key={choice}
+                type="button"
+                aria-pressed={course === choice}
+                onClick={() => setCourse(choice)}
+                className={`h-9 min-w-[36px] rounded-full border px-2 text-xs ${
+                  course === choice ? "bg-foreground text-background" : "bg-card"
+                }`}
+              >
+                {choice}
+              </button>
+            ))}
+          </li>
+
           {cart.map((line) => (
             <li key={line.lineId} className="rounded-md border p-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-medium">{line.item.name}</p>
+                  <p className="text-sm font-medium">
+                    {line.course > 1 && (
+                      <span className="me-1 rounded bg-muted px-1 text-[10px] uppercase text-muted-foreground">
+                        {`C${line.course}`}
+                      </span>
+                    )}
+                    {line.item.name}
+                  </p>
                   {line.modifiers.length > 0 && (
                     <p className="text-xs text-muted-foreground">
                       {line.modifiers.map((m) => m.name).join(", ")}
@@ -689,6 +771,24 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
           {submitting ? tr("Saving…") : online ? tr("Send to kitchen") : tr("Queue offline order")}
         </Button>
       </aside>
+
+      {billOpen && tableId && (
+        <TableBillSheet
+          tableId={tableId}
+          tableLabel={tableState.find((table) => table.id === tableId)?.label ?? tr("Table")}
+          currencyCode={settings.currencyCode}
+          currencySymbol={settings.currencySymbol}
+          currencyExponent={settings.currencyExponent}
+          displayDecimals={settings.displayDecimals}
+          methods={paymentMethods}
+          onAddon={(parentOrderId, round) => {
+            setAddon({ parentOrderId, round, tableId });
+            setBillOpen(false);
+            setFlash({ kind: "ok", text: `Add-on ${round} started` });
+          }}
+          onClose={() => setBillOpen(false)}
+        />
+      )}
 
       {discountSheetOpen && (
         <DiscountSheet

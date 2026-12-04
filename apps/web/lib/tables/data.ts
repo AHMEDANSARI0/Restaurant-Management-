@@ -26,6 +26,7 @@ type TableRow = {
   qr_token: string;
   sort_order: number;
   is_active: boolean;
+  waiter_id: string | null;
 };
 
 type OrderRow = {
@@ -37,7 +38,7 @@ type OrderRow = {
   created_at: string;
 };
 
-const TABLE_COLUMNS = "id, code, name, seats, zone, qr_token, sort_order, is_active";
+const TABLE_COLUMNS = "id, code, name, seats, zone, qr_token, sort_order, is_active, waiter_id";
 
 function toTable(row: TableRow): DiningTable {
   return {
@@ -49,7 +50,31 @@ function toTable(row: TableRow): DiningTable {
     sortOrder: Number(row.sort_order ?? 0),
     isActive: Boolean(row.is_active),
     qrToken: row.qr_token,
+    waiterId: row.waiter_id ?? null,
+    waiterName: null,
   };
+}
+
+/** Phase 23 — waiter ids ke naam ek hi query mein. */
+async function loadWaiterNames(
+  tenantId: string,
+  ids: readonly string[],
+): Promise<Map<string, string>> {
+  const names = new Map<string, string>();
+  const unique = [...new Set(ids.filter(Boolean))];
+  if (unique.length === 0) return names;
+
+  const admin = createAdminClient();
+  const { data } = await admin
+    .from("profiles")
+    .select("id, full_name")
+    .eq("tenant_id", tenantId)
+    .in("id", unique);
+
+  for (const row of (data ?? []) as { id: string; full_name: string }[]) {
+    names.set(row.id, row.full_name);
+  }
+  return names;
 }
 
 /** Branch ki tables (default: sirf active). */
@@ -75,7 +100,16 @@ export async function loadTables(
     return [];
   }
 
-  return ((data ?? []) as TableRow[]).map(toTable);
+  const tables = ((data ?? []) as TableRow[]).map(toTable);
+  const names = await loadWaiterNames(
+    tenantId,
+    tables.map((table) => table.waiterId).filter((id): id is string => Boolean(id)),
+  );
+
+  return tables.map((table) => ({
+    ...table,
+    waiterName: table.waiterId ? (names.get(table.waiterId) ?? null) : null,
+  }));
 }
 
 /**

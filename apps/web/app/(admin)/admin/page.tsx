@@ -4,6 +4,7 @@ import { getTr } from "@/lib/i18n/server";
 import { PageIntro } from "@/components/page-intro";
 import { resolveAdminScope, todayISO } from "@/lib/reports/access";
 import { loadOwnerDashboard } from "@/lib/dashboard/data";
+import { agoText, loadBackupStatus } from "@/lib/backup/status";
 import {
   averageBill,
   buildAttentionItems,
@@ -95,6 +96,8 @@ export default async function AdminDashboard() {
   }
 
   const date = todayISO();
+  const backup = await loadBackupStatus();
+
   const data = await loadOwnerDashboard({
     tenantId: scope.tenantId,
     branchId: scope.branchId,
@@ -240,6 +243,42 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
+        {/* Phase 37 — backup chupke se band ho jata tha; yahan saaf nazar aata hai */}
+        <Card className={backup.stale ? "border-amber-500/40 bg-amber-500/5" : undefined}>
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Icon name="download" className="size-4 text-muted-foreground" />
+              {tr("Backup")}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-1 text-sm">
+            {backup.never ? (
+              <p className="text-muted-foreground">
+                {tr("Abhi koi backup nahi — Agent install karein")}
+              </p>
+            ) : (
+              <>
+                <p className="flex items-center justify-between">
+                  <span className="text-muted-foreground">{tr("Aakhri backup")}</span>
+                  <span className="font-medium tabular-nums">{agoText(backup.hoursAgo)}</span>
+                </p>
+                <p className="flex items-center justify-between">
+                  <span className="text-muted-foreground">{tr("Data")}</span>
+                  <span className="tabular-nums">
+                    {backup.last?.rows ?? 0} · {backup.last?.tables ?? 0} {tr("tables")}
+                  </span>
+                </p>
+                <p className="flex items-center justify-between">
+                  <span className="text-muted-foreground">{tr("Cloud")}</span>
+                  <Badge variant={backup.cloudOk ? "secondary" : "destructive"}>
+                    {backup.cloudOk ? tr("Uploaded") : tr("Nahi gaya")}
+                  </Badge>
+                </p>
+              </>
+            )}
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-base">

@@ -12,6 +12,8 @@ export type MenuAdminItem = {
   isAvailable: boolean;
   unavailableReason: string | null;
   taxRateId: string | null;
+  /** 46.6 — recipe card link (0039) */
+  recipeNote: string | null;
 };
 
 export type MenuAdminCategory = {
@@ -41,7 +43,7 @@ export async function loadMenuAdmin(tenantId: string): Promise<MenuAdminData> {
     supabase
       .from("menu_items")
       .select(
-        "id, category_id, name, name_ur, sku, base_price_minor, is_weighed, is_available, unavailable_reason, tax_rate_id",
+        "id, category_id, name, name_ur, sku, base_price_minor, is_weighed, is_available, unavailable_reason, tax_rate_id, recipe_note",
       )
       .eq("tenant_id", tenantId)
       .eq("is_active", true)
@@ -71,6 +73,7 @@ export async function loadMenuAdmin(tenantId: string): Promise<MenuAdminData> {
     isAvailable: Boolean(item.is_available),
     unavailableReason: item.unavailable_reason as string | null,
     taxRateId: item.tax_rate_id as string | null,
+    recipeNote: (item.recipe_note as string | null) ?? null,
   }));
 
   return {

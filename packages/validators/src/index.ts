@@ -127,6 +127,16 @@ export function normalizePhone(raw: string): string {
 
 export const paymentMethodSchema = z.enum(["cash", "card", "cod", "wallet_transfer"]);
 
+/**
+ * Phase 29 — item-wise split: ye payment kaunsi lines ka tha.
+ * Khali chhoren to poora bill ka payment (jaisa pehle hota tha).
+ */
+export const paymentAllocationSchema = z.object({
+  orderItemId: z.string().uuid(),
+  quantityMilli: z.number().int().min(1).max(500_000),
+  amountMinor: z.number().int().min(0).max(1_000_000_000),
+});
+
 export const recordPaymentSchema = z.object({
   orderId: z.string().uuid(),
   clientPaymentId: z.string().uuid(),
@@ -136,6 +146,7 @@ export const recordPaymentSchema = z.object({
   reference: z.string().max(120).optional(),
   proofPath: z.string().max(300).optional(),
   shiftId: z.string().uuid().optional(),
+  allocations: z.array(paymentAllocationSchema).max(200).optional(),
 });
 
 export const openShiftSchema = z.object({

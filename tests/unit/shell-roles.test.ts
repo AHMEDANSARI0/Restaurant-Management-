@@ -50,13 +50,18 @@ describe("role gate — waiter admin nahi dekhta", () => {
   it("har role ka apna ghar hai", () => {
     expect(homeForRole("owner")).toBe("/admin");
     expect(homeForRole("manager")).toBe("/admin");
-    expect(homeForRole("waiter")).toBe("/pos");
+    expect(homeForRole("waiter")).toBe("/waiter"); // Phase 27
     expect(homeForRole("cashier")).toBe("/pos");
     expect(homeForRole("kitchen")).toBe("/kds");
     expect(homeForRole("platform_admin")).toBe("/platform");
     expect(homeForRole("unknown-role")).toBe("/pos");
     // /admin kabhi fallback nahi — warna redirect loop ban jata hai
     expect(homeForRole("rider")).toBe("/pos");
+  });
+
+  it("kitchen wala /waiter nahi khol sakta (sirf apna KDS)", () => {
+    expect(staffCanOpen("kitchen", "/waiter")).toBe(false);
+    expect(staffCanOpen("kitchen", "/kds")).toBe(true);
   });
 
   it("waiter ke liye /admin ka koi bhi page band hai", () => {
@@ -66,7 +71,7 @@ describe("role gate — waiter admin nahi dekhta", () => {
   });
 
   it("waiter POS, shift aur print khole sakta hai", () => {
-    for (const allowed of ["/pos", "/pos/", "/shift", "/print/receipt/123"]) {
+    for (const allowed of ["/pos", "/pos/", "/shift", "/print/receipt/123", "/waiter"]) {
       expect(staffCanOpen("waiter", allowed), allowed).toBe(true);
     }
   });
@@ -132,7 +137,7 @@ describe("compact sidebar", () => {
   });
 
   it("nav data mein saare areas hain aur har item translate hota hai", () => {
-    expect(adminNavItemCount()).toBe(24);
+    expect(adminNavItemCount()).toBe(39); // 46.6: +reviews, +inbox
     const ids = (source: string) => source;
     const nav = buildAdminNav(ids);
     for (const group of nav) {

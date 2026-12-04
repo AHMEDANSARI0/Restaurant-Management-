@@ -18,6 +18,16 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M5 9.6V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.6" />
     </>
   ),
+  // Phase 46.6 — reviews (star) aur website inbox (mail)
+  star: (
+    <path d="M12 3.4l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.7l6-.8z" />
+  ),
+  mail: (
+    <>
+      <path d="M3 6.5h18v11H3z" />
+      <path d="M3.4 7l8.6 6.2L20.6 7" />
+    </>
+  ),
   "bar-chart": (
     <>
       <path d="M4 20V11" />
@@ -212,6 +222,20 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M12 7.8h.01" />
     </>
   ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M3 7h10v9H3z" />
+      <path d="M13 10h4l3.5 3.5V16H13z" />
+      <circle cx="7" cy="18" r="1.8" />
+      <circle cx="17" cy="18" r="1.8" />
+    </>
+  ),
   "check-circle": (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -272,6 +296,37 @@ const PATHS: Record<string, ReactNode> = {
     <>
       <path d="M6 6l12 12" />
       <path d="M18 6L6 18" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.2 9.2h17.6" />
+      <path d="M3.2 14.8h17.6" />
+      <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" />
+    </>
+  ),
+  // Phase 45.2 — recurring (ghoomta hua teer) aur credit note (kami wali parchii)
+  repeat: (
+    <>
+      <path d="M4 9V7a3 3 0 0 1 3-3h11" />
+      <path d="m15 1.5 3 2.5-3 2.5" />
+      <path d="M20 15v2a3 3 0 0 1-3 3H6" />
+      <path d="m9 22.5-3-2.5 3-2.5" />
+    </>
+  ),
+  "file-check": (
+    <>
+      <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+      <path d="M14 2.5v5h5" />
+      <path d="m9 15 2 2 4-4" />
+    </>
+  ),
+  "file-minus": (
+    <>
+      <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+      <path d="M14 2.5v5h5" />
+      <path d="M9 14h6" />
     </>
   ),
   check: <path d="M20 6.6 9.6 17 4 11.4" />,

@@ -1,10 +1,11 @@
 import { cookies } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
-import type { Locale } from "@restaurant/config";
+import { normalizeLocale } from "@/lib/i18n";
 
 export default getRequestConfig(async () => {
   const cookieStore = await cookies();
-  const locale = (cookieStore.get("locale")?.value ?? "en") as Locale;
+  // Phase 28: sirf en/ur — koi ajeeb cookie value poori app ko 500 na kar de
+  const locale = normalizeLocale(cookieStore.get("locale")?.value);
   const messages = (await import(`../messages/${locale}.json`)).default;
   return { locale, messages };
 });

@@ -15,6 +15,9 @@ export type DiningTable = {
   sortOrder: number;
   isActive: boolean;
   qrToken: string;
+  /** Phase 23: kis waiter ki table hai (null = koi nahi). */
+  waiterId?: string | null;
+  waiterName?: string | null;
 };
 
 /** Table par para hua order (sirf wo jo abhi band nahi hua). */
@@ -158,4 +161,36 @@ export function buildTableBoard(
       dueMinor: cards.reduce((sum, card) => sum + card.dueMinor, 0),
     },
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* Phase 23 — waiter assignment aur table move / merge                 */
+/* ------------------------------------------------------------------ */
+
+export type ShiftKind = "move" | "merge";
+
+/** Target table par pehle se order hain? To ye merge hai, warna move. */
+export function shiftKind(targetBusy: boolean): ShiftKind {
+  return targetBusy ? "merge" : "move";
+}
+
+/** Kis table par order shift kiye ja sakte hain (khud ko chhor kar). */
+export function shiftTargets<T extends DiningTable>(tables: readonly T[], fromId: string): T[] {
+  return tables.filter((table) => table.isActive && table.id !== fromId);
+}
+
+export type ServiceStaff = { id: string; fullName: string; role: string; isActive: boolean };
+
+/** Kaun table le sakta hai — active staff jo service par hota hai. */
+export function assignableStaff<T extends ServiceStaff>(staff: readonly T[]): T[] {
+  const roles = ["waiter", "cashier", "manager", "owner"];
+  return staff
+    .filter((person) => person.isActive && roles.includes(person.role))
+    .sort((a, b) => a.fullName.localeCompare(b.fullName));
+}
+
+/** Table ka zimmedar — naam ya "unassigned". */
+export function waiterText(table: Pick<DiningTable, "waiterName">): string | null {
+  const name = (table.waiterName ?? "").trim();
+  return name.length > 0 ? name : null;
 }

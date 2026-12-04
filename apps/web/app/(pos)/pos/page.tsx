@@ -31,14 +31,19 @@ export default async function PosPage() {
     loadTableBoard(session.tenantId, session.branchId),
   ]);
 
-  const tables = board.tables.map((card) => ({
-    id: card.id,
-    label: tableLabel(card),
-    code: card.code,
-    seats: card.seats,
-    busy: card.busy,
-    dueMinor: card.dueMinor,
-  }));
+  // Phase 23: apni tables pehle, phir baqi (waiter ko apni table foran mile)
+  const tables = board.tables
+    .map((card) => ({
+      id: card.id,
+      label: tableLabel(card),
+      code: card.code,
+      seats: card.seats,
+      busy: card.busy,
+      dueMinor: card.dueMinor,
+      waiterName: card.waiterName ?? null,
+      mine: Boolean(card.waiterId && card.waiterId === session.profileId),
+    }))
+    .sort((a, b) => Number(b.mine) - Number(a.mine));
 
   const t = await getTranslations("pos");
   const locale = await getLocale();
@@ -58,6 +63,15 @@ export default async function PosPage() {
           </p>
         </div>
         <div className="ms-auto flex items-center gap-1.5">
+          <a
+            href="/waiter"
+            title={tr("Waiter")}
+            aria-label={tr("Waiter")}
+            className="flex h-9 items-center gap-1 rounded-md border px-2 text-xs"
+          >
+            <Icon name="id-badge" className="size-4 text-muted-foreground" />
+            <span className="hidden sm:inline">{tr("Waiter")}</span>
+          </a>
           <a
             href="/kds"
             title={tr("Kitchen screen")}

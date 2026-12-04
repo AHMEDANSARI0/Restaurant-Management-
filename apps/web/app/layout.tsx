@@ -8,6 +8,7 @@ import { SwRegister } from "@/components/sw-register";
 import { InstallPrompt } from "@/components/install-prompt";
 import { OfflineBanner } from "@/components/offline-banner";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { normalizeLocale } from "@/lib/i18n";
 import { validateTokens } from "@restaurant/theme-tokens";
 import type { ThemeTokens } from "@restaurant/theme-tokens";
 
@@ -53,7 +54,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const cookieStore = await cookies();
   const nonce = headerStore.get("x-nonce") ?? undefined;
   const tenantSlug = headerStore.get("x-tenant-slug");
-  const locale = cookieStore.get("locale")?.value ?? "en";
+  // Phase 28: cookie mein kuch bhi ho, sirf en/ur — warna messages ki import fail hoti hai
+  const locale = normalizeLocale(cookieStore.get("locale")?.value);
   const dir = locale === "ur" ? "rtl" : "ltr";
 
   const messages = (await import(`../messages/${locale}.json`)).default;
@@ -63,12 +65,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang={locale} dir={dir} nonce={nonce} suppressHydrationWarning>
       <body>
         <SwRegister />
-        <OfflineBanner />
         <ThemeProvider initialTokens={tenantTokens ?? undefined}>
+          {/*
+            Phase 28 — provider ke andar har wo cheez jo useTr() use karti hai.
+            OfflineBanner pehle bahar tha: "No intl context found" aur poora page 500.
+          */}
           <NextIntlClientProvider locale={locale} messages={messages}>
+            <OfflineBanner />
             {children}
+            <InstallPrompt />
           </NextIntlClientProvider>
-          <InstallPrompt />
         </ThemeProvider>
       </body>
     </html>

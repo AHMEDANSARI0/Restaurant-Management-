@@ -285,6 +285,21 @@ function ItemForm({
         <Label htmlFor="item-sku">SKU</Label>
         <Input id="item-sku" name="sku" defaultValue={item?.sku ?? ""} maxLength={40} />
       </div>
+      <div className="sm:col-span-2">
+        <Label htmlFor="item-recipe">{tr("Recipe card note")}</Label>
+        <textarea
+          id="item-recipe"
+          name="recipeNote"
+          maxLength={300}
+          rows={2}
+          defaultValue={item?.recipeNote ?? ""}
+          placeholder={tr("Masalan: 2 roti, 1 boti — kitchen ke liye")}
+          className="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 text-sm"
+        />
+        <p className="mt-1 text-xs text-muted-foreground">
+          {tr("Khaali chhorein to recipe link nahi banega (86 ke waqt madad karta hai).")}
+        </p>
+      </div>
       <div className="flex items-center gap-2">
         <input id="item-weighed" name="isWeighed" type="checkbox" defaultChecked={item?.isWeighed} className="h-5 w-5" />
         <Label htmlFor="item-weighed">Sold by weight</Label>

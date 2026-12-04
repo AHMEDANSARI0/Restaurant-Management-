@@ -689,7 +689,7 @@
   },
   "Rate": {
     "en": "Rate",
-    "ur": "ریٹ"
+    "ur": "شرح"
   },
   "Taxable": {
     "en": "Taxable",
@@ -701,7 +701,7 @@
   },
   "Orders": {
     "en": "Orders",
-    "ur": "آرڈرز"
+    "ur": "آرڈر"
   },
   "Sales": {
     "en": "Sales",
@@ -1529,7 +1529,7 @@
   },
   "End shift": {
     "en": "End shift",
-    "ur": "شفٹ ختم کریں"
+    "ur": "شفٹ ختم"
   },
   "Kitchen display": {
     "en": "Kitchen display",
@@ -2460,7 +2460,7 @@
     "ur": "رنگ اور لُک بدلیں"
   },
   "Mukammal": {
-    "en": "Completed",
+    "en": "Done",
     "ur": "مکمل"
   },
   "Line hatao": {
@@ -2989,6 +2989,3298 @@
   },
   "tables": {
     "en": "tables",
-    "ur": "میزوں"
+    "ur": "ٹیبلز"
+  },
+  "No waiter": {
+    "en": "No waiter",
+    "ur": "کوئی ویٹر نہیں"
+  },
+  "Assign": {
+    "en": "Assign",
+    "ur": "تفویض کریں"
+  },
+  "Move / merge to": {
+    "en": "Move / merge to",
+    "ur": "کس میز پر منتقل / ضم کریں"
+  },
+  "Move": {
+    "en": "Move",
+    "ur": "منتقل کریں"
+  },
+  "Nothing to move yet.": {
+    "en": "Nothing to move yet.",
+    "ur": "ابھی منتقل کرنے کو کچھ نہیں۔"
+  },
+  "mine": {
+    "en": "mine",
+    "ur": "میری"
+  },
+  "Waiter assign ho gaya.": {
+    "en": "Waiter assigned.",
+    "ur": "ویٹر تفویض ہو گیا۔"
+  },
+  "Table ab kisi waiter ki nahi.": {
+    "en": "Table is not assigned to anyone now.",
+    "ur": "میز اب کسی ویٹر کی نہیں۔"
+  },
+  "Order doosri table par shift ho gaye.": {
+    "en": "Orders moved to the other table.",
+    "ur": "آرڈر دوسری میز پر منتقل ہو گئے۔"
+  },
+  "Do tables jod di gayin — ab ek hi bill hai.": {
+    "en": "Two tables joined — one bill now.",
+    "ur": "دو میزیں ضم ہو گئیں — اب ایک ہی بل ہے۔"
+  },
+  "Ye waiter mojood nahi ya active nahi.": {
+    "en": "That waiter does not exist or is inactive.",
+    "ur": "یہ ویٹر موجود نہیں یا فعال نہیں۔"
+  },
+  "Waiter assign nahi hua.": {
+    "en": "Could not assign the waiter.",
+    "ur": "ویٹر تفویض نہیں ہو سکا۔"
+  },
+  "Wahi table chuni hai — doosri table chunein.": {
+    "en": "You picked the same table — choose another.",
+    "ur": "وہی میز چنی گئی — دوسری میز چنیں۔"
+  },
+  "Jis table par shift karna hai wo band hai.": {
+    "en": "The target table is closed.",
+    "ur": "جس میز پر منتقل کرنا ہے وہ بند ہے۔"
+  },
+  "Is table par koi chalu order nahi.": {
+    "en": "This table has no live order.",
+    "ur": "اِس میز پر کوئی چلتا آرڈر نہیں۔"
+  },
+  "Order shift nahi ho sake — dobara koshish karein.": {
+    "en": "Could not move the orders — try again.",
+    "ur": "آرڈر منتقل نہیں ہو سکے — دوبارہ کوشش کریں۔"
+  },
+  "Table given to a waiter": {
+    "en": "Table given to a waiter",
+    "ur": "میز ایک ویٹر کو دی گئی"
+  },
+  "Waiter removed from table": {
+    "en": "Waiter removed from table",
+    "ur": "میز سے ویٹر ہٹایا گیا"
+  },
+  "Orders moved to another table": {
+    "en": "Orders moved to another table",
+    "ur": "آرڈر دوسری میز پر منتقل کیے گئے"
+  },
+  "Two tables joined": {
+    "en": "Two tables joined",
+    "ur": "دو میزیں ضم کی گئیں"
+  },
+  "Split the bill equally": {
+    "en": "Split the bill equally",
+    "ur": "بل برابر حصوں میں تقسیم کریں"
+  },
+  "guests": {
+    "en": "guests",
+    "ur": "مہمان"
+  },
+  "of": {
+    "en": "of",
+    "ur": "میں سے"
+  },
+  "paid": {
+    "en": "paid",
+    "ur": "ادا"
+  },
+  "Take this share": {
+    "en": "Take this share",
+    "ur": "یہ حصہ لیں"
+  },
+  "Could not load this table's bill.": {
+    "en": "Could not load this table's bill.",
+    "ur": "اِس میز کا بل لوڈ نہیں ہو سکا۔"
+  },
+  "Network problem — the bill is not available.": {
+    "en": "Network problem — the bill is not available.",
+    "ur": "نیٹ ورک کا مسئلہ — بل دستیاب نہیں۔"
+  },
+  "Loading…": {
+    "en": "Loading…",
+    "ur": "لوڈ ہو رہا ہے…"
+  },
+  "Bill": {
+    "en": "Bill",
+    "ur": "بل"
+  },
+  "Paid": {
+    "en": "Paid",
+    "ur": "ادا شدہ"
+  },
+  "No open order on this table.": {
+    "en": "No open order on this table.",
+    "ur": "اِس میز پر کوئی کھلا آرڈر نہیں۔"
+  },
+  "Take payment": {
+    "en": "Take payment",
+    "ur": "ادائیگی لیں"
+  },
+  "Fully paid": {
+    "en": "Fully paid",
+    "ur": "پورا ادا"
+  },
+  "Receipt": {
+    "en": "Receipt",
+    "ur": "رسید"
+  },
+  "Table is fully paid.": {
+    "en": "Table is fully paid.",
+    "ur": "میز کا پورا بل ادا ہو گیا۔"
+  },
+  "Refresh": {
+    "en": "Refresh",
+    "ur": "تازہ کریں"
+  },
+  "Done": {
+    "en": "Done",
+    "ur": "ہو گیا"
+  },
+  "Close": {
+    "en": "Close",
+    "ur": "بند کریں"
+  },
+  "Table bill": {
+    "en": "Table bill",
+    "ur": "میز کا بل"
+  },
+  "Open": {
+    "en": "Open",
+    "ur": "کھلا"
+  },
+  "In kitchen": {
+    "en": "In kitchen",
+    "ur": "کچن میں"
+  },
+  "Ready": {
+    "en": "Ready",
+    "ur": "تیار"
+  },
+  "Served": {
+    "en": "Served",
+    "ur": "پیش"
+  },
+  "My tables": {
+    "en": "My tables",
+    "ur": "میری میزیں"
+  },
+  "Free": {
+    "en": "Free",
+    "ur": "خالی"
+  },
+  "Running": {
+    "en": "Running",
+    "ur": "چل رہی ہے"
+  },
+  "Bill due": {
+    "en": "Bill due",
+    "ur": "بل باقی"
+  },
+  "Search items": {
+    "en": "Search items",
+    "ur": "آئٹم تلاش کریں"
+  },
+  "Items": {
+    "en": "Items",
+    "ur": "آئٹمز"
+  },
+  "Order sent": {
+    "en": "Order sent",
+    "ur": "آرڈر بھیج دیا"
+  },
+  "Nothing here yet": {
+    "en": "Nothing here yet",
+    "ur": "ابھی یہاں کچھ نہیں"
+  },
+  "No items found": {
+    "en": "No items found",
+    "ur": "کوئی آئٹم نہیں ملا"
+  },
+  "Running orders": {
+    "en": "Running orders",
+    "ur": "چلتے آرڈر"
+  },
+  "All": {
+    "en": "All",
+    "ur": "سب"
+  },
+  "All tables": {
+    "en": "All tables",
+    "ur": "تمام میزیں"
+  },
+  "Unavailable": {
+    "en": "Unavailable",
+    "ur": "دستیاب نہیں"
+  },
+  "Order could not be sent — try again": {
+    "en": "Order could not be sent — try again",
+    "ur": "آرڈر نہیں گیا — دوبارہ کوشش کریں"
+  },
+  "Pay by item": {
+    "en": "Pay by item",
+    "ur": "آئٹم کے حساب سے ادائیگی"
+  },
+  "Pick items": {
+    "en": "Pick items",
+    "ur": "آئٹم چنیں"
+  },
+  "Could not load this order's items.": {
+    "en": "Could not load this order's items.",
+    "ur": "اس آرڈر کے آئٹمز نہیں کھلے۔"
+  },
+  "Network problem — items are not available.": {
+    "en": "Network problem — items are not available.",
+    "ur": "نیٹ ورک کا مسئلہ — آئٹمز دستیاب نہیں۔"
+  },
+  "Every item is paid already.": {
+    "en": "Every item is paid already.",
+    "ur": "ہر آئٹم کی ادائیگی ہو چکی ہے۔"
+  },
+  "Everything": {
+    "en": "Everything",
+    "ur": "سب کچھ"
+  },
+  "Clear": {
+    "en": "Clear",
+    "ur": "خالی کریں"
+  },
+  "Course": {
+    "en": "Course",
+    "ur": "کورس"
+  },
+  "held": {
+    "en": "held",
+    "ur": "ہولڈ"
+  },
+  "Fire course": {
+    "en": "Fire course",
+    "ur": "کورس چلائیں"
+  },
+  "hold": {
+    "en": "hold",
+    "ur": "ہولڈ"
+  },
+  "Next course fired": {
+    "en": "Next course fired",
+    "ur": "اگلا کورس چل گیا"
+  },
+  "Add to order": {
+    "en": "Add to order",
+    "ur": "آرڈر میں شامل کریں"
+  },
+  "Offline — order will be sent when the network is back": {
+    "en": "Offline — order will be sent when the network is back",
+    "ur": "آف لائن — نیٹ آنے پر آرڈر خود بھیج دیا جائے گا"
+  },
+  "Offline order sent": {
+    "en": "Offline order sent",
+    "ur": "آف لائن آرڈر بھیج دیا"
+  },
+  "Sync now": {
+    "en": "Sync now",
+    "ur": "ابھی سنک کریں"
+  },
+  "orders waiting to sync": {
+    "en": "orders waiting to sync",
+    "ur": "آرڈر سنک ہونے باقی"
+  },
+  "orders failed — try again": {
+    "en": "orders failed — try again",
+    "ur": "آرڈر ناکام — دوبارہ کوشش کریں"
+  },
+  "Share": {
+    "en": "Share",
+    "ur": "بانٹیں"
+  },
+  "Waiter performance": {
+    "en": "Waiter performance",
+    "ur": "ویٹر کی کارکردگی"
+  },
+  "Tips": {
+    "en": "Tips",
+    "ur": "ٹپ"
+  },
+  "Voided": {
+    "en": "Voided",
+    "ur": "منسوخ"
+  },
+  "Team": {
+    "en": "Team",
+    "ur": "ٹیم"
+  },
+  "Average": {
+    "en": "Average",
+    "ur": "اوسط"
+  },
+  "API / QR": {
+    "en": "API / QR",
+    "ur": "اے پی آئی / کیو آر"
+  },
+  "Tax summary": {
+    "en": "Tax summary",
+    "ur": "ٹیکس کا خلاصہ"
+  },
+  "Taxable amount": {
+    "en": "Taxable amount",
+    "ur": "قابل ٹیکس رقم"
+  },
+  "Rate wise": {
+    "en": "Rate wise",
+    "ur": "شرح کے حساب سے"
+  },
+  "CSV (accountant ke liye)": {
+    "en": "CSV (for the accountant)",
+    "ur": "سی ایس وی (اکاؤنٹنٹ کے لیے)"
+  },
+  "Kis ne kitne order liye, kitni tip": {
+    "en": "Who took how many orders, how much tip",
+    "ur": "کس نے کتنے آرڈر لیے، کتنی ٹپ ملی"
+  },
+  "GST return ke liye rate wise tax": {
+    "en": "Tax by rate, ready for the GST return",
+    "ur": "جی ایس ٹی ریٹرن کے لیے شرح کے حساب سے ٹیکس"
+  },
+  "Direct print": {
+    "en": "Direct print",
+    "ur": "سیدھا پرنٹ"
+  },
+  "Printing…": {
+    "en": "Printing…",
+    "ur": "پرنٹ ہو رہا ہے…"
+  },
+  "Printer did not answer — is the print agent running?": {
+    "en": "Printer did not answer — is the print agent running?",
+    "ur": "پرنٹر نے جواب نہیں دیا — پرنٹ ایجنٹ چل رہی ہے؟"
+  },
+  "Delivery": {
+    "en": "Delivery",
+    "ur": "ڈیلیوری"
+  },
+  "Rider ko order, pata aur halat": {
+    "en": "Rider, address and status for each delivery",
+    "ur": "رائیڈر، پتہ اور حالت"
+  },
+  "Aaj ke delivery": {
+    "en": "Today's deliveries",
+    "ur": "آج کی ڈیلیوری"
+  },
+  "Raaste mein": {
+    "en": "On the way",
+    "ur": "راستے میں"
+  },
+  "Riders": {
+    "en": "Riders",
+    "ur": "رائیڈرز"
+  },
+  "Aaj koi delivery order nahi": {
+    "en": "No delivery orders today",
+    "ur": "آج کوئی ڈیلیوری آرڈر نہیں"
+  },
+  "Rider nahi": {
+    "en": "No rider",
+    "ur": "رائیڈر نہیں"
+  },
+  "Rider chunein": {
+    "en": "Choose rider",
+    "ur": "رائیڈر چنیں"
+  },
+  "Rider": {
+    "en": "Rider",
+    "ur": "رائیڈر"
+  },
+  "Minutes": {
+    "en": "Minutes",
+    "ur": "منٹ"
+  },
+  "Badlein": {
+    "en": "Change",
+    "ur": "بدلیں"
+  },
+  "Rider link": {
+    "en": "Rider link",
+    "ur": "رائیڈر لنک"
+  },
+  "Riders ka kam": {
+    "en": "Rider workload",
+    "ur": "رائیڈرز کا کام"
+  },
+  "Chal rahe": {
+    "en": "Active",
+    "ur": "جاری"
+  },
+  "Nakam": {
+    "en": "Failed",
+    "ur": "ناکام"
+  },
+  "Auzat waqt": {
+    "en": "Average time",
+    "ur": "اوسط وقت"
+  },
+  "Kitni der": {
+    "en": "Since",
+    "ur": "کتنی دیر"
+  },
+  "Kaam nahi hua — dobara koshish karein": {
+    "en": "Could not save — try again",
+    "ur": "محفوظ نہیں ہوا — دوبارہ کوشش کریں"
+  },
+  "Koi rider nahi — Staff par role Rider dein": {
+    "en": "No riders — set role Rider in Staff",
+    "ur": "کوئی رائیڈر نہیں — اسٹاف میں رائیڈر کا رول دیں"
+  },
+  "Rider assigned": {
+    "en": "Rider assigned",
+    "ur": "رائیڈر مقرر"
+  },
+  "Picked up": {
+    "en": "Picked up",
+    "ur": "اٹھا لیا"
+  },
+  "On the way": {
+    "en": "On the way",
+    "ur": "راستے میں"
+  },
+  "Delivered": {
+    "en": "Delivered",
+    "ur": "پہنچ گیا"
+  },
+  "Failed": {
+    "en": "Failed",
+    "ur": "ناکام"
+  },
+  "Customer ko call": {
+    "en": "Call customer",
+    "ur": "گاہک کو کال"
+  },
+  "Nahi de saka": {
+    "en": "Could not deliver",
+    "ur": "نہیں دے سکا"
+  },
+  "Ruk jayein…": {
+    "en": "Please wait…",
+    "ur": "انتظار کریں…"
+  },
+  "Halat nahi badli — dobara koshish karein": {
+    "en": "Status did not change — try again",
+    "ur": "حالت نہیں بدلی — دوبارہ کوشش کریں"
+  },
+  "Internet nahi — dobara koshish karein": {
+    "en": "No internet — try again",
+    "ur": "انٹرنیٹ نہیں — دوبارہ کوشش کریں"
+  },
+  "Delivery rider assigned": {
+    "en": "Delivery rider assigned",
+    "ur": "ڈیلیوری رائیڈر مقرر ہوا"
+  },
+  "Delivery status changed": {
+    "en": "Delivery status changed",
+    "ur": "ڈیلیوری کی حالت بدلی"
+  },
+  "Backup": {
+    "en": "Backup",
+    "ur": "بیک اپ"
+  },
+  "Aakhri backup": {
+    "en": "Last backup",
+    "ur": "آخری بیک اپ"
+  },
+  "Abhi koi backup nahi — Agent install karein": {
+    "en": "No backup yet — install the agent",
+    "ur": "ابھی کوئی بیک اپ نہیں — ایجنٹ انسٹال کریں"
+  },
+  "Data": {
+    "en": "Data",
+    "ur": "ڈیٹا"
+  },
+  "Cloud": {
+    "en": "Cloud",
+    "ur": "کلاؤڈ"
+  },
+  "Uploaded": {
+    "en": "Uploaded",
+    "ur": "اپ لوڈ ہو گیا"
+  },
+  "Nahi gaya": {
+    "en": "Not uploaded",
+    "ur": "اپ لوڈ نہیں ہوا"
+  },
+  "Table requests": {
+    "en": "Table requests",
+    "ur": "میز کی درخواستیں"
+  },
+  "Confirm before kitchen": {
+    "en": "Confirm before kitchen",
+    "ur": "کچن سے پہلے تصدیق"
+  },
+  "Confirm": {
+    "en": "Confirm",
+    "ur": "تصدیق"
+  },
+  "Open session": {
+    "en": "Open session",
+    "ur": "سیشن کھولیں"
+  },
+  "Close session": {
+    "en": "Close session",
+    "ur": "سیشن بند کریں"
+  },
+  "Guests": {
+    "en": "Guests",
+    "ur": "مہمان"
+  },
+  "Water": {
+    "en": "Water",
+    "ur": "پانی"
+  },
+  "Cutlery": {
+    "en": "Cutlery",
+    "ur": "کٹلری"
+  },
+  "Clean the table": {
+    "en": "Clean the table",
+    "ur": "میز صاف کریں"
+  },
+  "Complaint": {
+    "en": "Complaint",
+    "ur": "شکایت"
+  },
+  "Something else": {
+    "en": "Something else",
+    "ur": "کچھ اور"
+  },
+  "Need something?": {
+    "en": "Need something?",
+    "ur": "کچھ چاہیے؟"
+  },
+  "Sent — staff is coming": {
+    "en": "Sent — staff is coming",
+    "ur": "بھیج دیا — اسٹاف آ رہا ہے"
+  },
+  "Already sent — staff is coming": {
+    "en": "Already sent — staff is coming",
+    "ur": "پہلے بھیج دیا — اسٹاف آ رہا ہے"
+  },
+  "This table link has ended": {
+    "en": "This table link has ended",
+    "ur": "اس میز کا لنک ختم ہو گیا"
+  },
+  "Scan the QR on your table again, or order takeaway from the menu.": {
+    "en": "Scan the QR on your table again, or order takeaway from the menu.",
+    "ur": "میز پر دوبارہ QR اسکین کریں، یا مینو سے ٹیک اوے آرڈر کریں۔"
+  },
+  "See the menu": {
+    "en": "See the menu",
+    "ur": "مینو دیکھیں"
+  },
+  "Could not save — try again": {
+    "en": "Could not save — try again",
+    "ur": "محفوظ نہیں ہوا — دوبارہ کوشش کریں"
+  },
+  "table.session_opened": {
+    "en": "Table session opened",
+    "ur": "میز کا سیشن کھلا"
+  },
+  "table.session_closed": {
+    "en": "Table session closed",
+    "ur": "میز کا سیشن بند ہوا"
+  },
+  "Table session opened": {
+    "en": "Table session opened",
+    "ur": "میز کا سیشن کھلا"
+  },
+  "Table session closed": {
+    "en": "Table session closed",
+    "ur": "میز کا سیشن بند ہوا"
+  },
+  "Shared cart": {
+    "en": "Shared cart",
+    "ur": "مشترکہ کارٹ"
+  },
+  "Remove": {
+    "en": "Remove",
+    "ur": "ہٹائیں"
+  },
+  "By guest": {
+    "en": "By guest",
+    "ur": "مہمان کے حساب سے"
+  },
+  "Add nahi hua — dobara koshish karein": {
+    "en": "Could not add — try again",
+    "ur": "شامل نہیں ہوا — دوبارہ کوشش کریں"
+  },
+  "Kitchen mein chala gaya": {
+    "en": "Sent to the kitchen",
+    "ur": "کچن میں چلا گیا"
+  },
+  "Please wait…": {
+    "en": "Please wait…",
+    "ur": "انتظار کریں…"
+  },
+  "Enter a valid phone number": {
+    "en": "Enter a valid phone number",
+    "ur": "درست فون نمبر لکھیں"
+  },
+  "Enter your name": {
+    "en": "Enter your name",
+    "ur": "اپنا نام لکھیں"
+  },
+  "Cart is empty": {
+    "en": "Cart is empty",
+    "ur": "کارٹ خالی ہے"
+  },
+  "No internet — try again": {
+    "en": "No internet — try again",
+    "ur": "انٹرنیٹ نہیں — دوبارہ کوشش کریں"
+  },
+  "Order": {
+    "en": "Order",
+    "ur": "آرڈر"
+  },
+  "Reservations": {
+    "en": "Reservations",
+    "ur": "ریزرویشن"
+  },
+  "Pehle se aane wale aur khare mehman": {
+    "en": "Advance bookings and walk-in queue",
+    "ur": "پہلے سے آنے والے اور کھڑے مہمان"
+  },
+  "bookings": {
+    "en": "bookings",
+    "ur": "بکنگز"
+  },
+  "seated": {
+    "en": "seated",
+    "ur": "بیٹھے"
+  },
+  "no show": {
+    "en": "no show",
+    "ur": "نہیں آیا"
+  },
+  "tables free": {
+    "en": "tables free",
+    "ur": "خالی میزیں"
+  },
+  "Wait": {
+    "en": "Wait",
+    "ur": "انتظار"
+  },
+  "Is din koi booking nahi": {
+    "en": "No bookings for this day",
+    "ur": "اس دن کوئی بکنگ نہیں"
+  },
+  "Booked": {
+    "en": "Booked",
+    "ur": "بک"
+  },
+  "Seated": {
+    "en": "Seated",
+    "ur": "بیٹھ گئے"
+  },
+  "Completed": {
+    "en": "Completed",
+    "ur": "مکمل"
+  },
+  "No show": {
+    "en": "No show",
+    "ur": "نہیں آیا"
+  },
+  "Late": {
+    "en": "Late",
+    "ur": "دیر"
+  },
+  "Seat": {
+    "en": "Seat",
+    "ur": "بٹھائیں"
+  },
+  "Call": {
+    "en": "Call",
+    "ur": "بلائیں"
+  },
+  "Left": {
+    "en": "Left",
+    "ur": "چلے گئے"
+  },
+  "Waiting": {
+    "en": "Waiting",
+    "ur": "انتظار میں"
+  },
+  "Called": {
+    "en": "Called",
+    "ur": "بلایا"
+  },
+  "Waiting list": {
+    "en": "Waiting list",
+    "ur": "انتظار کی فہرست"
+  },
+  "Koi khara nahi": {
+    "en": "Nobody waiting",
+    "ur": "کوئی کھڑا نہیں"
+  },
+  "Add to waitlist": {
+    "en": "Add to waitlist",
+    "ur": "فہرست میں شامل کریں"
+  },
+  "New reservation": {
+    "en": "New reservation",
+    "ur": "نئی ریزرویشن"
+  },
+  "Book": {
+    "en": "Book",
+    "ur": "بک کریں"
+  },
+  "Date": {
+    "en": "Date",
+    "ur": "تاریخ"
+  },
+  "Time": {
+    "en": "Time",
+    "ur": "وقت"
+  },
+  "Note": {
+    "en": "Note",
+    "ur": "نوٹ"
+  },
+  "Baad mein": {
+    "en": "Later",
+    "ur": "بعد میں"
+  },
+  "Ye table us waqt pehle se book hai": {
+    "en": "That table is already booked for this time",
+    "ur": "یہ میز اس وقت پہلے سے بک ہے"
+  },
+  "Your reservation": {
+    "en": "Your reservation",
+    "ur": "آپ کی ریزرویشن"
+  },
+  "Cancel reservation": {
+    "en": "Cancel reservation",
+    "ur": "ریزرویشن منسوخ کریں"
+  },
+  "Reservation cancelled": {
+    "en": "Reservation cancelled",
+    "ur": "ریزرویشن منسوخ ہو گئی"
+  },
+  "Could not cancel — call the restaurant": {
+    "en": "Could not cancel — call the restaurant",
+    "ur": "منسوخ نہیں ہو سکی — ریستوران کو کال کریں"
+  },
+  "Please arrive on time — the table is held for 15 minutes.": {
+    "en": "Please arrive on time — the table is held for 15 minutes.",
+    "ur": "وقت پر تشریف لائیں — میز 15 منٹ تک محفوظ ہے۔"
+  },
+  "Reservation booked": {
+    "en": "Reservation booked",
+    "ur": "ریزرویشن بک ہوئی"
+  },
+  "Reservation status changed": {
+    "en": "Reservation status changed",
+    "ur": "ریزرویشن کی حالت بدلی"
+  },
+  "Guest added to waiting list": {
+    "en": "Guest added to waiting list",
+    "ur": "مہمان فہرست میں شامل ہوا"
+  },
+  "Waiting list status changed": {
+    "en": "Waiting list status changed",
+    "ur": "انتظار فہرست کی حالت بدلی"
+  },
+  "Website": {
+    "en": "Website",
+    "ur": "ویب سائٹ"
+  },
+  "Apni website ke pages, sections aur SEO": {
+    "en": "Your public site: pages, sections and SEO",
+    "ur": "اپنی ویب سائٹ کے صفحات، سیکشنز اور SEO"
+  },
+  "Your public site: pages, sections and SEO": {
+    "en": "Your public site: pages, sections and SEO",
+    "ur": "اپنی ویب سائٹ کے صفحات، سیکشنز اور SEO"
+  },
+  "Hero": {
+    "en": "Hero",
+    "ur": "ہیرو"
+  },
+  "About": {
+    "en": "About",
+    "ur": "تعارف"
+  },
+  "Menu highlight": {
+    "en": "Menu highlight",
+    "ur": "مینو کی خاص ڈشز"
+  },
+  "Gallery": {
+    "en": "Gallery",
+    "ur": "گیلری"
+  },
+  "Opening hours": {
+    "en": "Opening hours",
+    "ur": "اوقاتِ کار"
+  },
+  "Location": {
+    "en": "Location",
+    "ur": "مقام"
+  },
+  "Call to action": {
+    "en": "Call to action",
+    "ur": "کال ٹو ایکشن"
+  },
+  "Questions": {
+    "en": "Questions",
+    "ur": "سوالات"
+  },
+  "Text block": {
+    "en": "Text block",
+    "ur": "متن کا حصہ"
+  },
+  "The first screen: name, one line, one button": {
+    "en": "The first screen: name, one line, one button",
+    "ur": "پہلی اسکرین: نام، ایک سطر، ایک بٹن"
+  },
+  "Who you are, in a short paragraph": {
+    "en": "Who you are, in a short paragraph",
+    "ur": "آپ کون ہیں — مختصر پیراگراف میں"
+  },
+  "Point guests at the dish worth ordering": {
+    "en": "Point guests at the dish worth ordering",
+    "ur": "مہمانوں کو وہ ڈش دکھائیں جو آرڈر کرنے کے قابل ہے"
+  },
+  "Up to 8 image links, one per line": {
+    "en": "Up to 8 image links, one per line",
+    "ur": "زیادہ سے زیادہ 8 تصویری لنکس، ہر سطر میں ایک"
+  },
+  "When you are open, one line per day": {
+    "en": "When you are open, one line per day",
+    "ur": "کب کھلا رہتا ہے — ہر دن ایک سطر"
+  },
+  "Address, map link and phone number": {
+    "en": "Address, map link and phone number",
+    "ur": "پتہ، نقشے کا لنک اور فون نمبر"
+  },
+  "One clear next step: book, order, call": {
+    "en": "One clear next step: book, order, call",
+    "ur": "ایک واضح اگلا قدم: بکنگ، آرڈر یا کال"
+  },
+  "Question and answer, one pair per two lines": {
+    "en": "Question and answer, one pair per two lines",
+    "ur": "سوال اور جواب — ہر دو سطروں میں ایک جوڑا"
+  },
+  "Plain paragraph for anything else": {
+    "en": "Plain paragraph for anything else",
+    "ur": "باقی کسی بھی بات کے لیے سادہ پیراگراف"
+  },
+  "Heading": {
+    "en": "Heading",
+    "ur": "سرخی"
+  },
+  "Subheading": {
+    "en": "Subheading",
+    "ur": "ذیلی سرخی"
+  },
+  "Body": {
+    "en": "Body",
+    "ur": "متن"
+  },
+  "Image link": {
+    "en": "Image link",
+    "ur": "تصویر کا لنک"
+  },
+  "Image links": {
+    "en": "Image links",
+    "ur": "تصویری لنکس"
+  },
+  "Button label": {
+    "en": "Button label",
+    "ur": "بٹن کا نام"
+  },
+  "Button link": {
+    "en": "Button link",
+    "ur": "بٹن کا لنک"
+  },
+  "Address": {
+    "en": "Address",
+    "ur": "پتہ"
+  },
+  "Map link": {
+    "en": "Map link",
+    "ur": "نقشے کا لنک"
+  },
+  "Hours": {
+    "en": "Hours",
+    "ur": "اوقات"
+  },
+  "Question and answer": {
+    "en": "Question and answer",
+    "ur": "سوال اور جواب"
+  },
+  "pages": {
+    "en": "pages",
+    "ur": "صفحات"
+  },
+  "published": {
+    "en": "published",
+    "ur": "شائع"
+  },
+  "Open the site": {
+    "en": "Open the site",
+    "ur": "سائٹ کھولیں"
+  },
+  "Pages": {
+    "en": "Pages",
+    "ur": "صفحات"
+  },
+  "No page yet — create one to start": {
+    "en": "No page yet — create one to start",
+    "ur": "ابھی کوئی صفحہ نہیں — شروع کرنے کے لیے ایک بنائیں"
+  },
+  "Page": {
+    "en": "Page",
+    "ur": "صفحہ"
+  },
+  "Home": {
+    "en": "Home",
+    "ur": "ہوم"
+  },
+  "New page": {
+    "en": "New page",
+    "ur": "نیا صفحہ"
+  },
+  "Title": {
+    "en": "Title",
+    "ur": "عنوان"
+  },
+  "Slug": {
+    "en": "Slug",
+    "ur": "سلگ"
+  },
+  "Saved": {
+    "en": "Saved",
+    "ur": "محفوظ ہو گیا"
+  },
+  "Page settings": {
+    "en": "Page settings",
+    "ur": "صفحہ کی ترتیبات"
+  },
+  "Published": {
+    "en": "Published",
+    "ur": "شائع شدہ"
+  },
+  "SEO title": {
+    "en": "SEO title",
+    "ur": "SEO عنوان"
+  },
+  "SEO description": {
+    "en": "SEO description",
+    "ur": "SEO تفصیل"
+  },
+  "Share image (https link)": {
+    "en": "Share image (https link)",
+    "ur": "شیئر تصویر (https لنک)"
+  },
+  "Make this the home page": {
+    "en": "Make this the home page",
+    "ur": "اسے ہوم صفحہ بنائیں"
+  },
+  "Delete page": {
+    "en": "Delete page",
+    "ur": "صفحہ حذف کریں"
+  },
+  "Sections": {
+    "en": "Sections",
+    "ur": "سیکشنز"
+  },
+  "No section yet — add the first one below": {
+    "en": "No section yet — add the first one below",
+    "ur": "ابھی کوئی سیکشن نہیں — نیچے سے پہلا شامل کریں"
+  },
+  "Hidden": {
+    "en": "Hidden",
+    "ur": "چھپا ہوا"
+  },
+  "Needs attention": {
+    "en": "Needs attention",
+    "ur": "توجہ درکار"
+  },
+  "Move up": {
+    "en": "Move up",
+    "ur": "اوپر کریں"
+  },
+  "Move down": {
+    "en": "Move down",
+    "ur": "نیچے کریں"
+  },
+  "Hide": {
+    "en": "Hide",
+    "ur": "چھپائیں"
+  },
+  "Show": {
+    "en": "Show",
+    "ur": "دکھائیں"
+  },
+  "Add section": {
+    "en": "Add section",
+    "ur": "سیکشن شامل کریں"
+  },
+  "Add": {
+    "en": "Add",
+    "ur": "شامل کریں"
+  },
+  "No visible section": {
+    "en": "No visible section",
+    "ur": "کوئی نظر آنے والا سیکشن نہیں"
+  },
+  "No SEO description": {
+    "en": "No SEO description",
+    "ur": "SEO تفصیل موجود نہیں"
+  },
+  "SEO description too long": {
+    "en": "SEO description too long",
+    "ur": "SEO تفصیل بہت لمبی ہے"
+  },
+  "That did not work. Try again.": {
+    "en": "That did not work. Try again.",
+    "ur": "یہ کام نہیں ہوا۔ دوبارہ کوشش کریں۔"
+  },
+  "This slug is already used": {
+    "en": "This slug is already used",
+    "ur": "یہ سلگ پہلے استعمال ہو چکی ہے"
+  },
+  "Home page cannot be removed": {
+    "en": "Home page cannot be removed",
+    "ur": "ہوم صفحہ حذف نہیں ہو سکتا"
+  },
+  "That page no longer exists": {
+    "en": "That page no longer exists",
+    "ur": "وہ صفحہ اب موجود نہیں"
+  },
+  "That section no longer exists": {
+    "en": "That section no longer exists",
+    "ur": "وہ سیکشن اب موجود نہیں"
+  },
+  "This page has too many sections": {
+    "en": "This page has too many sections",
+    "ur": "اس صفحے پر سیکشن بہت زیادہ ہیں"
+  },
+  "Some fields need fixing: a required field is empty, text is too long, or a link is not https": {
+    "en": "Some fields need fixing: a required field is empty, text is too long, or a link is not https",
+    "ur": "کچھ خانے درست کریں: لازمی خانہ خالی ہے، متن بہت لمبا ہے، یا لنک https نہیں"
+  },
+  "SEO description cannot be longer than 180 characters": {
+    "en": "SEO description cannot be longer than 180 characters",
+    "ur": "SEO تفصیل 180 حروف سے زیادہ نہیں ہو سکتی"
+  },
+  "SEO title cannot be longer than 70 characters": {
+    "en": "SEO title cannot be longer than 70 characters",
+    "ur": "SEO عنوان 70 حروف سے زیادہ نہیں ہو سکتا"
+  },
+  "Share image must be a https link": {
+    "en": "Share image must be a https link",
+    "ur": "شیئر تصویر کا لنک https ہونا چاہیے"
+  },
+  "Slug can use small letters, numbers and dashes only": {
+    "en": "Slug can use small letters, numbers and dashes only",
+    "ur": "سلگ میں صرف چھوٹے حروف، ہندسے اور ڈیش چل سکتے ہیں"
+  },
+  "Welcome": {
+    "en": "Welcome",
+    "ur": "خوش آمدید"
+  },
+  "Open map": {
+    "en": "Open map",
+    "ur": "نقشہ کھولیں"
+  },
+  "Photo": {
+    "en": "Photo",
+    "ur": "تصویر"
+  },
+  "Menu, hours and booking": {
+    "en": "Menu, hours and booking",
+    "ur": "مینو، اوقات اور بکنگ"
+  },
+  "Website page created": {
+    "en": "Website page created",
+    "ur": "ویب سائٹ کا صفحہ بنا"
+  },
+  "Website page changed": {
+    "en": "Website page changed",
+    "ur": "ویب سائٹ کا صفحہ بدلا"
+  },
+  "Website page removed": {
+    "en": "Website page removed",
+    "ur": "ویب سائٹ کا صفحہ ہٹایا"
+  },
+  "Website section added": {
+    "en": "Website section added",
+    "ur": "ویب سائٹ کا سیکشن شامل ہوا"
+  },
+  "Website section changed": {
+    "en": "Website section changed",
+    "ur": "ویب سائٹ کا سیکشن بدلا"
+  },
+  "Website section shown or hidden": {
+    "en": "Website section shown or hidden",
+    "ur": "ویب سائٹ کا سیکشن دکھایا یا چھپایا"
+  },
+  "Website section reordered": {
+    "en": "Website section reordered",
+    "ur": "ویب سائٹ کے سیکشن کی ترتیب بدلی"
+  },
+  "Website section removed": {
+    "en": "Website section removed",
+    "ur": "ویب سائٹ کا سیکشن ہٹایا"
+  },
+  "Is phone par location ka pata nahi chalta.": {
+    "en": "This phone cannot share a location",
+    "ur": "اس فون پر لوکیشن نہیں ملتی"
+  },
+  "Location nahi mili — address likh kar bhi order kar sakte hain.": {
+    "en": "Location not found — you can still order with the address",
+    "ur": "لوکیشن نہیں ملی — پتہ لکھ کر بھی آرڈر ہو سکتا ہے"
+  },
+  "Poora address likhein (ghar, gali, ilaqa).": {
+    "en": "Write the full address (house, street, area)",
+    "ur": "پورا پتہ لکھیں (گھر، گلی، علاقہ)"
+  },
+  "Delivery ke liye location chahiye — dabba dabayein ya address likhein.": {
+    "en": "Delivery needs a location — tap the button or write the address",
+    "ur": "ڈیلیوری کے لیے لوکیشن چاہیے — بٹن دبائیں یا پتہ لکھیں"
+  },
+  "Is ilaqe mein delivery nahi hoti.": {
+    "en": "We do not deliver to this area",
+    "ur": "اس علاقے میں ڈیلیوری نہیں ہوتی"
+  },
+  "Is ilaqe ka minimum order {amount} hai.": {
+    "en": "This area has a minimum order of {amount}",
+    "ur": "اس علاقے کا کم از کم آرڈر {amount} ہے"
+  },
+  "Poora address": {
+    "en": "Full address",
+    "ur": "پورا پتہ"
+  },
+  "Ghar 12, gali 4, Gulshan Block 5": {
+    "en": "House 12, street 4, Gulshan Block 5",
+    "ur": "گھر 12، گلی 4، گلشن بلاک 5"
+  },
+  "Nishan (optional)": {
+    "en": "Landmark (optional)",
+    "ur": "نشان (اختیاری)"
+  },
+  "Masjid ke samne, peeli building": {
+    "en": "Opposite the mosque, yellow building",
+    "ur": "مسجد کے سامنے، پیلی عمارت"
+  },
+  "Location dhoondi ja rahi hai…": {
+    "en": "Finding your location…",
+    "ur": "لوکیشن تلاش کی جا رہی ہے…"
+  },
+  "Location mil gayi": {
+    "en": "Location added",
+    "ur": "لوکیشن مل گئی"
+  },
+  "Meri location use karein": {
+    "en": "Use my location",
+    "ur": "میری لوکیشن استعمال کریں"
+  },
+  "Delivery fee": {
+    "en": "Delivery fee",
+    "ur": "ڈیلیوری فیس"
+  },
+  "Andaza": {
+    "en": "Estimate",
+    "ur": "اندازہ"
+  },
+  "Minimum order {amount}": {
+    "en": "Minimum order {amount}",
+    "ur": "کم از کم آرڈر {amount}"
+  },
+  "Is ilaqe mein delivery nahi hoti. Parcel chunein ya counter par aayein.": {
+    "en": "We do not deliver here. Choose pickup or come to the counter.",
+    "ur": "یہاں ڈیلیوری نہیں ہوتی۔ پارسل چنیں یا کاؤنٹر پر آئیں۔"
+  },
+  "Location dene par delivery fee aur andaza waqt khud dikh jayega.": {
+    "en": "Add a location to see the delivery fee and time",
+    "ur": "لوکیشن دینے پر ڈیلیوری فیس اور وقت خود دکھ جائے گا"
+  },
+  "Rider ke saath · andaza {minutes} min": {
+    "en": "With the rider · about {minutes} min",
+    "ur": "رائیڈر کے ساتھ · اندازہ {minutes} منٹ"
+  },
+  "Delivery order": {
+    "en": "Delivery order",
+    "ur": "ڈیلیوری آرڈر"
+  },
+  "Delivery zones": {
+    "en": "Delivery zones",
+    "ur": "ڈیلیوری کے علاقے"
+  },
+  "Kahan tak delivery, kitna charge aur kitni der": {
+    "en": "Where you deliver, the fee and the time",
+    "ur": "کہاں تک ڈیلیوری، کتنا چارج اور کتنی دیر"
+  },
+  "zones": {
+    "en": "zones",
+    "ur": "علاقے"
+  },
+  "open": {
+    "en": "open",
+    "ur": "کھلے"
+  },
+  "From": {
+    "en": "From",
+    "ur": "سے"
+  },
+  "Delivery board": {
+    "en": "Delivery board",
+    "ur": "ڈیلیوری بورڈ"
+  },
+  "Check an address": {
+    "en": "Check an address",
+    "ur": "پتہ جانچیں"
+  },
+  "Latitude": {
+    "en": "Latitude",
+    "ur": "عرض بلد"
+  },
+  "Longitude": {
+    "en": "Longitude",
+    "ur": "طول بلد"
+  },
+  "Order amount": {
+    "en": "Order amount",
+    "ur": "آرڈر کی رقم"
+  },
+  "Check": {
+    "en": "Check",
+    "ur": "جانچیں"
+  },
+  "Delivery time": {
+    "en": "Delivery time",
+    "ur": "ڈیلیوری کا وقت"
+  },
+  "Minimum met": {
+    "en": "Minimum met",
+    "ur": "کم از کم پورا"
+  },
+  "No zone covers this location — orders will be refused": {
+    "en": "No zone covers this location — orders will be refused",
+    "ur": "اس جگہ کوئی علاقہ شامل نہیں — آرڈر مسترد ہو گا"
+  },
+  "Zones": {
+    "en": "Zones",
+    "ur": "علاقے"
+  },
+  "No zone yet — without a zone delivery orders cannot be placed": {
+    "en": "No zone yet — without a zone delivery orders cannot be placed",
+    "ur": "ابھی کوئی علاقہ نہیں — علاقے کے بغیر ڈیلیوری آرڈر نہیں ہو سکتا"
+  },
+  "Circle": {
+    "en": "Circle",
+    "ur": "دائرہ"
+  },
+  "Polygon": {
+    "en": "Polygon",
+    "ur": "کثیرالاضلاع"
+  },
+  "Min": {
+    "en": "Min",
+    "ur": "کم از کم"
+  },
+  "Closed": {
+    "en": "Closed",
+    "ur": "بند"
+  },
+  "Map": {
+    "en": "Map",
+    "ur": "نقشہ"
+  },
+  "Radius (metres)": {
+    "en": "Radius (metres)",
+    "ur": "رداس (میٹر)"
+  },
+  "Points (latitude, longitude)": {
+    "en": "Points (latitude, longitude)",
+    "ur": "نقاط (عرض بلد، طول بلد)"
+  },
+  "Add a zone": {
+    "en": "Add a zone",
+    "ur": "علاقہ شامل کریں"
+  },
+  "Circle zone": {
+    "en": "Circle zone",
+    "ur": "دائرہ علاقہ"
+  },
+  "Polygon zone": {
+    "en": "Polygon zone",
+    "ur": "کثیرالاضلاع علاقہ"
+  },
+  "max": {
+    "en": "max",
+    "ur": "زیادہ سے زیادہ"
+  },
+  "Zone name": {
+    "en": "Zone name",
+    "ur": "علاقے کا نام"
+  },
+  "Minimum order": {
+    "en": "Minimum order",
+    "ur": "کم از کم آرڈر"
+  },
+  "Free delivery above": {
+    "en": "Free delivery above",
+    "ur": "اس سے زیادہ پر مفت ڈیلیوری"
+  },
+  "Delivery time (minutes)": {
+    "en": "Delivery time (minutes)",
+    "ur": "ڈیلیوری کا وقت (منٹ)"
+  },
+  "Priority": {
+    "en": "Priority",
+    "ur": "ترجیح"
+  },
+  "Open for orders": {
+    "en": "Open for orders",
+    "ur": "آرڈر کے لیے کھلا"
+  },
+  "Zone needs a name (2 to 60 letters)": {
+    "en": "Zone needs a name (2 to 60 letters)",
+    "ur": "علاقے کا نام ضروری ہے (2 سے 60 حروف)"
+  },
+  "Centre needs a latitude and a longitude": {
+    "en": "Centre needs a latitude and a longitude",
+    "ur": "مرکز کے لیے عرض بلد اور طول بلد ضروری ہے"
+  },
+  "Radius must be between 100 and 50000 metres": {
+    "en": "Radius must be between 100 and 50000 metres",
+    "ur": "رداس 100 سے 50000 میٹر کے درمیان ہو"
+  },
+  "Polygon needs 3 to 40 points, one latitude,longitude per line": {
+    "en": "Polygon needs 3 to 40 points, one latitude,longitude per line",
+    "ur": "کثیرالاضلاع میں 3 سے 40 نقاط، ہر سطر میں ایک عرض بلد، طول بلد"
+  },
+  "Delivery fee cannot be negative": {
+    "en": "Delivery fee cannot be negative",
+    "ur": "ڈیلیوری فیس منفی نہیں ہو سکتی"
+  },
+  "Minimum order cannot be negative": {
+    "en": "Minimum order cannot be negative",
+    "ur": "کم از کم آرڈر منفی نہیں ہو سکتا"
+  },
+  "Free delivery limit must be at least the minimum order": {
+    "en": "Free delivery limit must be at least the minimum order",
+    "ur": "مفت ڈیلیوری کی حد کم از کم آرڈر کے برابر یا زیادہ ہو"
+  },
+  "Delivery time must be between 5 and 240 minutes": {
+    "en": "Delivery time must be between 5 and 240 minutes",
+    "ur": "ڈیلیوری کا وقت 5 سے 240 منٹ کے درمیان ہو"
+  },
+  "That zone no longer exists": {
+    "en": "That zone no longer exists",
+    "ur": "وہ علاقہ اب موجود نہیں"
+  },
+  "Zone was not saved — try again": {
+    "en": "Zone was not saved — try again",
+    "ur": "علاقہ محفوظ نہیں ہوا — دوبارہ کوشش کریں"
+  },
+  "Zone was not removed — try again": {
+    "en": "Zone was not removed — try again",
+    "ur": "علاقہ ہٹا نہیں گیا — دوبارہ کوشش کریں"
+  },
+  "Delivery zone added": {
+    "en": "Delivery zone added",
+    "ur": "ڈیلیوری کا علاقہ شامل ہوا"
+  },
+  "Delivery zone changed": {
+    "en": "Delivery zone changed",
+    "ur": "ڈیلیوری کا علاقہ بدلا"
+  },
+  "Delivery zone removed": {
+    "en": "Delivery zone removed",
+    "ur": "ڈیلیوری کا علاقہ ہٹایا"
+  },
+  "Table par": {
+    "en": "At the table",
+    "ur": "میز پر"
+  },
+  "Parcel / Takeaway": {
+    "en": "Parcel / Takeaway",
+    "ur": "پارسل / ٹیک اوے"
+  },
+  "Is ilaqe ka minimum order poora nahi hua.": {
+    "en": "The minimum order for this area is not met",
+    "ur": "اس علاقے کا کم از کم آرڈر پورا نہیں ہوا"
+  },
+  "Poora address likhein.": {
+    "en": "Write the full address",
+    "ur": "پورا پتہ لکھیں"
+  },
+  "Delivery ke liye location chahiye.": {
+    "en": "Delivery needs a location",
+    "ur": "ڈیلیوری کے لیے لوکیشن چاہیے"
+  },
+  "Add-on order": {
+    "en": "Add-on order",
+    "ur": "اضافی آرڈر"
+  },
+  "Add-on": {
+    "en": "Add-on",
+    "ur": "اضافی"
+  },
+  "Round": {
+    "en": "Round",
+    "ur": "راونڈ"
+  },
+  "Previous bill stays paid": {
+    "en": "Previous bill stays paid",
+    "ur": "پچھلا بل پےڈ ہی رہتا ہے"
+  },
+  "Payables": {
+    "en": "Payables",
+    "ur": "دینے ہوئے پیسے"
+  },
+  "Supplier ko kitna dena hai, kab tak": {
+    "en": "How much each supplier is owed, and by when",
+    "ur": "کس سپلائر کو کتنا دینا ہے، کب تک"
+  },
+  "Total due": {
+    "en": "Total due",
+    "ur": "کل بقایا"
+  },
+  "Overdue": {
+    "en": "Overdue",
+    "ur": "وقت گزری"
+  },
+  "due date guzar chuki": {
+    "en": "past the due date",
+    "ur": "دید ڈیٹ گزر چکی"
+  },
+  "Suppliers": {
+    "en": "Suppliers",
+    "ur": "سپلائرز"
+  },
+  "jinka paisa baqi hai": {
+    "en": "who still have money pending",
+    "ur": "جن کا پیسے باقی ہیں"
+  },
+  "Paid this month": {
+    "en": "Paid so far",
+    "ur": "اب تک ادا شدہ"
+  },
+  "poora ada ho chuka": {
+    "en": "fully settled bills",
+    "ur": "پورے ادا ہو چکے بل"
+  },
+  "Ageing": {
+    "en": "Ageing",
+    "ur": "عمر کے حساب سے"
+  },
+  "Suppliers ka hisaab": {
+    "en": "Supplier balances",
+    "ur": "سپلائرز کا حساب"
+  },
+  "Naya supplier bill": {
+    "en": "New supplier bill",
+    "ur": "نیا سپلائر بل"
+  },
+  "Bill number": {
+    "en": "Bill number",
+    "ur": "بل نمبر"
+  },
+  "Bill date": {
+    "en": "Bill date",
+    "ur": "بل کی تاریخ"
+  },
+  "Due date": {
+    "en": "Due date",
+    "ur": "ادایگی کی تاریخ"
+  },
+  "Notes": {
+    "en": "Notes",
+    "ur": "نوٹس"
+  },
+  "Bill save karein": {
+    "en": "Save bill",
+    "ur": "بل محفوط کریں"
+  },
+  "Bills": {
+    "en": "Bills",
+    "ur": "بل"
+  },
+  "Chunein": {
+    "en": "Choose",
+    "ur": "چنیں"
+  },
+  "Filter hatao": {
+    "en": "Clear filter",
+    "ur": "فلٹر ہٹائیں"
+  },
+  "Sab": {
+    "en": "All",
+    "ur": "سب"
+  },
+  "Adaigi darj karein": {
+    "en": "Record a payment",
+    "ur": "ادائگی درج کریں"
+  },
+  "Bill void karein": {
+    "en": "Void this bill",
+    "ur": "بل منسوخ کریں"
+  },
+  "Ada karein": {
+    "en": "Pay",
+    "ur": "ادا کریں"
+  },
+  "Wajah": {
+    "en": "Reason",
+    "ur": "وجہ"
+  },
+  "Method": {
+    "en": "Method",
+    "ur": "طریقہ"
+  },
+  "Reference": {
+    "en": "Reference",
+    "ur": "حوالہ"
+  },
+  "din": {
+    "en": "days",
+    "ur": "دن"
+  },
+  "din late": {
+    "en": "days late",
+    "ur": "دن تیر"
+  },
+  "din baqi": {
+    "en": "days left",
+    "ur": "دن باقی"
+  },
+  "Aaj due hai": {
+    "en": "Due today",
+    "ur": "آج ادا ہونا ہے"
+  },
+  "bills": {
+    "en": "bills",
+    "ur": "بل"
+  },
+  "Abhi koi supplier bill nahi.": {
+    "en": "No supplier bill yet.",
+    "ur": "ابھی کوئی سپلائر بل نہیں۔"
+  },
+  "Kisi supplier ka paisa baqi nahi.": {
+    "en": "No supplier is owed money.",
+    "ur": "کسی سپلائر کا پیسے باقی نہیں۔"
+  },
+  "Pehle supplier banayein — Stock page par suppliers ka hissa hai.": {
+    "en": "Add a supplier first — suppliers live on the Stock page.",
+    "ur": "پہلے سپلائر بنائیں — سپلائرز اسٹاک صفحے پر ہیں۔"
+  },
+  "Part paid": {
+    "en": "Part paid",
+    "ur": "حصہ ادا"
+  },
+  "Not due yet": {
+    "en": "Not due yet",
+    "ur": "ابھی دید نہیں"
+  },
+  "1–30 days late": {
+    "en": "1–30 days late",
+    "ur": "1–30 دن تیر"
+  },
+  "31–60 days late": {
+    "en": "31–60 days late",
+    "ur": "31–60 دن تیر"
+  },
+  "61–90 days late": {
+    "en": "61–90 days late",
+    "ur": "61–90 دن تیر"
+  },
+  "90+ days late": {
+    "en": "90+ days late",
+    "ur": "90+ دن تیر"
+  },
+  "Cash": {
+    "en": "Cash",
+    "ur": "نقد"
+  },
+  "Bank transfer": {
+    "en": "Bank transfer",
+    "ur": "بینک ٹرانسفر"
+  },
+  "Card": {
+    "en": "Card",
+    "ur": "کارڈ"
+  },
+  "Wallet": {
+    "en": "Wallet",
+    "ur": "والٹ"
+  },
+  "Bill save ho gaya.": {
+    "en": "The bill was saved.",
+    "ur": "بل محفوظ ہو گیا۔"
+  },
+  "Ye bill number pehle se mojood hai — dobara nahi likha gaya.": {
+    "en": "This bill number already exists — nothing was written twice.",
+    "ur": "یہ بل نمبر پہلے سے موجود ہے — دوبارہ نہیں لکھا گیا۔"
+  },
+  "Adaigi save ho gayi.": {
+    "en": "The payment was saved.",
+    "ur": "ادائگی محفوظ ہو گئی۔"
+  },
+  "Bill poora ada ho gaya.": {
+    "en": "The bill is fully paid.",
+    "ur": "بل پورا ادا ہو گیا۔"
+  },
+  "Bill void ho gaya — hisaab se nikal gaya, record bacha hua hai.": {
+    "en": "The bill was voided — it is out of the totals, the record stays.",
+    "ur": "بل منسوخ ہو گیا — حساب سے نکل گیا، ریکارڈ باقی ہے۔"
+  },
+  "Supplier chunein.": {
+    "en": "Pick a supplier.",
+    "ur": "سپلائر چنیں۔"
+  },
+  "Bill number likhein.": {
+    "en": "Enter the bill number.",
+    "ur": "بل نمبر لکھیں۔"
+  },
+  "Amount positive likhein (jaise 12500 ya 12500.50).": {
+    "en": "Enter a positive amount (e.g. 12500 or 12500.50).",
+    "ur": "مثبت رقم لکھیں (مثلاً 12500 یا 12500.50)۔"
+  },
+  "Due date bill ki tareekh se pehle nahi ho sakti.": {
+    "en": "The due date cannot be before the bill date.",
+    "ur": "ادائگی کی تاریخ بل کی تاریخ سے پہلے نہیں ہو سکتی۔"
+  },
+  "Baqi raqam se zyada adaigi nahi ho sakti.": {
+    "en": "A payment cannot exceed the remaining amount.",
+    "ur": "باقی رقم سے زیادہ ادائگی نہیں ہو سکتی۔"
+  },
+  "Ye bill pehle hi poora ada hai.": {
+    "en": "This bill is already fully paid.",
+    "ur": "یہ بل پہلے ہی پورا ادا ہے۔"
+  },
+  "Void bill par adaigi nahi ho sakti.": {
+    "en": "A voided bill cannot take a payment.",
+    "ur": "منسوخ بل پر ادائگی نہیں ہو سکتی۔"
+  },
+  "Jis bill ka paisa de diya gaya ho wo void nahi hota.": {
+    "en": "A bill that has payments cannot be voided.",
+    "ur": "جس بل کا پیسے دے دیا گیا ہو وہ منسوخ نہیں ہوتا۔"
+  },
+  "Ye bill pehle hi void hai.": {
+    "en": "This bill is already void.",
+    "ur": "یہ بل پہلے ہی منسوخ ہے۔"
+  },
+  "Wajah likhein (3 harf se zyada).": {
+    "en": "Write a reason (more than 3 letters).",
+    "ur": "وجہ لکھیں (3 حرف سے زیادہ)۔"
+  },
+  "Bill nahi mila.": {
+    "en": "The bill was not found.",
+    "ur": "بل نہیں ملا۔"
+  },
+  "Kaam nahi hua — dobara koshish karein.": {
+    "en": "That did not work — please try again.",
+    "ur": "کام نہیں ہوا — دوبارہ کوشش کریں۔"
+  },
+  "Supplier bill added": {
+    "en": "Supplier bill added",
+    "ur": "سپلائر بل شامل"
+  },
+  "Supplier payment recorded": {
+    "en": "Supplier payment recorded",
+    "ur": "سپلائر کو ادائۯ درج"
+  },
+  "Supplier bill cancelled": {
+    "en": "Supplier bill cancelled",
+    "ur": "سپلائر بل منسوخ"
+  },
+  "Supplier": {
+    "en": "Supplier",
+    "ur": "سپلائر"
+  },
+  "Hisab band": {
+    "en": "Accounting close",
+    "ur": "حساب بند"
+  },
+  "Mahina band karein aur cash book dekhein": {
+    "en": "Close a period and read the cash book",
+    "ur": "مہینہ بند کریں اور کیش بک دیکھیں"
+  },
+  "Sale": {
+    "en": "Sale",
+    "ur": "بکری"
+  },
+  "orders ke total": {
+    "en": "totals of the orders",
+    "ur": "ارڈرز کے کل مجموعے"
+  },
+  "Cash in": {
+    "en": "Cash in",
+    "ur": "نقد آنا"
+  },
+  "adaigi jo aayi": {
+    "en": "payments that came in",
+    "ur": "جو ادائگی آئی"
+  },
+  "Cash out": {
+    "en": "Cash out",
+    "ur": "نقد جانا"
+  },
+  "kharcha, refund, supplier": {
+    "en": "expenses, refunds, suppliers",
+    "ur": "خرچے، ریفنڈ، سپلائر"
+  },
+  "Net cash": {
+    "en": "Net cash",
+    "ur": "خالص نقد"
+  },
+  "aaj ka din band hai": {
+    "en": "today is locked",
+    "ur": "آج کا دن بند ہے"
+  },
+  "aaj ka hisaab khula hai": {
+    "en": "today is still open",
+    "ur": "آج کا حساب کھلا ہے"
+  },
+  "Period band karein": {
+    "en": "Close a period",
+    "ur": "پیریوڈ بند کریں"
+  },
+  "Shuru": {
+    "en": "Start",
+    "ur": "شروع"
+  },
+  "Aakhir": {
+    "en": "End",
+    "ur": "آخر"
+  },
+  "Band karein": {
+    "en": "Close",
+    "ur": "بند کریں"
+  },
+  "Band hone ke baad us arse ka order, adaigi, refund aur kharcha nahi badlega.": {
+    "en": "Once closed, orders, payments, refunds and expenses in that range cannot change.",
+    "ur": "بند ہونے کے بعد اس عرصے کا ارڈر، ادائگی، ریفنڈ اور خرچہ نہیں بدلے گا۔"
+  },
+  "Band periods": {
+    "en": "Closed periods",
+    "ur": "بند پیریوڈز"
+  },
+  "Abhi koi period band nahi.": {
+    "en": "No period is closed yet.",
+    "ur": "ابھی کوئی پیریوڈ بند نہیں۔"
+  },
+  "Band": {
+    "en": "Closed",
+    "ur": "بند"
+  },
+  "Khula": {
+    "en": "Open",
+    "ur": "کھلا"
+  },
+  "Kholein": {
+    "en": "Reopen",
+    "ur": "کھولیں"
+  },
+  "Khol dein": {
+    "en": "Reopen it",
+    "ur": "کھول دیں"
+  },
+  "Cash book": {
+    "en": "Cash book",
+    "ur": "کیش بک"
+  },
+  "Is arse mein koi entry nahi.": {
+    "en": "No entry in this range.",
+    "ur": "اس عرصے میں کوئی انٹری نہیں۔"
+  },
+  "Qism": {
+    "en": "Kind",
+    "ur": "قسم"
+  },
+  "Hawala": {
+    "en": "Reference",
+    "ur": "حوالہ"
+  },
+  "Party": {
+    "en": "Party",
+    "ur": "طرف"
+  },
+  "In": {
+    "en": "In",
+    "ur": "آنا"
+  },
+  "Out": {
+    "en": "Out",
+    "ur": "جانا"
+  },
+  "Din ke hisaab se net cash": {
+    "en": "Net cash by day",
+    "ur": "دن کے حساب سے خالص نقد"
+  },
+  "Payment in": {
+    "en": "Payment in",
+    "ur": "ادائگی آنا"
+  },
+  "Expense": {
+    "en": "Expense",
+    "ur": "خرچہ"
+  },
+  "Supplier payment": {
+    "en": "Supplier payment",
+    "ur": "سپلائر کو ادائگی"
+  },
+  "Period band ho gaya — us arse ki koi entry ab badal nahi sakti.": {
+    "en": "The period is closed — nothing in that range can change now.",
+    "ur": "پیریوڈ بند ہو گیا — اس عرصے کی کوئی انٹری اب بدل نہیں سکتی۔"
+  },
+  "Ye period pehle se band hai.": {
+    "en": "This period is already closed.",
+    "ur": "یہ پیریوڈ پہلے سے بند ہے۔"
+  },
+  "Period khul gaya — ab us arse mein entry ho sakti hai.": {
+    "en": "The period is open — that range can be edited again.",
+    "ur": "پیریوڈ کھل گیا — اب اس عرصے میں انٹری ہو سکتی ہے۔"
+  },
+  "Tareekhein theek likhein.": {
+    "en": "Enter valid dates.",
+    "ur": "درست تاریخیں لکھیں۔"
+  },
+  "Period ka end shuru se pehle nahi ho sakta.": {
+    "en": "The period end cannot be before its start.",
+    "ur": "پیریوڈ کا آخر شروع سے پہلے نہیں ہو سکتا۔"
+  },
+  "Aane wala period band nahi hota.": {
+    "en": "A future period cannot be closed.",
+    "ur": "آنے والا پیریوڈ بند نہیں ہوتا۔"
+  },
+  "Aik period 400 din se lamba nahi ho sakta.": {
+    "en": "A period cannot be longer than 400 days.",
+    "ur": "ایک پیریوڈ 400 دن سے لمبا نہیں ہو سکتا۔"
+  },
+  "Ye tareekhein pehle se band period se milti hain.": {
+    "en": "These dates overlap a closed period.",
+    "ur": "یہ تاریخیں پہلے سے بند پیریوڈ سے ملتی ہیں۔"
+  },
+  "Period nahi mila.": {
+    "en": "The period was not found.",
+    "ur": "پیریوڈ نہیں ملا۔"
+  },
+  "Ye period pehle hi khula hai.": {
+    "en": "This period is already open.",
+    "ur": "یہ پیریوڈ پہلے ہی کھلا ہے۔"
+  },
+  "Ye tareekh band period mein hai.": {
+    "en": "That date falls in a closed period.",
+    "ur": "یہ تاریخ بند پیریوڈ میں ہے۔"
+  },
+  "Accounting period closed": {
+    "en": "Accounting period closed",
+    "ur": "حساب کا پیریوڈ بند"
+  },
+  "Accounting period reopened": {
+    "en": "Accounting period reopened",
+    "ur": "حساب کا پیریوڈ دوبارہ کھلا"
+  },
+  "Payment claims": {
+    "en": "Payment claims",
+    "ur": "ادائیگی کے دعوے"
+  },
+  "Customer ne pay kiya — confirm karein": {
+    "en": "Customer paid — you confirm it",
+    "ur": "کسٹمر نے ادائیگی کی ہے — آپ تصدیق کریں"
+  },
+  "Customer ne pay kar diya — aap confirm karein": {
+    "en": "Customer says they paid — you confirm",
+    "ur": "کسٹمر کہتا ہے ادائیگی ہو گئی — آپ تصدیق کریں"
+  },
+  "baqi": {
+    "en": "due",
+    "ur": "باقی"
+  },
+  "Aap ki dawa waiter ko chali gayi — wo check kar raha hai.": {
+    "en": "Your claim has reached the waiter — they are checking.",
+    "ur": "آپ کا دعویٰ ویٹر کو پہنچ گیا — وہ دیکھ رہا ہے۔"
+  },
+  "Payment mil gayi — shukriya!": {
+    "en": "Payment received — thank you!",
+    "ur": "ادائیگی مل گئی — شکریہ!"
+  },
+  "Waiter ne dawa mana kar di": {
+    "en": "The waiter rejected the claim",
+    "ur": "ویٹر نے دعویٰ مسترد کر دیا"
+  },
+  "Dawa cancel ho gayi.": {
+    "en": "The claim was cancelled.",
+    "ur": "دعویٰ منسوخ ہو گیا۔"
+  },
+  "Bill badal gaya — dobara check karein.": {
+    "en": "The bill changed — please check again.",
+    "ur": "بل بدل گیا — دوبارہ دیکھیں۔"
+  },
+  "Bill dekhein / pay karein": {
+    "en": "See bill / pay",
+    "ur": "بل دیکھیں / ادائیگی کریں"
+  },
+  "Pehle apne phone se payment karein (JazzCash / bank / card), phir transaction ID yahan likhein.": {
+    "en": "First pay from your phone (JazzCash / bank / card), then enter the transaction ID here.",
+    "ur": "پہلے اپنے فون سے ادائیگی کریں (جاز کیش / بینک / کارڈ)، پھر ٹرانزیکشن آئی ڈی یہاں لکھیں۔"
+  },
+  "Transaction ID": {
+    "en": "Transaction ID",
+    "ur": "ٹرانزیکشن آئی ڈی"
+  },
+  "Aap ne": {
+    "en": "You have to send",
+    "ur": "آپ نے"
+  },
+  "bhejne hain": {
+    "en": "to send",
+    "ur": "بھیجنے ہیں"
+  },
+  "Bhej rahe hain…": {
+    "en": "Sending…",
+    "ur": "بھیج رہے ہیں…"
+  },
+  "Main ne pay kar diya": {
+    "en": "I have paid",
+    "ur": "میں نے ادائیگی کر دی"
+  },
+  "Paisa tab tak confirm nahi hota jab tak waiter apne phone par check kar ke confirm na kare.": {
+    "en": "The money is not confirmed until the waiter checks on their phone and confirms.",
+    "ur": "رقم اس وقت تک تصدیق نہیں ہوتی جب تک ویٹر اپنے فون پر دیکھ کر تصدیق نہ کرے۔"
+  },
+  "Dawa bhej di — waiter ko bata dein.": {
+    "en": "Claim sent — tell the waiter.",
+    "ur": "دعویٰ بھیج دیا — ویٹر کو بتا دیں۔"
+  },
+  "Ye bill poora ada ho chuka hai.": {
+    "en": "This bill is fully paid.",
+    "ur": "یہ بل پورا ادا ہو چکا ہے۔"
+  },
+  "Transaction ID kam az kam 4 harf ki likhein.": {
+    "en": "Enter a transaction ID of at least 4 characters.",
+    "ur": "ٹرانزیکشن آئی ڈی کم از کم 4 حروف کی لکھیں۔"
+  },
+  "Transaction ID bohat lambi hai.": {
+    "en": "That transaction ID is too long.",
+    "ur": "ٹرانزیکشن آئی ڈی بہت لمبی ہے۔"
+  },
+  "Payment ka tareeqa chunein.": {
+    "en": "Choose a payment method.",
+    "ur": "ادائیگی کا طریقہ چنیں۔"
+  },
+  "Is bill par pehle se aik dawa pending hai — waiter ka intezaar karein.": {
+    "en": "A claim is already pending on this bill — wait for the waiter.",
+    "ur": "اس بل پر پہلے سے ایک دعویٰ زیرِ غور ہے — ویٹر کا انتظار کریں۔"
+  },
+  "Ye transaction ID pehle istemaal ho chuki hai.": {
+    "en": "That transaction ID is already used.",
+    "ur": "یہ ٹرانزیکشن آئی ڈی پہلے استعمال ہو چکی ہے۔"
+  },
+  "Ye bill pehle se poora ada hai.": {
+    "en": "This bill is already fully paid.",
+    "ur": "یہ بل پہلے سے پورا ادا ہے۔"
+  },
+  "Cash ka claim nahi banta — cash counter par jama hoti hai.": {
+    "en": "Cash is not claimed — cash is handed to the counter.",
+    "ur": "نقد کا دعویٰ نہیں بنتا — نقد کاؤنٹر پر جمع ہوتی ہے۔"
+  },
+  "Bohat dafa koshish — thori dair baad dekhein.": {
+    "en": "Too many attempts — try again in a while.",
+    "ur": "بہت بار کوشش — تھوڑی دیر بعد دیکھیں۔"
+  },
+  "Bill nahi mila — QR dobara scan karein.": {
+    "en": "Bill not found — scan the QR again.",
+    "ur": "بل نہیں ملا — کیو آر دوبارہ اسکین کریں۔"
+  },
+  "Payment claim": {
+    "en": "payment claim",
+    "ur": "ادائیگی کا دعویٰ"
+  },
+  "pehle": {
+    "en": "ago",
+    "ur": "پہلے"
+  },
+  "Pending": {
+    "en": "Pending",
+    "ur": "زیرِ غور"
+  },
+  "screenshot match nahi": {
+    "en": "screenshot does not match",
+    "ur": "اسکرین شاٹ میل نہیں"
+  },
+  "Manaye": {
+    "en": "Reject it",
+    "ur": "مسترد کریں"
+  },
+  "Payment mili": {
+    "en": "Payment received",
+    "ur": "ادائیگی مل گئی"
+  },
+  "Nahi mili": {
+    "en": "Not received",
+    "ur": "نہیں ملی"
+  },
+  "Customer ka screenshot dekhein, amount match karein, phir confirm karein.": {
+    "en": "Look at the customer's screenshot, match the amount, then confirm.",
+    "ur": "کسٹمر کا اسکرین شاٹ دیکھیں، رقم میل کریں، پھر تصدیق کریں۔"
+  },
+  "Ye raqam bari hai — cashier ya manager confirm karega": {
+    "en": "This amount is large — a cashier or manager will confirm",
+    "ur": "یہ رقم بڑی ہے — کیشیئر یا مینیجر تصدیق کرے گا"
+  },
+  "Bill badal gaya — customer ko dobara batao": {
+    "en": "The bill changed — tell the customer again",
+    "ur": "بل بدل گیا — کسٹمر کو دوبارہ بتائیں"
+  },
+  "Ye dawa pehle hi decide ho chuki hai": {
+    "en": "This claim was already decided",
+    "ur": "یہ دعویٰ پہلے ہی طے ہو چکا ہے"
+  },
+  "Payment mil gayi — bill update ho gaya": {
+    "en": "Payment received — the bill is updated",
+    "ur": "ادائیگی مل گئی — بل اپ ڈیٹ ہو گیا"
+  },
+  "Dawa mana kar di": {
+    "en": "Claim rejected",
+    "ur": "دعویٰ مسترد کر دیا"
+  },
+  "Wallet / bank transfer": {
+    "en": "Wallet / bank transfer",
+    "ur": "والٹ / بینک ٹرانسفر"
+  },
+  "Card terminal": {
+    "en": "Card terminal",
+    "ur": "کارڈ ٹرمینل"
+  },
+  "Cash on delivery": {
+    "en": "Cash on delivery",
+    "ur": "کیش آن ڈیلیوری"
+  },
+  "Customer paid — you confirm it": {
+    "en": "Customer paid — you confirm it",
+    "ur": "کسٹمر نے ادائیگی کی ہے — آپ تصدیق کریں"
+  },
+  "Sab se lambi wait": {
+    "en": "Longest wait",
+    "ur": "سب سے لمبا انتظار"
+  },
+  "customer khara intezaar kar raha hai": {
+    "en": "a customer is waiting",
+    "ur": "ایک کسٹمر انتظار کر رہا ہے"
+  },
+  "Confirmed": {
+    "en": "Confirmed",
+    "ur": "تصدیق شدہ"
+  },
+  "Bank se match baqi": {
+    "en": "Not matched with bank yet",
+    "ur": "بینک سے میل باقی"
+  },
+  "statement se mila kar tick karein": {
+    "en": "match with the statement and tick",
+    "ur": "اسٹیٹمنٹ سے ملا کر ٹک کریں"
+  },
+  "Pending claims": {
+    "en": "Pending claims",
+    "ur": "زیرِ غور دعوے"
+  },
+  "Abhi koi dawa pending nahi.": {
+    "en": "No claim is pending right now.",
+    "ur": "ابھی کوئی دعویٰ زیرِ غور نہیں۔"
+  },
+  "Manager chahiye": {
+    "en": "Manager needed",
+    "ur": "مینیجر چاہیے"
+  },
+  "Recent": {
+    "en": "Recent",
+    "ur": "حالیہ"
+  },
+  "Abhi kuch nahi.": {
+    "en": "Nothing yet.",
+    "ur": "ابھی کچھ نہیں۔"
+  },
+  "Bank se mila": {
+    "en": "Matched with bank",
+    "ur": "بینک سے میل"
+  },
+  "Nobody": {
+    "en": "Nobody",
+    "ur": "کوئی نہیں"
+  },
+  "Rejected": {
+    "en": "Rejected",
+    "ur": "مسترد"
+  },
+  "Expired": {
+    "en": "Expired",
+    "ur": "میعاد ختم"
+  },
+  "Pending — waiter ka intezaar": {
+    "en": "Pending — waiting for the waiter",
+    "ur": "زیرِ غور — ویٹر کا انتظار"
+  },
+  "Expired — bill badal gaya": {
+    "en": "Expired — the bill changed",
+    "ur": "میعاد ختم — بل بدل گیا"
+  },
+  "Unknown": {
+    "en": "Unknown",
+    "ur": "نامعلوم"
+  },
+  "Ye raqam bari hai — sirf cashier / manager confirm karta hai.": {
+    "en": "This amount is large — only a cashier / manager confirms it.",
+    "ur": "یہ رقم بڑی ہے — صرف کیشیئر / مینیجر تصدیق کرتا ہے۔"
+  },
+  "Bill badal gaya tha — dawa expire ho gayi, customer se dobara lein.": {
+    "en": "The bill had changed — the claim expired, take it again from the customer.",
+    "ur": "بل بدل گیا تھا — دعویٰ ختم ہو گیا، کسٹمر سے دوبارہ لیں۔"
+  },
+  "Ye dawa pehle hi decide ho chuki hai.": {
+    "en": "This claim was already decided.",
+    "ur": "یہ دعویٰ پہلے ہی طے ہو چکا ہے۔"
+  },
+  "Ye tareekh band period mein hai — pehle period kholna hoga.": {
+    "en": "That date is in a closed period — reopen the period first.",
+    "ur": "یہ تاریخ بند پیریوڈ میں ہے — پہلے پیریوڈ کھولنا ہوگا۔"
+  },
+  "Dawa nahi mili.": {
+    "en": "The claim was not found.",
+    "ur": "دعویٰ نہیں ملا۔"
+  },
+  "Payment likh di gayi — bill update ho gaya.": {
+    "en": "Payment recorded — the bill is updated.",
+    "ur": "ادائیگی درج ہو گئی — بل اپ ڈیٹ ہو گیا۔"
+  },
+  "Dawa mana kar di gayi — wajah record ho gayi.": {
+    "en": "The claim was rejected — the reason is recorded.",
+    "ur": "دعویٰ مسترد ہو گیا — وجہ درج ہو گئی۔"
+  },
+  "Bank statement se mila diya.": {
+    "en": "Matched with the bank statement.",
+    "ur": "بینک اسٹیٹمنٹ سے ملا دیا۔"
+  },
+  "Yaad rakhein: claim paisa nahi — paisa sirf us waqt likhta hai jab aap confirm karein. Screenshot dikhne par hi confirm karein aur TID bank statement se milayein.": {
+    "en": "Remember: a claim is not money — money is recorded only when you confirm. Confirm only after seeing the screenshot, and match the TID with the bank statement.",
+    "ur": "یاد رکھیں: دعویٰ رقم نہیں — رقم صرف اس وقت درج ہوتی ہے جب آپ تصدیق کریں۔ اسکرین شاٹ دیکھنے پر ہی تصدیق کریں اور ٹی آئی ڈی بینک اسٹیٹمنٹ سے ملائیں۔"
+  },
+  "Customer payment claim confirmed": {
+    "en": "Customer payment claim confirmed",
+    "ur": "کسٹمر کے ادائیگی کے دعوے کی تصدیق"
+  },
+  "Customer payment claim rejected": {
+    "en": "Customer payment claim rejected",
+    "ur": "کسٹمر کا ادائیگی کا دعویٰ مسترد"
+  },
+  "Customer payment claim matched with bank": {
+    "en": "Customer payment claim matched with bank",
+    "ur": "کسٹمر کا ادائیگی کا دعویٰ بینک سے میل"
+  },
+  "payment claim": {
+    "en": "payment claim",
+    "ur": "ادائیگی کا دعویٰ"
+  },
+  "The details are not valid — try again.": {
+    "en": "The details are not valid — try again.",
+    "ur": "تفصیل درست نہیں — دوبارہ کوشش کریں۔"
+  },
+  "Credit notes": {
+    "en": "Credit notes",
+    "ur": "کریڈٹ نوٹس"
+  },
+  "Supplier ka bill kam karein": {
+    "en": "Reduce a supplier bill",
+    "ur": "سپلائر کا بل کم کریں"
+  },
+  "Open credit": {
+    "en": "Open credit",
+    "ur": "کھلا کریڈٹ"
+  },
+  "notes": {
+    "en": "notes",
+    "ur": "نوٹس"
+  },
+  "Khule bills": {
+    "en": "Open bills",
+    "ur": "کھلے بل"
+  },
+  "jin par note lag sakta hai": {
+    "en": "that can take a note",
+    "ur": "جن پر نوٹ لگ سکتا ہے"
+  },
+  "Naya credit note": {
+    "en": "New credit note",
+    "ur": "نیا کریڈٹ نوٹ"
+  },
+  "Koi khula supplier bill nahi — pehle Payables mein bill banayein.": {
+    "en": "No open supplier bill — create one in Payables first.",
+    "ur": "کوئی کھلا سپلائر بل نہیں — پہلے پے ایبلز میں بل بنائیں۔"
+  },
+  "Bill chunein": {
+    "en": "Choose a bill",
+    "ur": "بل چنیں"
+  },
+  "Baqi raqam se zyada note nahi lagta — server khud rokta hai.": {
+    "en": "A note cannot exceed the remaining amount — the server enforces it.",
+    "ur": "باقی رقم سے زیادہ نوٹ نہیں لگتا — سرور خود روکتا ہے۔"
+  },
+  "Note number": {
+    "en": "Note number",
+    "ur": "نوٹ نمبر"
+  },
+  "Raqam": {
+    "en": "Amount",
+    "ur": "رقم"
+  },
+  "kharab maal wapas": {
+    "en": "spoiled goods returned",
+    "ur": "خراب مال واپس"
+  },
+  "Credit note save karein": {
+    "en": "Save credit note",
+    "ur": "کریڈٹ نوٹ محفوظ کریں"
+  },
+  "Abhi koi credit note nahi.": {
+    "en": "No credit note yet.",
+    "ur": "ابھی کوئی کریڈٹ نوٹ نہیں۔"
+  },
+  "void": {
+    "en": "void",
+    "ur": "منسوخ"
+  },
+  "Raqam zero se zyada likhein.": {
+    "en": "Enter an amount greater than zero.",
+    "ur": "رقم صفر سے زیادہ لکھیں۔"
+  },
+  "Bill ke baqi se zyada credit note nahi ban sakta.": {
+    "en": "A credit note cannot exceed what is still due.",
+    "ur": "بل کے باقی سے زیادہ کریڈٹ نوٹ نہیں بن سکتا۔"
+  },
+  "Note number likhein (1–60 harf).": {
+    "en": "Write a note number (1–60 characters).",
+    "ur": "نوٹ نمبر لکھیں (1–60 حروف)۔"
+  },
+  "Ye note number pehle istemaal ho chuka hai.": {
+    "en": "That note number is already used.",
+    "ur": "یہ نوٹ نمبر پہلے استعمال ہو چکا ہے۔"
+  },
+  "Tareekh theek likhein.": {
+    "en": "Enter a valid date.",
+    "ur": "تاریخ درست لکھیں۔"
+  },
+  "Aane wali tareekh ka note nahi banta.": {
+    "en": "A note cannot be dated in the future.",
+    "ur": "آنے والی تاریخ کا نوٹ نہیں بنتا۔"
+  },
+  "Ye bill poora ada hai.": {
+    "en": "This bill is fully paid.",
+    "ur": "یہ بل پورا ادا ہے۔"
+  },
+  "Void bill par note nahi lagta.": {
+    "en": "A void bill cannot take a note.",
+    "ur": "منسوخ بل پر نوٹ نہیں لگتا۔"
+  },
+  "Note nahi mila.": {
+    "en": "The note was not found.",
+    "ur": "نوٹ نہیں ملا۔"
+  },
+  "Credit note ban gaya — supplier ka baqi kam ho gaya.": {
+    "en": "Credit note created — the supplier balance went down.",
+    "ur": "کریڈٹ نوٹ بن گیا — سپلائر کا باقی کم ہو گیا۔"
+  },
+  "Credit note void ho gaya — baqi wapas barh gaya.": {
+    "en": "Credit note voided — the balance went back up.",
+    "ur": "کریڈٹ نوٹ منسوخ ہو گیا — باقی واپس بڑھ گیا۔"
+  },
+  "Recurring kharche": {
+    "en": "Recurring expenses",
+    "ur": "بار بار کے اخراجات"
+  },
+  "Kiraya, bijli, salary — har mahine khud": {
+    "en": "Rent, utilities, salaries — posted every month by itself",
+    "ur": "کرایہ، بجلی، تنخواہ — ہر مہینے خود"
+  },
+  "Mahine ka total": {
+    "en": "Monthly total",
+    "ur": "ماہانہ کل"
+  },
+  "active recurring kharche": {
+    "en": "active recurring expenses",
+    "ur": "فعال بار بار اخراجات"
+  },
+  "Saal ka total": {
+    "en": "Yearly total",
+    "ur": "سالانہ کل"
+  },
+  "barah mahine ka andaza": {
+    "en": "estimate for twelve months",
+    "ur": "بارہ مہینوں کا اندازہ"
+  },
+  "Aaj due": {
+    "en": "Due today",
+    "ur": "آج واجب"
+  },
+  "Ab post karein": {
+    "en": "Post now",
+    "ur": "ابھی درج کریں"
+  },
+  "Naya recurring kharcha": {
+    "en": "New recurring expense",
+    "ur": "نیا بار بار خرچہ"
+  },
+  "Dukan ka kiraya": {
+    "en": "Shop rent",
+    "ur": "دکان کا کرایہ"
+  },
+  "Mahine ka din": {
+    "en": "Day of month",
+    "ur": "مہینے کا دن"
+  },
+  "Adaigi": {
+    "en": "Payment",
+    "ur": "ادائیگی"
+  },
+  "Bank": {
+    "en": "Bank",
+    "ur": "بینک"
+  },
+  "Vendor": {
+    "en": "Vendor",
+    "ur": "وینڈر"
+  },
+  "Aik dafa set karein — har mahine usi din kharcha khud ban jata hai.": {
+    "en": "Set it once — the expense is created on that day every month.",
+    "ur": "ایک بار سیٹ کریں — ہر مہینے اسی دن خرچہ خود بن جاتا ہے۔"
+  },
+  "Set kharche": {
+    "en": "Recurring list",
+    "ur": "سیٹ اخراجات"
+  },
+  "Abhi kuch set nahi.": {
+    "en": "Nothing set yet.",
+    "ur": "ابھی کچھ سیٹ نہیں۔"
+  },
+  "har mahine": {
+    "en": "every month on",
+    "ur": "ہر مہینے"
+  },
+  "agla": {
+    "en": "next",
+    "ur": "اگلا"
+  },
+  "aakhri": {
+    "en": "last",
+    "ur": "آخری"
+  },
+  "Chalu karein": {
+    "en": "Turn on",
+    "ur": "چالو کریں"
+  },
+  "Naam likhein (1–80 harf).": {
+    "en": "Write a name (1–80 characters).",
+    "ur": "نام لکھیں (1–80 حروف)۔"
+  },
+  "Din 1 se 28 ke darmiyan chunein.": {
+    "en": "Pick a day between 1 and 28.",
+    "ur": "دن 1 سے 28 کے درمیان چنیں۔"
+  },
+  "Qism chunein.": {
+    "en": "Choose a type.",
+    "ur": "قسم چنیں۔"
+  },
+  "Adaigi ka tareeqa chunein.": {
+    "en": "Choose a payment method.",
+    "ur": "ادائیگی کا طریقہ چنیں۔"
+  },
+  "Branch nahi mili.": {
+    "en": "Branch not found.",
+    "ur": "برانچ نہیں ملی۔"
+  },
+  "Record nahi mila.": {
+    "en": "Record not found.",
+    "ur": "ریکارڈ نہیں ملا۔"
+  },
+  "Recurring kharcha set ho gaya.": {
+    "en": "Recurring expense saved.",
+    "ur": "بار بار خرچہ سیٹ ہو گیا۔"
+  },
+  "Due kharche post ho gaye — Kharcha screen par dekh lein.": {
+    "en": "Due expenses posted — check the Expenses screen.",
+    "ur": "واجب اخراجات درج ہو گئے — خرچہ اسکرین پر دیکھ لیں۔"
+  },
+  "Kuch kharche band period ki wajah se nahi post hue.": {
+    "en": "Some expenses were not posted because the period is closed.",
+    "ur": "کچھ اخراجات بند پیریوڈ کی وجہ سے درج نہیں ہوئے۔"
+  },
+  "Abhi koi kharcha due nahi.": {
+    "en": "Nothing is due right now.",
+    "ur": "ابھی کوئی خرچہ واجب نہیں۔"
+  },
+  "Recurring band kar diya.": {
+    "en": "Recurring turned off.",
+    "ur": "بار بار خرچہ بند کر دیا۔"
+  },
+  "Recurring dobara chalu.": {
+    "en": "Recurring turned back on.",
+    "ur": "بار بار خرچہ دوبارہ چالو۔"
+  },
+  "Rent": {
+    "en": "Rent",
+    "ur": "کرایہ"
+  },
+  "Utilities": {
+    "en": "Utilities",
+    "ur": "یوٹیلیٹیز"
+  },
+  "Salaries": {
+    "en": "Salaries",
+    "ur": "تنخواہیں"
+  },
+  "Gas": {
+    "en": "Gas",
+    "ur": "گیس"
+  },
+  "Maintenance": {
+    "en": "Maintenance",
+    "ur": "مرمت"
+  },
+  "Supplier credit note created": {
+    "en": "Supplier credit note created",
+    "ur": "سپلائر کریڈٹ نوٹ بنا"
+  },
+  "Supplier credit note voided": {
+    "en": "Supplier credit note voided",
+    "ur": "سپلائر کریڈٹ نوٹ منسوخ"
+  },
+  "Recurring expense created": {
+    "en": "Recurring expense created",
+    "ur": "بار بار خرچہ بنا"
+  },
+  "Recurring expenses posted": {
+    "en": "Recurring expenses posted",
+    "ur": "بار بار اخراجات درج"
+  },
+  "Petty cash": {
+    "en": "Petty cash",
+    "ur": "پیٹی کیش"
+  },
+  "Chhota cash box — chai, rickshaw, sabzi": {
+    "en": "Small cash box — tea, rickshaw, vegetables",
+    "ur": "چھوٹا کیش باکس — چائے، رکشہ، سبزی"
+  },
+  "Box mein cash": {
+    "en": "Cash in box",
+    "ur": "باکس میں نقد"
+  },
+  "float": {
+    "en": "float",
+    "ur": "فلوٹ"
+  },
+  "Yahan se kharcha": {
+    "en": "Spent from here",
+    "ur": "یہاں سے خرچ"
+  },
+  "entries": {
+    "en": "entries",
+    "ur": "اندراج"
+  },
+  "Andar aaya": {
+    "en": "Cash in",
+    "ur": "اندر آیا"
+  },
+  "counter se top-up": {
+    "en": "top-up from counter",
+    "ur": "کاؤنٹر سے ٹاپ اپ"
+  },
+  "Kharcha likhein": {
+    "en": "Record a spend",
+    "ur": "خرچہ لکھیں"
+  },
+  "rickshaw sabzi ke liye": {
+    "en": "rickshaw for vegetables",
+    "ur": "سبزی کے لیے رکشہ"
+  },
+  "Kharcha darj karein": {
+    "en": "Record spend",
+    "ur": "خرچہ درج کریں"
+  },
+  "Kharcha expenses mein bhi jata hai — P&L aur cash book khud sahi rehte hain.": {
+    "en": "The spend also goes into expenses — P&L and cash book stay correct on their own.",
+    "ur": "خرچہ اخراجات میں بھی جاتا ہے — نفع نقصان اور کیش بک خود درست رہتے ہیں۔"
+  },
+  "Counter se cash daalein (top-up)": {
+    "en": "Put counter cash in (top-up)",
+    "ur": "کاؤنٹر سے نقد ڈالیں (ٹاپ اپ)"
+  },
+  "counter se cash daala": {
+    "en": "cash put in from counter",
+    "ur": "کاؤنٹر سے نقد ڈالا"
+  },
+  "Top-up karein": {
+    "en": "Top up",
+    "ur": "ٹاپ اپ کریں"
+  },
+  "Cash box ki entries": {
+    "en": "Cash box entries",
+    "ur": "کیش باکس کے اندراج"
+  },
+  "Pehla cash box banayein": {
+    "en": "Create the first cash box",
+    "ur": "پہلا کیش باکس بنائیں"
+  },
+  "Counter ka petty cash": {
+    "en": "Counter petty cash",
+    "ur": "کاؤنٹر پیٹی کیش"
+  },
+  "Shuru ka cash (float)": {
+    "en": "Opening cash (float)",
+    "ur": "شروع کا نقد (فلوٹ)"
+  },
+  "Box banayein": {
+    "en": "Create box",
+    "ur": "باکس بنائیں"
+  },
+  "Box mein itna cash nahi.": {
+    "en": "There is not that much cash in the box.",
+    "ur": "باکس میں اتنا نقد نہیں۔"
+  },
+  "Aane wali tareekh nahi chalti.": {
+    "en": "A future date is not allowed.",
+    "ur": "آنے والی تاریخ نہیں چلتی۔"
+  },
+  "Box ka naam likhein.": {
+    "en": "Write the box name.",
+    "ur": "باکس کا نام لکھیں۔"
+  },
+  "Float negative nahi ho sakta.": {
+    "en": "The float cannot be negative.",
+    "ur": "فلوٹ منفی نہیں ہو سکتا۔"
+  },
+  "Pehle box banayein.": {
+    "en": "Create a box first.",
+    "ur": "پہلے باکس بنائیں۔"
+  },
+  "Box nahi mila.": {
+    "en": "Box not found.",
+    "ur": "باکس نہیں ملا۔"
+  },
+  "Cash box tayyar hai.": {
+    "en": "The cash box is ready.",
+    "ur": "کیش باکس تیار ہے۔"
+  },
+  "Kharcha darj ho gaya — P&L mein bhi aa gaya.": {
+    "en": "The spend is recorded — it is in the P&L too.",
+    "ur": "خرچہ درج ہو گیا — نفع نقصان میں بھی آ گیا۔"
+  },
+  "Counter se cash box mein daal diya.": {
+    "en": "Cash from the counter was put into the box.",
+    "ur": "کاؤنٹر سے کیش باکس میں ڈال دیا۔"
+  },
+  "Fiscal invoices": {
+    "en": "Fiscal invoices",
+    "ur": "فسکل انوائسز"
+  },
+  "Gapless invoice number + FBR stub": {
+    "en": "Gapless invoice number + FBR stub",
+    "ur": "بغیر خلا انوائس نمبر + ایف بی آر اسٹب"
+  },
+  "Is saal ki invoices": {
+    "en": "Invoices this year",
+    "ur": "اس سال کی انوائسز"
+  },
+  "Agla number": {
+    "en": "Next number",
+    "ur": "اگلا نمبر"
+  },
+  "fiscal year": {
+    "en": "fiscal year",
+    "ur": "فسکل سال"
+  },
+  "prefix": {
+    "en": "prefix",
+    "ur": "پریفکس"
+  },
+  "FBR": {
+    "en": "FBR",
+    "ur": "ایف بی آر"
+  },
+  "bheji gayi": {
+    "en": "sent",
+    "ur": "بھیجی گئی"
+  },
+  "Fiscal setting": {
+    "en": "Fiscal setting",
+    "ur": "فسکل سیٹنگ"
+  },
+  "Prefix": {
+    "en": "Prefix",
+    "ur": "پریفکس"
+  },
+  "Fiscal year ka shuru mahina": {
+    "en": "Fiscal year start month",
+    "ur": "فسکل سال کا شروعاتی مہینہ"
+  },
+  "Seller NTN / CNIC": {
+    "en": "Seller NTN / CNIC",
+    "ur": "سیلر این ٹی این / شناختی کارڈ"
+  },
+  "Seller STRN": {
+    "en": "Seller STRN",
+    "ur": "سیلر ایس ٹی آر این"
+  },
+  "Har sale par fiscal invoice khud banayein": {
+    "en": "Issue a fiscal invoice on every sale automatically",
+    "ur": "ہر سیل پر فسکل انوائس خود بنائیں"
+  },
+  "Setting save karein": {
+    "en": "Save setting",
+    "ur": "سیٹنگ محفوظ کریں"
+  },
+  "FBR adapter abhi stub hai — payload banta hai, bhejna baad mein.": {
+    "en": "The FBR adapter is a stub for now — the payload is built, sending comes later.",
+    "ur": "ایف بی آر اڈاپٹر ابھی اسٹب ہے — پے لوڈ بنتا ہے، بھیجنا بعد میں۔"
+  },
+  "Invoice banayein": {
+    "en": "Issue an invoice",
+    "ur": "انوائس بنائیں"
+  },
+  "Order ID": {
+    "en": "Order ID",
+    "ur": "آرڈر آئی ڈی"
+  },
+  "Invoice issue karein": {
+    "en": "Issue invoice",
+    "ur": "انوائس جاری کریں"
+  },
+  "Aik order par aik hi invoice — dobara dabane se wahi number wapas milta hai (serial khaali nahi jata).": {
+    "en": "One invoice per order — pressing again returns the same number (no serial is skipped).",
+    "ur": "ایک آرڈر پر ایک ہی انوائس — دوبارہ دبانے سے وہی نمبر واپس ملتا ہے (سیریل خالی نہیں جاتا)۔"
+  },
+  "Invoices": {
+    "en": "Invoices",
+    "ur": "انوائسز"
+  },
+  "Abhi koi invoice nahi.": {
+    "en": "No invoice yet.",
+    "ur": "ابھی کوئی انوائس نہیں۔"
+  },
+  "FBR reference": {
+    "en": "FBR reference",
+    "ur": "ایف بی آر حوالہ"
+  },
+  "FBR bheji": {
+    "en": "Sent to FBR",
+    "ur": "ایف بی آر بھیجی"
+  },
+  "Sent to FBR": {
+    "en": "Sent to FBR",
+    "ur": "ایف بی آر بھیج دی گئی"
+  },
+  "Sending…": {
+    "en": "Sending…",
+    "ur": "بھیجی جا رہی ہے…"
+  },
+  "FBR error": {
+    "en": "FBR error",
+    "ur": "ایف بی آر خرابی"
+  },
+  "Not sent": {
+    "en": "Not sent",
+    "ur": "نہیں بھیجی"
+  },
+  "Prefix 1–8 harf (A–Z, 0–9) ka ho.": {
+    "en": "The prefix must be 1–8 characters (A–Z, 0–9).",
+    "ur": "پریفکس 1–8 حروف (A–Z، 0–9) کا ہو۔"
+  },
+  "Fiscal year ka shuru mahina 1–12.": {
+    "en": "The fiscal year start month must be 1–12.",
+    "ur": "فسکل سال کا شروعاتی مہینہ 1–12۔"
+  },
+  "NTN / STRN 20 harf se zyada nahi.": {
+    "en": "NTN / STRN cannot exceed 20 characters.",
+    "ur": "این ٹی این / ایس ٹی آر این 20 حروف سے زیادہ نہیں۔"
+  },
+  "Order ID theek nahi.": {
+    "en": "The order ID is not valid.",
+    "ur": "آرڈر آئی ڈی درست نہیں۔"
+  },
+  "Void order par invoice nahi banti.": {
+    "en": "An invoice cannot be issued for a void order.",
+    "ur": "منسوخ آرڈر پر انوائس نہیں بنتی۔"
+  },
+  "Order ya invoice nahi mili.": {
+    "en": "Order or invoice not found.",
+    "ur": "آرڈر یا انوائس نہیں ملی۔"
+  },
+  "Status ghalat hai.": {
+    "en": "The status is not valid.",
+    "ur": "اسٹیٹس غلط ہے۔"
+  },
+  "Invoice nahi mili.": {
+    "en": "Invoice not found.",
+    "ur": "انوائس نہیں ملی۔"
+  },
+  "Fiscal setting save ho gayi.": {
+    "en": "Fiscal setting saved.",
+    "ur": "فسکل سیٹنگ محفوظ ہو گئی۔"
+  },
+  "FBR status record ho gaya.": {
+    "en": "The FBR status is recorded.",
+    "ur": "ایف بی آر اسٹیٹس درج ہو گیا۔"
+  },
+  "Petty cash box saved": {
+    "en": "Petty cash box saved",
+    "ur": "پیٹی کیش باکس محفوظ"
+  },
+  "Petty cash spent": {
+    "en": "Petty cash spent",
+    "ur": "پیٹی کیش خرچ"
+  },
+  "Petty cash topped up": {
+    "en": "Petty cash topped up",
+    "ur": "پیٹی کیش ٹاپ اپ"
+  },
+  "Fiscal settings saved": {
+    "en": "Fiscal settings saved",
+    "ur": "فسکل سیٹنگز محفوظ"
+  },
+  "Fiscal invoice issued": {
+    "en": "Fiscal invoice issued",
+    "ur": "فسکل انوائس جاری"
+  },
+  "FBR status updated": {
+    "en": "FBR status updated",
+    "ur": "ایف بی آر اسٹیٹس اپ ڈیٹ"
+  },
+  "What guests say": {
+    "en": "What guests say",
+    "ur": "مہمان کیا کہتے ہیں"
+  },
+  "Find us": {
+    "en": "Find us",
+    "ur": "ہم کہاں ہیں"
+  },
+  "Cookies": {
+    "en": "Cookies",
+    "ur": "کوکیز"
+  },
+  "We use cookies for language, cart and — with your permission — analytics.": {
+    "en": "We use cookies for language, cart and — with your permission — analytics.",
+    "ur": "ہم زبان، کارٹ اور آپ کی اجازت سے تجزیے کے لیے کوکیز استعمال کرتے ہیں۔"
+  },
+  "Accept all": {
+    "en": "Accept all",
+    "ur": "سب قبول کریں"
+  },
+  "Necessary only": {
+    "en": "Necessary only",
+    "ur": "صرف ضروری"
+  },
+  "We already have this message — the owner will reply soon.": {
+    "en": "We already have this message — the owner will reply soon.",
+    "ur": "یہ پیغام ہمیں پہلے ہی مل چکا ہے — مالک جواب دے گا۔"
+  },
+  "Message sent — the owner will reply soon.": {
+    "en": "Message sent — the owner will reply soon.",
+    "ur": "پیغام بھیج دیا گیا — مالک جلد جواب دے گا۔"
+  },
+  "Your name": {
+    "en": "Your name",
+    "ur": "آپ کا نام"
+  },
+  "Send message": {
+    "en": "Send message",
+    "ur": "پیغام بھیجیں"
+  },
+  "Do we deliver to you?": {
+    "en": "Do we deliver to you?",
+    "ur": "کیا ہم آپ کے علاقے میں ڈیلیوری کرتے ہیں؟"
+  },
+  "Type your area — we will say honestly yes, no, or that we still have to check.": {
+    "en": "Type your area — we will say honestly yes, no, or that we still have to check.",
+    "ur": "اپنا علاقہ لکھیں — ہم سچ بتائیں گے: ہاں، نہیں، یا یہ کہ ابھی جانچنا ہے۔"
+  },
+  "Area or phase": {
+    "en": "Area or phase",
+    "ur": "علاقہ یا فیز"
+  },
+  "Checking…": {
+    "en": "Checking…",
+    "ur": "دیکھ رہے ہیں…"
+  },
+  "{zone} — we deliver here in about {eta} minutes.": {
+    "en": "{zone} — we deliver here in about {eta} minutes.",
+    "ur": "{zone} — یہاں ہم تقریباً {eta} منٹ میں ڈیلیوری کرتے ہیں۔"
+  },
+  "Not yet — {area} is outside our delivery areas right now.": {
+    "en": "Not yet — {area} is outside our delivery areas right now.",
+    "ur": "ابھی نہیں — {area} ہمارے ڈیلیوری علاقوں سے باہر ہے۔"
+  },
+  "We have not set delivery areas yet — please call us.": {
+    "en": "We have not set delivery areas yet — please call us.",
+    "ur": "ہم نے ابھی ڈیلیوری علاقے مقرر نہیں کیے — براہ کرم کال کریں۔"
+  },
+  "Ready in": {
+    "en": "Ready in",
+    "ur": "تیار ہونے میں"
+  },
+  "min": {
+    "en": "min",
+    "ur": "منٹ"
+  },
+  "Thank you — your review appears once the owner approves it.": {
+    "en": "Thank you — your review appears once the owner approves it.",
+    "ur": "شکریہ — مالک کی منظوری کے بعد آپ کا تبصرہ دکھے گا۔"
+  },
+  "Which dish?": {
+    "en": "Which dish?",
+    "ur": "کون سی ڈش؟"
+  },
+  "Rating": {
+    "en": "Rating",
+    "ur": "ریٹنگ"
+  },
+  "Your review": {
+    "en": "Your review",
+    "ur": "آپ کا تبصرہ"
+  },
+  "Your name (optional)": {
+    "en": "Your name (optional)",
+    "ur": "آپ کا نام (اختیاری)"
+  },
+  "Send review": {
+    "en": "Send review",
+    "ur": "تبصرہ بھیجیں"
+  },
+  "Menu filters": {
+    "en": "Menu filters",
+    "ur": "مینو کے فلٹر"
+  },
+  "No {allergen}": {
+    "en": "No {allergen}",
+    "ur": "{allergen} کے بغیر"
+  },
+  "Sold out today": {
+    "en": "Sold out today",
+    "ur": "آج ختم"
+  },
+  "Contains": {
+    "en": "Contains",
+    "ur": "شامل ہے"
+  },
+  "{average} out of 5 from {count} guest reviews.": {
+    "en": "{average} out of 5 from {count} guest reviews.",
+    "ur": "{count} مہمانوں کے تبصروں میں 5 میں سے {average}۔"
+  },
+  "Rate what you ordered": {
+    "en": "Rate what you ordered",
+    "ur": "جو آرڈر کیا اسے ریٹنگ دیں"
+  },
+  "Vegetarian": {
+    "en": "Vegetarian",
+    "ur": "سبزی"
+  },
+  "Vegan": {
+    "en": "Vegan",
+    "ur": "ویگن"
+  },
+  "Gluten free": {
+    "en": "Gluten free",
+    "ur": "گلوٹن فری"
+  },
+  "Jain": {
+    "en": "Jain",
+    "ur": "جین"
+  },
+  "Online ordering": {
+    "en": "Online ordering",
+    "ur": "آن لائن آرڈر"
+  },
+  "Busy pause, pickup slots, OTP aur tracking": {
+    "en": "Busy pause, pickup slots, OTP and tracking",
+    "ur": "بزی پاز، پک اپ سلاٹ، او ٹی پی اور ٹریکنگ"
+  },
+  "Setting save ho gayi.": {
+    "en": "Setting saved.",
+    "ur": "سیٹنگ محفوظ ہو گئی۔"
+  },
+  "Save nahi hua — values check karein.": {
+    "en": "Could not save — please check the values.",
+    "ur": "محفوظ نہیں ہوا — اقدار دیکھیں۔"
+  },
+  "Kitchen ka bojh": {
+    "en": "Kitchen load",
+    "ur": "کچن کا بوجھ"
+  },
+  "Busy — naye online order rok dein (menu phir bhi dikhta rahega)": {
+    "en": "Busy — stop new online orders (the menu stays visible)",
+    "ur": "بزی — نئے آن لائن آرڈر روک دیں (مینو پھر بھی دکھتا رہے گا)"
+  },
+  "Busy ka paigham (guest ko dikhta hai)": {
+    "en": "Busy message (guests see this)",
+    "ur": "بزی کا پیغام (مہمان کو دکھتا ہے)"
+  },
+  "Slot har (minute)": {
+    "en": "Slot every (minutes)",
+    "ur": "سلاٹ ہر (منٹ)"
+  },
+  "Kam az kam tayyari (minute)": {
+    "en": "Minimum preparation (minutes)",
+    "ur": "کم از کم تیاری (منٹ)"
+  },
+  "Kitne din aage tak slot": {
+    "en": "How many days of slots",
+    "ur": "کتنے دن آگے تک سلاٹ"
+  },
+  "OTP kis raqam se upar (Rs)": {
+    "en": "OTP above this amount (Rs)",
+    "ur": "اس رقم سے اوپر او ٹی پی (روپے)"
+  },
+  "Kitni koshishon ke baad OTP": {
+    "en": "OTP after this many attempts",
+    "ur": "کتنی کوششوں کے بعد او ٹی پی"
+  },
+  "Order track karne ka WhatsApp link bhejein": {
+    "en": "Send the tracking link on WhatsApp",
+    "ur": "ٹریکنگ لنک واٹس ایپ پر بھیجیں"
+  },
+  "Agle khaali slots": {
+    "en": "Next free slots",
+    "ur": "اگلے خالی سلاٹ"
+  },
+  "Busy chal raha hai — pehle busy hataayein.": {
+    "en": "Busy is on — turn it off first.",
+    "ur": "بزی چل رہا ہے — پہلے بند کریں۔"
+  },
+  "Koi slot nahi bana.": {
+    "en": "No slot was generated.",
+    "ur": "کوئی سلاٹ نہیں بنا۔"
+  },
+  "Data nahi mila — order ka link dobara kholen.": {
+    "en": "Data not found — open the order link again.",
+    "ur": "ڈیٹا نہیں ملا — آرڈر لنک دوبارہ کھولیں۔"
+  },
+  "Abhi delete nahi ho sakta — order band hone ke baad try karein.": {
+    "en": "Cannot delete yet — try after the order is closed.",
+    "ur": "ابھی حذف نہیں ہو سکتا — آرڈر بند ہونے کے بعد کوشش کریں۔"
+  },
+  "Aap ka data": {
+    "en": "Your data",
+    "ur": "آپ کا ڈیٹا"
+  },
+  "Apna data download karein, ya naam/phone hata dein — bill aur order history mehfooz rehti hai.": {
+    "en": "Download your data, or remove your name/phone — the bill and order history stay intact.",
+    "ur": "اپنا ڈیٹا ڈاؤن لوڈ کریں یا نام/فون ہٹا دیں — بل اور آرڈر ہسٹری محفوظ رہتی ہے۔"
+  },
+  "Data download ho gaya.": {
+    "en": "Data downloaded.",
+    "ur": "ڈیٹا ڈاؤن لوڈ ہو گیا۔"
+  },
+  "Aap ka naam aur phone hata diya gaya.": {
+    "en": "Your name and phone were removed.",
+    "ur": "آپ کا نام اور فون ہٹا دیا گیا۔"
+  },
+  "Mera data download": {
+    "en": "Download my data",
+    "ur": "میرا ڈیٹا ڈاؤن لوڈ"
+  },
+  "Mera naam/phone hata dein": {
+    "en": "Remove my name/phone",
+    "ur": "میرا نام/فون ہٹا دیں"
+  },
+  "Abhi kitchen bhar gaya hai": {
+    "en": "The kitchen is busy right now",
+    "ur": "ابھی کچن بھر گیا ہے"
+  },
+  "Aap order de sakte hain — tayyar hone mein thora waqt lagega.": {
+    "en": "You can still order — it will take a little longer.",
+    "ur": "آپ آرڈر دے سکتے ہیں — تیار ہونے میں کچھ وقت لگے گا۔"
+  },
+  "Kab chahiye? (optional)": {
+    "en": "When do you need it? (optional)",
+    "ur": "کب چاہیے؟ (اختیاری)"
+  },
+  "Jitna jaldi ho jaye": {
+    "en": "As soon as possible",
+    "ur": "جتنا جلدی ہو جائے"
+  },
+  "Table cards (naya)": {
+    "en": "Table cards (new)",
+    "ur": "ٹیبل کارڈ (نئے)"
+  },
+  "Purane table cards (`/m/...`) band ho gaye — har table ka naya card print karein.": {
+    "en": "Old table cards (`/m/...`) no longer work — print a new card for every table.",
+    "ur": "پرانی ٹیبل کارڈ (`/m/...`) بند ہو گئے — ہر میز کا نیا کارڈ پرنٹ کریں۔"
+  },
+  "Koi active table nahi mili.": {
+    "en": "No active table found.",
+    "ur": "کوئی فعال میز نہیں ملی۔"
+  },
+  "Table QR": {
+    "en": "Table QR",
+    "ur": "ٹیبل کیو آر"
+  },
+  "Ye pehli table ka card hai — print page se sab tables ke cards nikaal lein.": {
+    "en": "This is the first table's card — use the print page for all tables.",
+    "ur": "یہ پہلی میز کا کارڈ ہے — پرنٹ صفحے سے سب میزوں کے کارڈ نکالیں۔"
+  },
+  "This QR link is not valid": {
+    "en": "This QR link is not valid",
+    "ur": "یہ کیو آر لنک درست نہیں"
+  },
+  "It may be an old card or a link that was copied wrongly. Ask the waiter for a new QR card.": {
+    "en": "It may be an old card or a link that was copied wrongly. Ask the waiter for a new QR card.",
+    "ur": "یہ پرانا کارڈ یا غلط کاپی کیا لنک ہو سکتا ہے۔ ویٹر سے نیا کیو آر کارڈ لیں۔"
+  },
+  "Table {table}": {
+    "en": "Table {table}",
+    "ur": "میز {table}"
+  },
+  "Online ordering is off right now": {
+    "en": "Online ordering is off right now",
+    "ur": "آن لائن آرڈر ابھی بند ہے"
+  },
+  "You can still look at the menu — please order with the waiter.": {
+    "en": "You can still look at the menu — please order with the waiter.",
+    "ur": "مینو دیکھ سکتے ہیں — آرڈر ویٹر کو بتائیں۔"
+  },
+  "Bohat rounds ho gaye ({count}/{limit}) — thori dair baad try karein ya waiter ko bulayein.": {
+    "en": "Too many rounds ({count}/{limit}) — try again shortly or call the waiter.",
+    "ur": "بہت راؤنڈ ہو گئے ({count}/{limit}) — تھوڑی دیر بعد کوشش کریں یا ویٹر بلائیں۔"
+  },
+  "Rounds at this table": {
+    "en": "Rounds at this table",
+    "ur": "اس میز کے راؤنڈ"
+  },
+  "Abhi koi round nahi — pehla order karein.": {
+    "en": "No rounds yet — place the first order.",
+    "ur": "ابھی کوئی راؤنڈ نہیں — پہلا آرڈر کریں۔"
+  },
+  "View": {
+    "en": "View",
+    "ur": "دیکھیں"
+  },
+  "Order again: {items}": {
+    "en": "Order again: {items}",
+    "ur": "دوبارہ آرڈر: {items}"
+  },
+  "Scanning again opens this table": {
+    "en": "Scanning again opens this table",
+    "ur": "دوبارہ اسکین کرنے پر یہی میز کھلے گی"
+  },
+  "Order #{number}": {
+    "en": "Order #{number}",
+    "ur": "آرڈر #{number}"
+  },
+  "Back to the table menu": {
+    "en": "Back to the table menu",
+    "ur": "میز کے مینو پر واپس"
+  },
+  "You are at {table}": {
+    "en": "You are at {table}",
+    "ur": "آپ میز {table} پر ہیں"
+  },
+  "Join this table to order together and call the waiter with one tap.": {
+    "en": "Join this table to order together and call the waiter with one tap.",
+    "ur": "اس میز میں شامل ہوں تاکہ مل کر آرڈر کر سکیں اور ایک ٹیپ پر ویٹر بلائیں۔"
+  },
+  "Joining…": {
+    "en": "Joining…",
+    "ur": "شامل ہو رہے ہیں…"
+  },
+  "Join table": {
+    "en": "Join table",
+    "ur": "میز میں شامل ہوں"
+  },
+  "Could not join — ask the waiter to open this table.": {
+    "en": "Could not join — ask the waiter to open this table.",
+    "ur": "شامل نہیں ہو سکے — ویٹر سے میز کھلوائیں۔"
+  },
+  "That table card is old": {
+    "en": "That table card is old",
+    "ur": "یہ ٹیبل کارڈ پرانا ہے"
+  },
+  "Please ask the waiter for a new QR card, or order takeaway from the menu.": {
+    "en": "Please ask the waiter for a new QR card, or order takeaway from the menu.",
+    "ur": "ویٹر سے نیا کیو آر کارڈ لیں، یا مینو سے ٹیک اوے آرڈر کریں۔"
+  },
+  "Reviews": {
+    "en": "Reviews",
+    "ur": "تبصرے"
+  },
+  "Guest reviews — approve, hide ya jawab": {
+    "en": "Guest reviews — approve, hide or reply",
+    "ur": "مہمانوں کے تبصرے — منظور، چھپائیں یا جواب"
+  },
+  "Review update ho gaya.": {
+    "en": "Review updated.",
+    "ur": "تبصرہ اپ ڈیٹ ہو گیا۔"
+  },
+  "Update nahi hua.": {
+    "en": "Could not update.",
+    "ur": "اپ ڈیٹ نہیں ہوا۔"
+  },
+  "Approved": {
+    "en": "Approved",
+    "ur": "منظور"
+  },
+  "Is list mein koi review nahi.": {
+    "en": "No review in this list.",
+    "ur": "اس فہرست میں کوئی تبصرہ نہیں۔"
+  },
+  "Jawab (optional)": {
+    "en": "Reply (optional)",
+    "ur": "جواب (اختیاری)"
+  },
+  "Approve": {
+    "en": "Approve",
+    "ur": "منظور کریں"
+  },
+  "Inbox": {
+    "en": "Inbox",
+    "ur": "ان باکس"
+  },
+  "Website se aaye paigham": {
+    "en": "Messages from the website",
+    "ur": "ویب سائٹ سے آئے پیغام"
+  },
+  "Paigham update ho gaya.": {
+    "en": "Message updated.",
+    "ur": "پیغام اپ ڈیٹ ہو گیا۔"
+  },
+  "{pending} naye paigham": {
+    "en": "{pending} new messages",
+    "ur": "{pending} نئے پیغام"
+  },
+  "Abhi koi paigham nahi aya.": {
+    "en": "No message yet.",
+    "ur": "ابھی کوئی پیغام نہیں آیا۔"
+  },
+  "WhatsApp par jawab": {
+    "en": "Reply on WhatsApp",
+    "ur": "واٹس ایپ پر جواب"
+  },
+  "Ho gaya": {
+    "en": "Done",
+    "ur": "ہو گیا"
+  },
+  "Spam": {
+    "en": "Spam",
+    "ur": "سپیم"
+  },
+  "Publish & versions": {
+    "en": "Publish & versions",
+    "ur": "پبلش اور ورژن"
+  },
+  "Schedule (khaali = abhi)": {
+    "en": "Schedule (empty = now)",
+    "ur": "شیڈول (خالی = ابھی)"
+  },
+  "Publish": {
+    "en": "Publish",
+    "ur": "پبلش کریں"
+  },
+  "Abhi koi version nahi — pehli dafa publish karein.": {
+    "en": "No version yet — publish once first.",
+    "ur": "ابھی کوئی ورژن نہیں — پہلی بار پبلش کریں۔"
+  },
+  "sections": {
+    "en": "sections",
+    "ur": "سیکشنز"
+  },
+  "Is par wapas": {
+    "en": "Roll back to this",
+    "ur": "اسی پر واپس"
+  },
+  "Branding & links": {
+    "en": "Branding & links",
+    "ur": "برانڈنگ اور لنکس"
+  },
+  "Logo (https link)": {
+    "en": "Logo (https link)",
+    "ur": "لوگو (https لنک)"
+  },
+  "Favicon": {
+    "en": "Favicon",
+    "ur": "فیویکون"
+  },
+  "App icon": {
+    "en": "App icon",
+    "ur": "ایپ آئیکن"
+  },
+  "Share image": {
+    "en": "Social share image",
+    "ur": "شیئرنگ تصویر"
+  },
+  "Brand colour (#rrggbb)": {
+    "en": "Brand colour (#rrggbb)",
+    "ur": "برانڈ رنگ (#rrggbb)"
+  },
+  "Branding save": {
+    "en": "Save branding",
+    "ur": "برانڈنگ محفوظ کریں"
+  },
+  "Recipe card note": {
+    "en": "Recipe card note",
+    "ur": "ریسیپی نوٹ"
+  },
+  "Masalan: 2 roti, 1 boti — kitchen ke liye": {
+    "en": "For example: 2 rotis, 1 piece — for the kitchen",
+    "ur": "مثلاً: 2 روٹی، 1 بوٹی — کچن کے لیے"
+  },
+  "Khaali chhorein to recipe link nahi banega (86 ke waqt madad karta hai).": {
+    "en": "Leave empty for no recipe link (helps when marking 86).",
+    "ur": "خالی چھوڑیں تو ریسیپی لنک نہیں بنے گا (86 کے وقت مدد کرتا ہے)۔"
+  },
+  "Website page published": {
+    "en": "Website page published",
+    "ur": "ویب سائٹ صفحہ پبلش ہوا"
+  },
+  "Website page scheduled": {
+    "en": "Website page scheduled",
+    "ur": "ویب سائٹ صفحہ شیڈول ہوا"
+  },
+  "Website page rolled back": {
+    "en": "Website page rolled back",
+    "ur": "ویب سائٹ صفحہ واپس کیا گیا"
+  },
+  "Website branding changed": {
+    "en": "Website branding changed",
+    "ur": "ویب سائٹ برانڈنگ بدلی"
+  },
+  "Guest review moderated": {
+    "en": "Guest review moderated",
+    "ur": "مہمان کا تبصرہ موڈریٹ ہوا"
+  },
+  "Website message handled": {
+    "en": "Website message handled",
+    "ur": "ویب سائٹ پیغام نمٹایا گیا"
+  },
+  "Demo website reset": {
+    "en": "Demo website reset",
+    "ur": "ڈیمو ویب سائٹ ری سیٹ"
+  },
+  "Website demo reset": {
+    "en": "Website demo reset",
+    "ur": "ویب سائٹ ڈیمو ری سیٹ"
+  },
+  "Demo site": {
+    "en": "Demo site",
+    "ur": "ڈیمو سائٹ"
+  },
+  "Ek click mein demo site wapas asli shakal par": {
+    "en": "Reset the demo site to its original look in one click",
+    "ur": "ایک کلک میں ڈیمو سائٹ واپس اصل شکل پر"
+  },
+  "Demo site wapas asli shakal par": {
+    "en": "Demo site back to its original look",
+    "ur": "ڈیمو سائٹ واپس اصل شکل پر"
+  },
+  "Demo sites": {
+    "en": "Demo sites",
+    "ur": "ڈیمو سائٹس"
   }
 }

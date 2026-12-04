@@ -22,6 +22,8 @@ const itemSchema = z.object({
   price: z.string().min(1).max(20),
   sku: z.string().max(40).optional(),
   isWeighed: z.coerce.boolean().default(false),
+  // 46.6 — recipe card note (0039 menu_items.recipe_note)
+  recipeNote: z.string().max(300).optional(),
 });
 
 const availabilitySchema = z.object({
@@ -229,6 +231,7 @@ export async function updateItemAction(formData: FormData): Promise<void> {
     price: formData.get("price"),
     sku: formData.get("sku") || undefined,
     isWeighed: formData.get("isWeighed") === "on",
+    recipeNote: formData.get("recipeNote") || undefined,
   });
   if (!id || !parsed.success) redirect("/admin/menu?error=invalid-item");
 
@@ -253,6 +256,7 @@ export async function updateItemAction(formData: FormData): Promise<void> {
       base_price_minor: priceMinor,
       sku: parsed.data.sku ?? null,
       is_weighed: parsed.data.isWeighed,
+      recipe_note: parsed.data.recipeNote?.trim() ? parsed.data.recipeNote.trim() : null,
     })
     .eq("tenant_id", tenant.tenantId)
     .eq("id", id);

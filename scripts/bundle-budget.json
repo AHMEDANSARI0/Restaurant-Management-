@@ -1,0 +1,6 @@
+{
+  "chunksKb": 1500,
+  "singleChunkKb": 300,
+  "cssKb": 90,
+  "note": "Total static JS + sab se bara aik chunk + CSS. Budget barhane se pehle wajah likhein."
+}

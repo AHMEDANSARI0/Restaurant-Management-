@@ -57,7 +57,7 @@ function parseArgs(argv) {
 }
 
 /** apps/web/.env.local se sirf zaroori keys (dotenv ki dependency nahi). */
-async function readEnv() {
+export async function readEnv() {
   const fromProcess = {
     url: process.env.NEXT_PUBLIC_SUPABASE_URL,
     key: process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -77,7 +77,7 @@ async function readEnv() {
   }
 }
 
-function sha256(text) {
+export function sha256(text) {
   return createHash("sha256").update(text).digest("hex").slice(0, 16);
 }
 
@@ -90,12 +90,15 @@ function redactRows(rows, redact) {
   });
 }
 
-async function main() {
-  const args = parseArgs(process.argv);
-  const env = await readEnv();
+/**
+ * Poora backup — `backup-daily.mjs` bhi isi ko bulata hai (duplicate code nahi).
+ * Return: { dir, total, manifest }
+ */
+export async function runBackup({ tenant = null, out = "backups", quiet = false, env: givenEnv = null } = {}) {
+  const args = { tenant, out };
+  const env = givenEnv ?? (await readEnv());
   if (!env.url || !env.key) {
-    console.error("✗ Supabase URL / service role key nahi mile (apps/web/.env.local dekhein).");
-    process.exit(1);
+    throw new Error("Supabase URL / service role key nahi mile (apps/web/.env.local dekhein)");
   }
 
   const supabase = createClient(env.url, env.key, { auth: { persistSession: false } });
@@ -134,11 +137,23 @@ async function main() {
     await writeFile(join(dir, `${table.name}.json`), json, "utf8");
     manifest.tables[table.name] = { rows: rows.length, sha256: sha256(json) };
     total += rows.length;
-    process.stdout.write(`  ${table.name.padEnd(24)} ${rows.length}\n`);
+    if (!quiet) process.stdout.write(`  ${table.name.padEnd(24)} ${rows.length}\n`);
   }
 
   await writeFile(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
-  process.stdout.write(`\n✓ ${total} rows → ${dir}\n  manifest.json (row counts + checksum)\n`);
+  if (!quiet) process.stdout.write(`\n✓ ${total} rows → ${dir}\n  manifest.json (row counts + checksum)\n`);
+
+  return { dir, total, manifest };
+}
+
+async function main() {
+  const args = parseArgs(process.argv);
+  try {
+    await runBackup({ tenant: args.tenant, out: args.out });
+  } catch (error) {
+    console.error(`✗ ${error instanceof Error ? error.message : String(error)}`);
+    process.exit(1);
+  }
 }
 
 if (process.argv[1]?.endsWith("backup.mjs")) {

@@ -6,6 +6,7 @@ import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { canTransition, isOrderStatus } from "@/lib/orders/status";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
+import { notifyOrderReady } from "@/lib/notifications/events";
 
 const bodySchema = z.object({
   status: z.string().min(1),
@@ -86,6 +87,17 @@ export async function POST(
     after: { status: row?.status ?? parsed.data.status },
     correlationId: request.headers.get("x-correlation-id"),
   });
+
+  // Phase 12: "order ready" alert (agar settings mein on hai)
+  if ((row?.status ?? parsed.data.status) === "ready") {
+    void notifyOrderReady({
+      tenantId: session.tenantId,
+      branchId: session.branchId,
+      orderId: id,
+      orderNumber: order.order_number as number,
+      createdBy: session.profileId,
+    });
+  }
 
   return NextResponse.json({ orderId: id, status: row?.status ?? parsed.data.status });
 }

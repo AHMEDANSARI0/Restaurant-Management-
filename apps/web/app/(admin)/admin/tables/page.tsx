@@ -3,7 +3,10 @@ import { getTr } from "@/lib/i18n/server";
 import { PageIntro } from "@/components/page-intro";
 import { resolveAdminScope } from "@/lib/reports/access";
 import { loadTableBoard } from "@/lib/tables/data";
-import { tableLabel } from "@/lib/tables/board";
+import { shiftTargets, tableLabel, waiterText } from "@/lib/tables/board";
+import { listServiceStaff } from "@/lib/tables/service";
+import { loadServiceRequests } from "@/lib/tables/sessions-data";
+import { serviceKindLabelKey } from "@/lib/tables/sessions";
 import { formatMoney } from "@/lib/inventory/format";
 import { loadPosSettings } from "@/lib/pos/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +16,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Icon } from "@/components/icons";
 import {
+  assignWaiterAction,
+  closeSessionAction,
   createTableAction,
+  openSessionAction,
+  resolveServiceRequestAction,
+  moveTableOrdersAction,
   rotateTableTokenAction,
   setTableActiveAction,
   updateTableAction,
@@ -27,6 +35,10 @@ const MESSAGES: Record<string, string> = {
   archived: "Table band kar di gayi (purana record safe hai).",
   restored: "Table dobara chalu hai.",
   rotated: "Naya QR ban gaya — purana QR ab kaam nahi karega.",
+  waiter: "Waiter assign ho gaya.",
+  "waiter-cleared": "Table ab kisi waiter ki nahi.",
+  move: "Order doosri table par shift ho gaye.",
+  merge: "Do tables jod di gayin — ab ek hi bill hai.",
 };
 
 const ERRORS: Record<string, string> = {
@@ -34,21 +46,29 @@ const ERRORS: Record<string, string> = {
   "code-taken": "Is code ki table pehle se mojood hai.",
   "invalid-table": "Ye table mojood nahi.",
   "save-failed": "Save nahi hua — dobara koshish karein.",
+  "invalid-waiter": "Ye waiter mojood nahi ya active nahi.",
+  "assign-failed": "Waiter assign nahi hua.",
+  "same-table": "Wahi table chuni hai — doosri table chunein.",
+  "target-inactive": "Jis table par shift karna hai wo band hai.",
+  "nothing-to-move": "Is table par koi chalu order nahi.",
+  "move-failed": "Order shift nahi ho sake — dobara koshish karein.",
 };
 
 export default async function TablesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string; error?: string; code?: string }>;
+  searchParams: Promise<{ saved?: string; error?: string; code?: string; moved?: string }>;
 }) {
   const params = await searchParams;
   const tr = await getTr();
   const scope = await resolveAdminScope();
   if (!scope) redirect("/login?next=/admin/tables");
 
-  const [board, settings] = await Promise.all([
+  const [board, settings, staff, serviceRequests] = await Promise.all([
     loadTableBoard(scope.tenantId, scope.branchId, { includeInactive: true }),
     loadPosSettings(scope.tenantId, scope.branchId),
+    listServiceStaff(scope.tenantId),
+    loadServiceRequests(scope.tenantId, scope.branchId),
   ]);
 
   const exponent = settings.currency.exponent;
@@ -102,6 +122,32 @@ export default async function TablesPage({
         </a>
       </div>
 
+      {serviceRequests.length > 0 && (
+        <Card className="border-amber-500/40 bg-amber-500/5">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base">{tr("Table requests")}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-1.5">
+            {serviceRequests.map((request) => (
+              <form
+                key={request.id}
+                action={resolveServiceRequestAction}
+                className="flex items-center justify-between gap-2 rounded-md bg-background/60 px-2 py-1.5 text-sm"
+              >
+                <span>
+                  <strong>{request.tableCode}</strong> · {tr(serviceKindLabelKey(request.kind))}
+                  {request.note ? ` · ${request.note}` : ""}
+                </span>
+                <input type="hidden" name="requestId" value={request.id} />
+                <Button type="submit" variant="outline" className="min-h-[40px]">
+                  {tr("Done")}
+                </Button>
+              </form>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+
       <section className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {active.map((table) => (
           <Card key={table.id} className={table.busy ? "border-primary/40" : undefined}>
@@ -120,6 +166,39 @@ export default async function TablesPage({
                   .filter((part) => Boolean(part) && part !== table.code)
                   .join(" · ")}
               </p>
+
+              <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Icon name="users" className="size-3.5" />
+                {waiterText(table) ? waiterText(table) : tr("No waiter")}
+              </p>
+
+              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                {table.busy ? (
+                  <form action={closeSessionAction}>
+                    <input type="hidden" name="tableId" value={table.id} />
+                    <input type="hidden" name="reason" value="paid" />
+                    <Button type="submit" variant="outline" className="min-h-[40px] text-xs">
+                      {tr("Close session")}
+                    </Button>
+                  </form>
+                ) : (
+                  <form action={openSessionAction} className="flex items-center gap-1.5">
+                    <input type="hidden" name="tableId" value={table.id} />
+                    <input
+                      name="guests"
+                      type="number"
+                      min={1}
+                      max={99}
+                      defaultValue={table.seats}
+                      aria-label={tr("Guests")}
+                      className="min-h-[40px] w-16 rounded-md border bg-background px-2 text-sm"
+                    />
+                    <Button type="submit" className="min-h-[40px] text-xs">
+                      {tr("Open session")}
+                    </Button>
+                  </form>
+                )}
+              </div>
 
               {table.busy ? (
                 <p className="tabular-nums">
@@ -181,6 +260,60 @@ export default async function TablesPage({
                     </Button>
                   </div>
                 </form>
+
+                {/* Phase 23 — is table ka waiter */}
+                <form action={assignWaiterAction} className="mt-2 flex items-end gap-1">
+                  <input type="hidden" name="tableId" value={table.id} />
+                  <label className="flex flex-1 flex-col gap-1">
+                    <span className="text-xs text-muted-foreground">{tr("Waiter")}</span>
+                    <select
+                      name="waiterId"
+                      defaultValue={table.waiterId ?? ""}
+                      className="h-10 w-full rounded-md border bg-card px-2 text-sm"
+                    >
+                      <option value="">{tr("No waiter")}</option>
+                      {staff.map((person) => (
+                        <option key={person.id} value={person.id}>
+                          {person.fullName}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <Button type="submit" variant="outline" className="min-h-[40px] text-xs">
+                    {tr("Assign")}
+                  </Button>
+                </form>
+
+                {/* Phase 23 — order doosri table par (move / merge) */}
+                {table.busy ? (
+                  <form action={moveTableOrdersAction} className="mt-2 flex items-end gap-1">
+                    <input type="hidden" name="fromTableId" value={table.id} />
+                    <label className="flex flex-1 flex-col gap-1">
+                      <span className="text-xs text-muted-foreground">{tr("Move / merge to")}</span>
+                      <select
+                        name="toTableId"
+                        required
+                        defaultValue=""
+                        className="h-10 w-full rounded-md border bg-card px-2 text-sm"
+                      >
+                        <option value="" disabled>
+                          {tr("Pick a table")}
+                        </option>
+                        {shiftTargets(active, table.id).map((target) => (
+                          <option key={target.id} value={target.id}>
+                            {target.code}
+                            {target.busy ? ` · ${tr("busy")}` : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <Button type="submit" variant="outline" className="min-h-[40px] text-xs">
+                      {tr("Move")}
+                    </Button>
+                  </form>
+                ) : (
+                  <p className="mt-2 text-xs text-muted-foreground">{tr("Nothing to move yet.")}</p>
+                )}
 
                 <div className="mt-2 flex flex-wrap gap-2">
                   <a

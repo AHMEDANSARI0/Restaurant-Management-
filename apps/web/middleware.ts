@@ -17,10 +17,19 @@ const PUBLIC_PATHS = [
   "/manifest.webmanifest",
   // Guest QR menu — bina login khulna chahiye.
   "/m",
+  "/site",
 ];
+
+/** Phase 28 — icons/manifest jaise static files kabhi login par redirect na hon. */
+const STATIC_FILE = /\.(png|jpg|jpeg|svg|ico|webp|gif|woff2?|ttf|otf|txt|xml|webmanifest|map|css|js)$/i;
+
+function isStaticFile(pathname: string): boolean {
+  return STATIC_FILE.test(pathname);
+}
 
 function isPublic(pathname: string): boolean {
   if (pathname === "/") return true;
+  if (isStaticFile(pathname)) return true;
   if (pathname.startsWith("/api/")) return true;
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
 }
@@ -37,7 +46,7 @@ export async function middleware(request: NextRequest) {
   // Env missing ho to crash ki jagah saaf setup page dikhayein.
   const issues = checkEnv();
   if (issues.length > 0) {
-    if (pathname.startsWith("/_next") || pathname === "/favicon.ico") {
+    if (pathname.startsWith("/_next") || isStaticFile(pathname)) {
       return NextResponse.next();
     }
 
@@ -120,7 +129,8 @@ export async function middleware(request: NextRequest) {
 
   if (!user && !pinSessionValid) {
     const url = request.nextUrl.clone();
-    const isStaffArea = ["/pos", "/kds", "/shift", "/print"].some(
+    // Phase 28: /waiter bhi staff ka area hai (warna waiter login par bheja jata)
+    const isStaffArea = ["/pos", "/waiter", "/kds", "/shift", "/print"].some(
       (prefix) => pathname === prefix || pathname.startsWith(prefix + "/"),
     );
     url.pathname = isStaffArea ? "/pin" : "/login";

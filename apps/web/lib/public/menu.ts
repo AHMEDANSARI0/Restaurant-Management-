@@ -18,6 +18,7 @@ export type PublicCategory = { id: string; name: string; items: PublicItem[] };
 export type PublicBranch = {
   tenantId: string;
   tenantName: string;
+  tenantSlug: string;
   branchId: string;
   branchName: string;
   currency: string;
@@ -30,6 +31,7 @@ export type PublicBranch = {
 type BranchInfo = {
   tenant_id: string;
   tenant_name: string;
+  tenant_slug: string;
   branch_id: string;
   branch_name: string;
   currency: string;
@@ -106,6 +108,7 @@ export async function loadPublicBranch(token: string): Promise<PublicBranch | nu
   return {
     tenantId: row.tenant_id,
     tenantName: row.tenant_name,
+    tenantSlug: row.tenant_slug,
     branchId: row.branch_id,
     branchName: row.branch_name,
     currency: row.currency,
@@ -124,6 +127,8 @@ export type PublicOrderStatus = {
   currency: string;
   currencyExponent: number;
   totalMinor: number;
+  deliveryFeeMinor: number;
+  etaMinutes: number | null;
   placedAt: string;
   branchName: string;
   tenantName: string;
@@ -145,6 +150,8 @@ export async function loadPublicOrderStatus(token: string): Promise<PublicOrderS
     currency: string;
     currency_exponent: number;
     total_minor: number;
+    delivery_fee_minor?: number | null;
+    eta_minutes?: number | null;
     placed_at: string;
     branch_name: string;
     tenant_name: string;
@@ -159,6 +166,8 @@ export async function loadPublicOrderStatus(token: string): Promise<PublicOrderS
     currency: raw.currency,
     currencyExponent: raw.currency_exponent,
     totalMinor: Number(raw.total_minor),
+    deliveryFeeMinor: Number(raw.delivery_fee_minor ?? 0),
+    etaMinutes: raw.eta_minutes === null || raw.eta_minutes === undefined ? null : Number(raw.eta_minutes),
     placedAt: raw.placed_at,
     branchName: raw.branch_name,
     tenantName: raw.tenant_name,

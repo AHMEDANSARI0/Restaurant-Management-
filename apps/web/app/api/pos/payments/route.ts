@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { recordPaymentSchema } from "@restaurant/validators";
+import { allocationsTotal, type Allocation } from "@/lib/payments/item-split";
 import { validateTender, TENDER_ERRORS, type PaymentMethodCode } from "@/lib/payments/tender";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
@@ -72,6 +73,21 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
+  // Phase 29 — item-wise split: lines ka jorh payment ke barabar hona chahiye
+  const allocations: Allocation[] = input.allocations ?? [];
+
+  if (allocations.length > 0) {
+    const allocated = allocationsTotal(allocations);
+    const duplicate = new Set(allocations.map((row) => row.orderItemId)).size !== allocations.length;
+
+    if (duplicate || allocated !== decision.amountMinor) {
+      return NextResponse.json(
+        { error: "allocation_mismatch", message: "The selected items do not add up to the payment amount." },
+        { status: 409 },
+      );
+    }
+  }
+
   const { data, error } = await supabase.rpc("record_payment", {
     p_payload: {
       tenant_id: session.tenantId,
@@ -98,6 +114,29 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   if (!row) return NextResponse.json({ error: "payment_failed" }, { status: 500 });
 
+  // Phase 29 — lines likhna (idempotent payment par dobara nahi)
+  if (allocations.length > 0 && !row.idempotent) {
+    const { error: itemsError } = await supabase.rpc("record_payment_items", {
+      p_payload: {
+        tenant_id: session.tenantId,
+        payment_id: row.payment_id,
+        items: allocations.map((allocation) => ({
+          order_item_id: allocation.orderItemId,
+          quantity_milli: allocation.quantityMilli,
+          amount_minor: allocation.amountMinor,
+        })),
+      },
+    });
+
+    if (itemsError) {
+      logError("pos.payment.items_failed", { error: itemsError.message });
+      return NextResponse.json(
+        { error: "items_failed", message: itemsError.message, paymentId: row.payment_id },
+        { status: 409 },
+      );
+    }
+  }
+
   if (!row.idempotent) {
     await writeAudit({
       tenantId: session.tenantId,
@@ -105,7 +144,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       action: "payment.recorded",
       entityType: "order",
       entityId: input.orderId,
-      after: { method: input.methodCode, amountMinor: decision.amountMinor, orderNumber: order.order_number },
+      after: {
+      method: input.methodCode,
+      amountMinor: decision.amountMinor,
+      orderNumber: order.order_number,
+      items: allocations.length,
+    },
       correlationId: request.headers.get("x-correlation-id"),
     });
   }

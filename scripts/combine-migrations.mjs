@@ -41,6 +41,32 @@ export const ORDER = [
   "0016_notifications.sql",
   "0017_campaigns.sql",
   "0018_tables.sql",
+  "0019_tables_service.sql",
+  "0020_item_payments.sql",
+  "0021_courses.sql",
+  "0022_delivery.sql",
+  "0023_sessions.sql",
+  "0024_group_cart.sql",
+  "0025_reservations.sql",
+  "0026_website.sql",
+  "0027_delivery_zones.sql",
+  "0028_addon_orders.sql",
+  "0029_payables.sql",
+  "0030_accounting.sql",
+  "0031_payment_claims.sql",
+  "0032_credit_notes_recurring.sql",
+  "0033_petty_cash_fiscal.sql",
+  "0034_menu_media_pricing.sql",
+  "0035_website_foundation.sql",
+  // website marketing (public menu, delivery check, reviews, contact)
+  "0036_website_marketing.sql",
+  // online ordering W2 (settings, slots, OTP, guest data)
+  "0037_ordering_w2.sql",
+  // QR table W3 (signed token context, rounds, order-again, abuse limits)
+  "0038_table_qr_w3.sql",
+  // website admin W4 (branding, recipe note, photo bucket)
+  "0039_website_admin_w4.sql",
+  "0040_demo_sites.sql",
 ];
 
 function log(message = "") {

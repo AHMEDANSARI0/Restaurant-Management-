@@ -14,7 +14,8 @@ export type NotificationEvent =
   | "refund_created"
   | "shift_closed"
   | "test"
-  | "campaign";
+  | "campaign"
+  | "order_otp";
 
 export type NotificationLocale = "en" | "ur";
 
@@ -55,6 +56,10 @@ export const TEMPLATES: TemplateSet = {
   campaign: {
     en: "{message}",
     ur: "{message}",
+  },
+  order_otp: {
+    en: "{restaurant}: your order code is {code}. It expires in 10 minutes.",
+    ur: "{restaurant}: آپ کے آرڈر کا کوڈ {code} ہے۔ یہ 10 منٹ میں ختم ہو جائے گا۔",
   },
 };
 

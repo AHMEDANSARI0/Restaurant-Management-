@@ -12,7 +12,8 @@ export const ADMIN_ROLES = ["owner", "manager"] as const;
 export const STAFF_ROLES = ["waiter", "cashier", "kitchen", "rider"] as const;
 
 /** Staff in jagahon par ja sakta hai (prefix match). */
-export const STAFF_PATHS = ["/pos", "/kds", "/shift", "/print", "/pin"] as const;
+/** Phase 27: `/waiter` — waiter ka phone view (staff ke liye). */
+export const STAFF_PATHS = ["/pos", "/waiter", "/kds", "/shift", "/print", "/pin"] as const;
 
 export function canUseAdmin(role: string | null | undefined): boolean {
   return !!role && (ADMIN_ROLES as readonly string[]).includes(role);
@@ -30,6 +31,8 @@ export function isStaffRole(role: string | null | undefined): boolean {
  */
 export function homeForRole(role: string | null | undefined): string {
   if (role === "kitchen") return "/kds";
+  // Phase 27: waiter ka ghar us ka phone view hai (bara POS cashier ke liye)
+  if (role === "waiter") return "/waiter";
   if (canUseAdmin(role)) return "/admin";
   if (role === "platform_admin") return "/platform";
   return "/pos";

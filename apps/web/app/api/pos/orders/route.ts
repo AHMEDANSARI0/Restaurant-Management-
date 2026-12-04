@@ -13,6 +13,7 @@ import { info, error as logError } from "@/lib/logger";
 import { notifyOrderCreated } from "@/lib/notifications/events";
 import { findActiveTable } from "@/lib/tables/data";
 import { tableLabel as labelForTable } from "@/lib/tables/board";
+import { linkAddonOrder } from "@/lib/pos/addons-data";
 
 const cartLineSchema = z.object({
   lineId: z.string().min(1),
@@ -28,6 +29,8 @@ const cartLineSchema = z.object({
     .max(20)
     .default([]),
   lineDiscountMinor: z.number().int().min(0).optional(),
+  /** Phase 30 — course timing (1 = foran, 2+ = hold). */
+  course: z.number().int().min(1).max(9).optional(),
 });
 
 const orderRequestSchema = z.object({
@@ -52,6 +55,8 @@ const orderRequestSchema = z.object({
     ])
     .optional(),
   tipMinor: z.number().int().min(0).optional(),
+  /** Phase 43 — settled bill ke baad dusra round. */
+  addonOf: z.string().uuid().optional(),
   lines: z.array(cartLineSchema).min(1).max(100),
 });
 
@@ -270,6 +275,28 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "pricing_failed" }, { status: 400 });
   }
 
+  if (input.addonOf) {
+    if (!tableId) return NextResponse.json({ error: "addon_needs_table" }, { status: 400 });
+
+    const { data: settled } = await supabase.rpc("order_is_settled", {
+      p_tenant: tenantId,
+      p_order: input.addonOf,
+    });
+
+    if (!settled) return NextResponse.json({ error: "not_settled" }, { status: 409 });
+
+    const { data: parent } = await supabase
+      .from("orders")
+      .select("id, table_id, branch_id")
+      .eq("tenant_id", tenantId)
+      .eq("id", input.addonOf)
+      .maybeSingle();
+
+    if (!parent || parent.table_id !== tableId || parent.branch_id !== branchId) {
+      return NextResponse.json({ error: "wrong_table" }, { status: 400 });
+    }
+  }
+
   const businessDate = businessDateFor(new Date(), settings.timezone, settings.businessDayCutoff);
 
   const payload = buildOrderPayload({
@@ -327,11 +354,50 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
   }
 
+  // Phase 30 — course timing: RPC columns nahi parhta, is liye line_no se set karte hain.
+  // lines ki tarteeb wahi hai jo bheji gayi (line_no 1 se shuru).
+  const courseByLineNo = input.lines
+    .map((line, index) => ({ lineNo: index + 1, course: line.course ?? 1 }))
+    .filter((entry) => entry.course > 1);
+
+  if (courseByLineNo.length > 0) {
+    await Promise.all(
+      courseByLineNo.map(async (entry) => {
+        const { error: courseError } = await supabase
+          .from("order_items")
+          .update({ course_no: entry.course })
+          .eq("tenant_id", tenantId)
+          .eq("order_id", row.created_order_id)
+          .eq("line_no", entry.lineNo);
+
+        if (courseError) {
+          logError("pos.order.course_failed", { error: courseError.message, lineNo: entry.lineNo });
+        }
+      }),
+    );
+  }
+
+  let addonRound: number | null = null;
+
+  if (tableId && input.addonOf) {
+    const link = await linkAddonOrder({
+      tenantId,
+      orderId: row.created_order_id,
+      parentOrderId: input.addonOf,
+    });
+
+    if (link.ok) {
+      addonRound = link.round;
+    } else {
+      logError("pos.order.addon_link_failed", { error: link.error, orderId: row.created_order_id });
+    }
+  }
+
   if (!row.idempotent) {
     await writeAudit({
       tenantId,
       actorId: session.profileId,
-      action: "order.created",
+      action: addonRound ? "order.addon_created" : "order.created",
       entityType: "order",
       entityId: row.created_order_id,
       after: {
@@ -341,6 +407,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         discountCode,
         discountKind,
         ...(tableId ? { tableId, tableLabel: tableText } : {}),
+        ...(addonRound ? { addonRound, addonOf: input.addonOf } : {}),
       },
       correlationId: request.headers.get("x-correlation-id"),
     });
@@ -369,6 +436,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     orderId: row.created_order_id,
     orderNumber: row.order_number,
     idempotent: row.idempotent,
+    addonRound,
     totals: {
       subtotalMinor: totals.subtotalMinor,
       discountMinor: totals.discountMinor,

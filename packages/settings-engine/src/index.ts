@@ -36,6 +36,12 @@ export const SETTING_REGISTRY: SettingDefinition[] = [
   { key: "display_decimals", scope: "tenant", schema: z.number().int().min(0).max(3), defaultValue: 0, description: "Decimals shown on screen and receipts. Storage always keeps full precision." },
   { key: "rounding_unit_minor", scope: "tenant", schema: z.number().int().min(1).max(1000), defaultValue: 100, description: "Round the order total to this many minor units (100 = nearest rupee)." },
   { key: "number_block_size", scope: "tenant", schema: z.number().int().min(5).max(500), defaultValue: 25, description: "Order numbers pre-allocated per device block." },
+  { key: "table_idle_timeout_minutes", scope: "tenant", schema: z.number().int().min(15).max(600), defaultValue: 90, description: "Minutes an untouched table session stays open before it closes itself." },
+  { key: "qr_security_level", scope: "tenant", schema: z.number().int().min(1).max(4), defaultValue: 1, description: "QR security: 1 session only, 2 session plus table code, 3 location risk signals, 4 risk-based waiter confirmation." },
+  { key: "qr_risk_confirm", scope: "tenant", schema: z.boolean(), defaultValue: true, description: "Ask the waiter to confirm QR orders that trigger a risk signal." },
+  { key: "qr_risk_amount_minor", scope: "tenant", schema: z.number().int().min(0), defaultValue: 200000, description: "Order value that counts as a risk signal (0 = off)." },
+  { key: "qr_session_order_limit", scope: "tenant", schema: z.number().int().min(1).max(20), defaultValue: 6, description: "Orders one table session may place from guest phones before staff must confirm." },
+  { key: "group_cart_enabled", scope: "tenant", schema: z.boolean(), defaultValue: true, description: "Let guests at one table share a cart and send one combined order." },
 ];
 
 export type SettingKey = (typeof SETTING_REGISTRY)[number]["key"];

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { resolveAdminScope } from "@/lib/reports/access";
 import { parseQuantityToMilli } from "@/lib/inventory/format";
+import { notifyLowStockForBranch } from "@/lib/notifications/events";
 
 const movementSchema = z.object({
   ingredientId: z.string().uuid(),
@@ -66,6 +67,12 @@ export async function recordMovementAction(formData: FormData) {
     console.error("inventory movement failed", error.message);
     redirect("/admin/inventory?error=movement-failed");
   }
+
+  // Phase 12: kam stock par owner ko alert (best-effort)
+  void notifyLowStockForBranch({ tenantId: scope.tenantId, branchId: scope.branchId });
+
+  // Phase 12: count ke baad kam stock alert
+  void notifyLowStockForBranch({ tenantId: scope.tenantId, branchId: scope.branchId });
 
   revalidatePath("/admin/inventory");
   revalidatePath("/admin/inventory/reports");

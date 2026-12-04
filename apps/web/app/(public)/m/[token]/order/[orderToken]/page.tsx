@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import { loadPublicOrderStatus } from "@/lib/public/menu";
+import { loadPublicBill } from "@/lib/claims/data";
 import { OrderTracker } from "@/components/public/order-tracker";
+import { BillClaim } from "@/components/public/bill-claim";
+import { GuestDataPanel } from "@/components/public/guest-data";
+import { exportGuestDataAction, anonymizeGuestDataAction } from "@/lib/website/guest-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +14,10 @@ export default async function PublicOrderPage({
   params: Promise<{ token: string; orderToken: string }>;
 }) {
   const { orderToken } = await params;
-  const status = await loadPublicOrderStatus(orderToken);
+  const [status, bill] = await Promise.all([
+    loadPublicOrderStatus(orderToken),
+    loadPublicBill(orderToken),
+  ]);
 
   if (!status) notFound();
 
@@ -25,6 +32,14 @@ export default async function PublicOrderPage({
       </header>
 
       <OrderTracker initial={status} orderToken={orderToken} />
+
+      <BillClaim orderToken={orderToken} initial={bill} />
+
+      <GuestDataPanel
+        orderToken={orderToken}
+        exportData={exportGuestDataAction}
+        anonymize={anonymizeGuestDataAction}
+      />
     </main>
   );
 }

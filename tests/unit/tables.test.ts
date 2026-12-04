@@ -12,6 +12,7 @@ import {
   type DiningTable,
   type TableOrder,
 } from "../../apps/web/lib/tables/board";
+import { combinedMigrations } from "./combined";
 
 /**
  * Phase 22 — dine-in tables aur har table ka QR.
@@ -169,15 +170,16 @@ describe("kahan kahan juda hai", () => {
     const route = read("app/api/pos/orders/route.ts");
     expect(route).toContain("findActiveTable(");
     expect(route).toContain("unknown_table");
-    expect(route).toContain('from("orders")\n      .update({ table_id: tableId })');
+    expect(route).toContain(".update({ table_id: tableId");
     expect(route).toContain('const orderType = tableId ? "dine_in" : input.orderType;');
   });
 
   it("QR se aaya order bhi table par bandhta hai", () => {
     const route = read("app/api/public/orders/route.ts");
-    expect(route).toContain("loadTableByQrToken(");
+    expect(route).toContain("placePublicOrder(");
+    expect(read("lib/public/place-order.ts")).toContain("loadTableByQrToken(");
     expect(route).toContain("tableToken");
-    expect(route).toContain("update({ table_id: tableId })");
+    expect(read("lib/public/place-order.ts")).toContain("update({ table_id: tableId,");
     expect(read("app/(public)/m/[token]/page.tsx")).toContain("table={table}");
   });
 
@@ -233,7 +235,8 @@ describe("migration 0018", () => {
   });
 
   it("all-migrations mein 0018 shamil hai", () => {
-    const combined = fs.readFileSync(path.resolve(__dirname, "../../supabase/all-migrations.sql"), "utf8");
+    // `npm run sql:all` se banta hai (git mein nahi) — helper us ke baghair bhi chalta hai
+    const combined = combinedMigrations();
     expect(combined).toContain("0018_tables.sql");
     expect(combined).toContain("create table if not exists public.dining_tables");
   });

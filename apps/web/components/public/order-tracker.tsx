@@ -82,11 +82,22 @@ export function OrderTracker({ initial, orderToken }: { initial: PublicOrderStat
               <span className="tabular-nums">{money(item.totalMinor)}</span>
             </li>
           ))}
+          {status.deliveryFeeMinor > 0 ? (
+            <li className="flex justify-between">
+              <span>{tr("Delivery fee")}</span>
+              <span className="tabular-nums">{money(status.deliveryFeeMinor)}</span>
+            </li>
+          ) : null}
           <li className="flex justify-between border-t pt-1 font-semibold">
             <span>Total</span>
             <span className="tabular-nums">{money(status.totalMinor)}</span>
           </li>
         </ul>
+        {status.orderType === "delivery" ? (
+          <p className="mt-2 text-sm">
+            {status.etaMinutes ? tr("Rider ke saath · andaza {minutes} min", { minutes: status.etaMinutes }) : tr("Delivery order")}
+          </p>
+        ) : null}
         <p className="mt-2 text-xs text-muted-foreground">
           {tr("Payment counter par · Status khud update hota rehta hai (har 15 second).")}
         </p>

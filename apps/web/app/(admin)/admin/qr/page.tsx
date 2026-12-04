@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { rotateTokenAction, saveWelcomeAction, toggleOrderingAction } from "./actions";
+import { tableLinksForTenant } from "@/lib/qr/data";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,7 @@ export default async function QrPage({
     return (
       <div className="flex flex-col gap-4">
         <PageIntro icon="qr" title={tr("QR menu")} hint={tr("Customer apne phone se order kare")} />
+
         <p className="text-sm text-muted-foreground">{ERROR_TEXT["no-tenant"]}</p>
       </div>
     );
@@ -57,6 +59,13 @@ export default async function QrPage({
     ? await QRCode.toDataURL(menuUrl, { width: 320, margin: 1, errorCorrectionLevel: "M" })
     : null;
 
+  // Phase 46.5: table cards ab `/t/<signed-token>` hain — purane `/m/?table=` cards band
+  const baseUrl = `${protocol}://${host}`;
+  const tableLinks = await tableLinksForTenant(scope.tenantId, baseUrl);
+  const firstTableQr = tableLinks[0]
+    ? await QRCode.toDataURL(tableLinks[0].url, { width: 320, margin: 1, errorCorrectionLevel: "M" })
+    : null;
+
   const { data: recent } = await admin
     .from("orders")
     .select("order_number, status, total_minor, created_at, customer_name")
@@ -70,6 +79,80 @@ export default async function QrPage({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <PageIntro icon="qr" title={tr("QR menu")} hint={tr("Customer apne phone se order kare")} />
+
+            <Card>
+              <CardHeader>
+                <CardTitle>{tr("Table cards (naya)")}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <p className="rounded-md border border-amber-500/50 bg-amber-50 p-3 text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+                  {tr("Purane table cards (`/m/...`) band ho gaye — har table ka naya card print karein.")}
+                </p>
+
+                {tableLinks.length === 0 ? (
+                  <p className="text-muted-foreground">{tr("Koi active table nahi mili.")}</p>
+                ) : (
+                  <>
+                    <ul className="space-y-1">
+                      {tableLinks.map((link) => (
+                        <li key={link.tableId} className="flex flex-wrap items-center justify-between gap-2 border-b pb-1 last:border-0">
+                          <span className="font-medium">{link.label}</span>
+                          <a className="text-xs underline" href={link.url} target="_blank" rel="noreferrer">
+                            {tr("Open")}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {firstTableQr ? (
+                      <div className="flex items-center gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={firstTableQr} alt={tr("Table QR")} className="h-28 w-28 rounded border" />
+                        <p className="text-xs text-muted-foreground">
+                          {tr("Ye pehli table ka card hai — print page se sab tables ke cards nikaal lein.")}
+                        </p>
+                      </div>
+                    ) : null}
+                  </>
+                )}
+              </CardContent>
+            </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{tr("Table cards (naya)")}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm">
+          <p className="rounded-md border border-amber-500/50 bg-amber-50 p-3 text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+            {tr("Purane table cards (`/m/...`) band ho gaye — har table ka naya card print karein.")}
+          </p>
+
+          {tableLinks.length === 0 ? (
+            <p className="text-muted-foreground">{tr("Koi active table nahi mili.")}</p>
+          ) : (
+            <>
+              <ul className="space-y-1">
+                {tableLinks.map((link) => (
+                  <li key={link.tableId} className="flex flex-wrap items-center justify-between gap-2 border-b pb-1 last:border-0">
+                    <span className="font-medium">{link.label}</span>
+                    <a className="text-xs underline" href={link.url} target="_blank" rel="noreferrer">
+                      {tr("Open")}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {firstTableQr ? (
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={firstTableQr} alt={tr("Table QR")} className="h-28 w-28 rounded border" />
+                  <p className="text-xs text-muted-foreground">
+                    {tr("Ye pehli table ka card hai — print page se sab tables ke cards nikaal lein.")}
+                  </p>
+                </div>
+              ) : null}
+            </>
+          )}
+        </CardContent>
+      </Card>
         <Badge variant={enabled ? "default" : "secondary"}>
           {enabled ? "online ordering ON" : "online ordering OFF"}
         </Badge>

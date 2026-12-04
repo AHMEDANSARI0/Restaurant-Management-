@@ -19,6 +19,8 @@ export type OrderPayloadInput = {
   tableLabel?: string | null;
   /** Phase 22: dine-in table (dining_tables). RPC isay nahi parhta — API attach karta hai. */
   tableId?: string | null;
+  tableSessionId?: string | null;
+  needsConfirmation?: boolean;
   customerName?: string | null;
   customerPhone?: string | null;
   notes?: string | null;
@@ -44,6 +46,8 @@ export function buildOrderPayload(input: OrderPayloadInput): Record<string, unkn
     source: input.source ?? "pos",
     table_label: input.tableLabel ?? null,
     table_id: input.tableId ?? null,
+    table_session_id: input.tableSessionId ?? null,
+    needs_confirmation: input.needsConfirmation ?? false,
     customer_name: input.customerName ?? null,
     customer_phone: input.customerPhone ?? null,
     notes: input.notes ?? null,

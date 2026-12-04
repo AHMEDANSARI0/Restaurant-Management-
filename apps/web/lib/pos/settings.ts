@@ -12,6 +12,12 @@ export type PosSettings = {
   receiptHeader: string;
   receiptFooter: string;
   lateAlertMinutes: number;
+  tableIdleMinutes: number;
+  qrSecurityLevel: number;
+  riskConfirmEnabled: boolean;
+  riskAmountThresholdMinor: number;
+  sessionOrderLimit: number;
+  groupCartEnabled: boolean;
 };
 
 const FALLBACK: PosSettings = {
@@ -25,6 +31,12 @@ const FALLBACK: PosSettings = {
   receiptHeader: "",
   receiptFooter: "",
   lateAlertMinutes: 15,
+  tableIdleMinutes: 90,
+  qrSecurityLevel: 1,
+  riskConfirmEnabled: true,
+  riskAmountThresholdMinor: 200000,
+  sessionOrderLimit: 6,
+  groupCartEnabled: true,
 };
 
 function pickCurrency(code: unknown): Currency {
@@ -79,6 +91,12 @@ export async function loadPosSettings(tenantId: string, branchId: string): Promi
     receiptHeader: asString(map.get("receipt_header"), ""),
     receiptFooter: asString(map.get("receipt_footer"), ""),
     lateAlertMinutes: Math.max(0, Math.trunc(asNumber(map.get("kds_late_alert_minutes"), 15))),
+    tableIdleMinutes: Math.max(5, Math.trunc(asNumber(map.get("table_idle_timeout_minutes"), 90))),
+    qrSecurityLevel: Math.min(4, Math.max(1, Math.trunc(asNumber(map.get("qr_security_level"), 1)))),
+    riskConfirmEnabled: map.get("qr_risk_confirm") !== false,
+    riskAmountThresholdMinor: Math.max(0, Math.trunc(asNumber(map.get("qr_risk_amount_minor"), 200000))),
+    sessionOrderLimit: Math.max(1, Math.trunc(asNumber(map.get("qr_session_order_limit"), 6))),
+    groupCartEnabled: map.get("group_cart_enabled") !== false,
   };
 }
 

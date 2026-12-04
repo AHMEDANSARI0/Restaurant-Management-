@@ -7,6 +7,7 @@ import { refundRequestSchema } from "@restaurant/validators";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
 import { apiTr } from "@/lib/i18n/api";
+import { notifyRefund } from "@/lib/notifications/events";
 
 const MANAGER_ROLES = new Set(["owner", "manager"]);
 
@@ -96,6 +97,18 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         method: input.methodCode,
         orderNumber: order.order_number,
       },
+    });
+  }
+
+  if (!row.idempotent) {
+    void notifyRefund({
+      tenantId: session.tenantId,
+      branchId: session.branchId,
+      refundId: row.refund_id,
+      orderNumber: order.order_number,
+      amountMinor: input.amountMinor,
+      reason: input.reason,
+      createdBy: session.profileId,
     });
   }
 

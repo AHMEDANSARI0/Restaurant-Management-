@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { elapsedMinutes, isLate, nextKitchenAction } from "@/lib/orders/status";
 import type { KitchenTicket } from "@/lib/kds/data";
+import { heldLines, nextCourseToFire } from "@/lib/pos/courses";
+import { useTr } from "@/lib/i18n/client";
 
 type Props = {
   initialTickets: KitchenTicket[];
@@ -13,6 +15,7 @@ type Props = {
 };
 
 export function KdsBoard({ initialTickets, lateAfterMinutes }: Props) {
+  const tr = useTr();
   const [tickets, setTickets] = useState<KitchenTicket[]>(initialTickets);
   const [now, setNow] = useState(() => new Date());
   const [busy, setBusy] = useState<string | null>(null);
@@ -38,6 +41,55 @@ export function KdsBoard({ initialTickets, lateAfterMinutes }: Props) {
     const timer = window.setInterval(() => void refresh(), 10_000);
     return () => window.clearInterval(timer);
   }, [refresh]);
+
+  /** Phase 30 — agla course kitchen mein bhejna. */
+  const fireCourse = useCallback(
+    async (ticket: KitchenTicket, course: number) => {
+      setBusy(ticket.orderId);
+      setErrorText(null);
+
+      try {
+        const response = await fetch("/api/kds/courses/fire", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ orderId: ticket.orderId, courseNo: course }),
+        });
+
+        if (!response.ok) {
+          const data = (await response.json().catch(() => ({}))) as { error?: string };
+          setErrorText(data.error ?? "Could not fire the course");
+          return;
+        }
+
+        await refresh();
+      } catch {
+        setErrorText("Network problem — the course was not fired");
+      } finally {
+        setBusy(null);
+      }
+    },
+    [refresh],
+  );
+
+  /** Phase 36 — KOT seedha printer par (browser dialog ke baghair). */
+  const [printing, setPrinting] = useState<string | null>(null);
+  const printKot = useCallback(
+    async (ticket: KitchenTicket) => {
+      setPrinting(ticket.orderId);
+      try {
+        await fetch("/api/print/escpos", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ kind: "kot", orderId: ticket.orderId }),
+        });
+      } catch {
+        setErrorText(tr("Printer did not answer — is the print agent running?"));
+      } finally {
+        setPrinting(null);
+      }
+    },
+    [tr],
+  );
 
   const advance = useCallback(
     async (ticket: KitchenTicket) => {
@@ -136,7 +188,15 @@ export function KdsBoard({ initialTickets, lateAfterMinutes }: Props) {
 
                       <ul className="mt-2 space-y-1">
                         {ticket.lines.map((line) => (
-                          <li key={line.id} className="text-sm">
+                          <li
+                            key={line.id}
+                            className={`text-sm ${line.course > 1 && !line.firedAt ? "opacity-50" : ""}`}
+                          >
+                            {line.course > 1 && (
+                              <span className="mr-1 rounded bg-muted px-1 text-[10px] uppercase text-muted-foreground">
+                                {`C${line.course}${line.firedAt ? "" : ` · ${tr("hold")}`}`}
+                              </span>
+                            )}
                             <span className="font-medium">
                               {(line.quantityMilli / 1000).toString().replace(/\.0$/, "")}×
                             </span>{" "}
@@ -159,6 +219,23 @@ export function KdsBoard({ initialTickets, lateAfterMinutes }: Props) {
                         <p className="mt-2 rounded bg-muted p-2 text-xs">{ticket.notes}</p>
                       )}
 
+                      {nextCourseToFire(ticket.lines) !== null && (
+                        <div className="mt-3 flex items-center justify-between gap-2 rounded-md bg-amber-500/10 p-2">
+                          <span className="text-xs">
+                            {`${tr("Course")} ${nextCourseToFire(ticket.lines)} · ${heldLines(ticket.lines).length} ${tr("held")}`}
+                          </span>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            className="min-h-[40px]"
+                            disabled={busy === ticket.orderId}
+                            onClick={() => void fireCourse(ticket, nextCourseToFire(ticket.lines) as number)}
+                          >
+                            {`${tr("Fire course")} ${nextCourseToFire(ticket.lines)}`}
+                          </Button>
+                        </div>
+                      )}
+
                       <div className="mt-3 flex gap-2">
                         {action && (
                           <Button
@@ -170,6 +247,14 @@ export function KdsBoard({ initialTickets, lateAfterMinutes }: Props) {
                             {busy === ticket.orderId ? "Updating…" : action.label}
                           </Button>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => void printKot(ticket)}
+                          disabled={printing === ticket.orderId}
+                          className="inline-flex min-h-[44px] items-center justify-center rounded-md border px-3 text-sm"
+                        >
+                          {printing === ticket.orderId ? tr("Printing…") : tr("Direct print")}
+                        </button>
                         <a
                           href={`/print/kot/${ticket.orderId}`}
                           target="_blank"

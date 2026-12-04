@@ -30,6 +30,8 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       { href: "/admin", label: "Dashboard", hint: "Aaj ki sale, munafa aur zaroori baatein", icon: "home" },
       { href: "/admin/tables", label: "Tables", hint: "Dine-in tables aur har table ka QR", icon: "table" },
+      { href: "/admin/delivery", label: "Delivery", hint: "Rider ko order, pata aur halat", icon: "truck" },
+      { href: "/admin/reservations", label: "Reservations", hint: "Pehle se aane wale aur khare mehman", icon: "calendar" },
       { href: "/admin/reports", label: "Reports", hint: "Sale, orders aur din ka hisaab", icon: "bar-chart" },
       { href: "/admin/day-close", label: "Din band karein", hint: "Cash gin kar din ka hisaab band", icon: "moon" },
     ],
@@ -48,6 +50,10 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/customers", label: "Customers", hint: "Kaun kitni dafa aaya, kitna kharch kiya", icon: "users" },
       { href: "/admin/loyalty", label: "Loyalty", hint: "Points aur vouchers ka program", icon: "gift" },
       { href: "/admin/campaigns", label: "Campaigns", hint: "Sab customers ko offer bhejein", icon: "megaphone" },
+      { href: "/admin/website", label: "Website", hint: "Apni website ke pages, sections aur SEO", icon: "globe" },
+      { href: "/admin/ordering", label: "Online ordering", hint: "Busy pause, pickup slots, OTP aur tracking", icon: "flame" },
+      { href: "/admin/reviews", label: "Reviews", hint: "Guest reviews — approve, hide ya jawab", icon: "star" },
+      { href: "/admin/inbox", label: "Inbox", hint: "Website se aaye paigham", icon: "mail" },
     ],
   },
   {
@@ -55,6 +61,13 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       { href: "/admin/pnl", label: "Munafa / nuqsan", hint: "Kamai, kharcha aur bacha hua", icon: "trending-up" },
       { href: "/admin/expenses", label: "Kharcha", hint: "Kiraya, bijli, tankha wagaira", icon: "receipt" },
+      { href: "/admin/payables", label: "Payables", hint: "Supplier ko kitna dena hai, kab tak", icon: "wallet" },
+      { href: "/admin/accounting", label: "Hisab band", hint: "Mahina band karein aur cash book dekhein", icon: "ban" },
+      { href: "/admin/payment-claims", label: "Payment claims", hint: "Customer ne pay kiya — confirm karein", icon: "check" },
+      { href: "/admin/credit-notes", label: "Credit notes", hint: "Supplier ka bill kam karein", icon: "file-minus" },
+      { href: "/admin/recurring-expenses", label: "Recurring kharche", hint: "Kiraya, bijli, salary — har mahine khud", icon: "repeat" },
+      { href: "/admin/petty-cash", label: "Petty cash", hint: "Chhota cash box — chai, rickshaw, sabzi", icon: "plus-circle" },
+      { href: "/admin/fiscal-invoices", label: "Fiscal invoices", hint: "Gapless invoice number + FBR stub", icon: "file-check" },
       { href: "/admin/refunds", label: "Refunds", hint: "Paise wapas kiye gaye orders", icon: "rotate-ccw" },
       { href: "/admin/discounts", label: "Discounts", hint: "Coupon aur chhoot ke code", icon: "tag" },
     ],
@@ -64,6 +77,8 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       { href: "/admin/branches", label: "Branches", hint: "Doosri branch jodein ya badlein", icon: "building" },
       { href: "/admin/staff", label: "Staff", hint: "Kasai/waiter ka login aur PIN", icon: "id-badge" },
+      { href: "/admin/reports/team", label: "Waiter performance", hint: "Kis ne kitne order liye, kitni tip", icon: "check-circle" },
+      { href: "/admin/reports/tax", label: "Tax summary", hint: "GST return ke liye rate wise tax", icon: "banknote" },
       { href: "/admin/notifications", label: "Notifications", hint: "WhatsApp/SMS par khabar", icon: "bell" },
       { href: "/admin/qr", label: "QR menu", hint: "Customer apne phone se order kare", icon: "qr" },
       { href: "/admin/summary", label: "Daily summary", hint: "Roz ka summary ka text", icon: "clipboard" },
