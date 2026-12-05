@@ -137,7 +137,7 @@ describe("compact sidebar", () => {
   });
 
   it("nav data mein saare areas hain aur har item translate hota hai", () => {
-    expect(adminNavItemCount()).toBe(39); // 46.6: +reviews, +inbox
+    expect(adminNavItemCount()).toBe(44); // 48.1: +khata (Khata)
     const ids = (source: string) => source;
     const nav = buildAdminNav(ids);
     for (const group of nav) {

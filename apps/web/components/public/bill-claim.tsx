@@ -9,6 +9,8 @@ import type { PublicBill } from "@/lib/claims/claims";
 type Props = {
   orderToken: string;
   initial: PublicBill | null;
+  /** 48.4 — "table" (waiter) ya "online" (website order, restaurant check karta hai). */
+  audience?: "table" | "online";
 };
 
 const ERROR_TEXT: Record<string, string> = {
@@ -29,7 +31,7 @@ const ERROR_TEXT: Record<string, string> = {
  * Phase 45.1 — customer ke phone par bill + "main ne pay kar diya".
  * Yahan sirf DAWA banti hai; paisa waiter confirm karne par likha jata hai.
  */
-export function BillClaim({ orderToken, initial }: Props) {
+export function BillClaim({ orderToken, initial, audience = "table" }: Props) {
   const tr = useTr();
   const money = useCallback((minor: number) => formatMoney(minor, 0), []);
 
@@ -134,7 +136,9 @@ export function BillClaim({ orderToken, initial }: Props) {
           {claim.status === "pending" && (
             <p className="flex items-center gap-1.5">
               <Icon name="history" className="size-3.5" />
-              {tr("Aap ki dawa waiter ko chali gayi — wo check kar raha hai.")}
+              {audience === "online"
+                ? tr("Restaurant aap ki payment check kar raha hai — thora intezaar karein.")
+                : tr("Aap ki dawa waiter ko chali gayi — wo check kar raha hai.")}
             </p>
           )}
           {claim.status === "confirmed" && (

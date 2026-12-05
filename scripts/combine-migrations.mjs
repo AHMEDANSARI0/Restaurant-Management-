@@ -67,6 +67,19 @@ export const ORDER = [
   // website admin W4 (branding, recipe note, photo bucket)
   "0039_website_admin_w4.sql",
   "0040_demo_sites.sql",
+  "0041_plans_limits.sql",
+  "0042_billing_invoices.sql",
+  "0043_platform_ops.sql",
+  "0044_tenant_onboarding.sql",
+  "0045_tenant_offboarding.sql",
+  // khata / customer udhaar (customer ledger, limit + aging)
+  "0046_khata.sql",
+  // menu depth: dish photos, variants, channel price, tags (read side)
+  "0047_menu_depth.sql",
+  // website cart: context, delivery quote, order place (server-side pricing)
+  "0048_site_cart.sql",
+  // website online payment: guest claim view + admin queue source
+  "0049_site_payment.sql",
 ];
 
 function log(message = "") {

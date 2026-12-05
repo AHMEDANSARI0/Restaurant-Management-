@@ -14,6 +14,8 @@ import { ContactForm } from "@/components/public/website/contact-form";
 import { DeliveryCheckBox } from "@/components/public/website/delivery-check";
 import { ReviewForm } from "@/components/public/website/review-form";
 import { formatMoney } from "@/lib/inventory/format";
+import { menuPhotoUrl, pickSource, requireAlt } from "@/lib/website/images";
+import { AddToCartButton, SiteCartBar } from "@/components/public/website/site-cart";
 import {
   ALLERGEN_FILTERS,
   DIET_FILTERS,
@@ -259,8 +261,26 @@ function SectionBlock({
               <li key={item.id} className="rounded-lg border bg-card p-4">
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="text-sm font-medium">{item.name}</p>
-                  <p className="text-sm font-semibold tabular-nums">{formatMoney(item.priceMinor, 0)}</p>
+                  {item.variants.length === 0 ? (
+                    <p className="text-sm font-semibold tabular-nums">{formatMoney(item.priceMinor, 0)}</p>
+                  ) : null}
                 </div>
+                {item.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={pickSource(item.photo.sizes, 400) ?? menuPhotoUrl(item.photo.path)}
+                    alt={requireAlt(item.photo.altEn)}
+                    loading="lazy"
+                    className="mt-2 h-40 w-full rounded object-cover"
+                  />
+                ) : null}
+                {item.variants.length > 0 ? (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {item.variants
+                      .map((variant) => `${variant.nameEn} ${formatMoney(variant.priceMinor, 0)}`)
+                      .join(" · ")}
+                  </p>
+                ) : null}
                 <p className="mt-1 text-xs text-muted-foreground">
                   {item.category}
                   {item.available ? "" : ` · ${tr("Sold out today")}`}
@@ -269,6 +289,25 @@ function SectionBlock({
                   <p className="mt-1 text-[11px] text-muted-foreground">
                     {tr("Contains")}: {item.allergens.join(", ")}
                   </p>
+                ) : null}
+                {live.order.canOrder ? (
+                  <AddToCartButton
+                    slug={slug}
+                    itemId={item.id}
+                    name={item.name}
+                    unitPriceMinor={item.priceMinor}
+                    variants={item.variants.map((variant) => ({
+                      id: variant.id,
+                      name: variant.nameEn,
+                      priceMinor: variant.priceMinor,
+                    }))}
+                    labels={{
+                      add: tr("Cart mein daalein"),
+                      added: tr("Cart mein hai"),
+                      variant: [tr("Size chunein")],
+                      variantNames: item.variants.map((variant) => variant.nameEn),
+                    }}
+                  />
                 ) : null}
               </li>
             ))}
@@ -507,6 +546,14 @@ export function SiteView({
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-6">
       <header className="flex flex-wrap items-center gap-3 border-b pb-3">
         <span className="font-heading text-base font-semibold">{site.tenant.name}</span>
+        {live.order.canOrder ? (
+          <Link
+            href={`${live.basePath}/order`}
+            className="rounded-md border border-primary px-3 py-1 text-xs font-medium text-primary"
+          >
+            {tr("Order online")}
+          </Link>
+        ) : null}
         <nav className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           {site.pages.map((page) => (
             <Link
@@ -541,6 +588,22 @@ export function SiteView({
         }}
       />
 
+      <SiteCartBar
+        slug={site.tenant.slug}
+        basePath={live.basePath}
+        currency={live.order.currency}
+        labels={{
+          add: tr("Cart mein daalein"),
+          added: tr("Cart mein hai"),
+          cart: tr("Cart"),
+          empty: tr("Cart khali hai."),
+          checkout: tr("Checkout"),
+          remove: tr("Kam karein"),
+          variant: [tr("Size chunein")],
+          variantNames: [],
+          quantities: tr("Zyada karein"),
+        }}
+      />
       <footer className="mt-auto border-t pt-4 text-xs text-muted-foreground">
         {site.tenant.name} · {tr("Menu, hours and booking")}
       </footer>

@@ -34,6 +34,10 @@ export type ClaimRow = {
   paymentId: string | null;
   reconciledAt: string | null;
   branchId: string;
+  /** 48.4 — order kis raaste se aaya ("website" ho to badge lagta hai). */
+  source: string | null;
+  orderType: string | null;
+  customerPhone: string | null;
   thresholdMinor: number;
 };
 
@@ -226,6 +230,9 @@ export function parseClaim(raw: Record<string, unknown>): ClaimRow {
     paymentId: raw.payment_id ? String(raw.payment_id) : null,
     reconciledAt: raw.reconciled_at ? String(raw.reconciled_at) : null,
     branchId: String(raw.branch_id ?? ""),
+    source: raw.source ? String(raw.source) : null,
+    orderType: raw.order_type ? String(raw.order_type) : null,
+    customerPhone: raw.customer_phone ? String(raw.customer_phone) : null,
     thresholdMinor: num(raw.threshold_minor, 1_000_000),
   };
 }

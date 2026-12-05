@@ -130,13 +130,15 @@ export default async function PaymentClaimsPage({
                       <p className="flex items-center gap-2 text-sm font-medium">
                         {row.tableLabel ? `${tr("Table")} ${row.tableLabel}` : tr("Takeaway")} · #{row.orderNumber}
                         {statusBadge(tr, row.status)}
+                        {row.source === "website" ? <Badge variant="outline">{tr("Website order")}</Badge> : null}
                         {row.amountMinor > row.thresholdMinor && (
                           <Badge variant="destructive">{tr("Manager chahiye")}</Badge>
                         )}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {formatMoney(row.amountMinor, 0)} · {tr(methodLabelKey(row.methodCode))} · {row.reference} ·{" "}
-                        {waitingLabel(row.waitingMinutes)} {tr("pehle")}
+                        {formatMoney(row.amountMinor, 0)} · {tr(methodLabelKey(row.methodCode))} · {row.reference}
+                        {row.customerPhone ? ` · ${row.customerPhone}` : ""} · {waitingLabel(row.waitingMinutes)}{" "}
+                        {tr("pehle")}
                       </p>
                     </div>
 

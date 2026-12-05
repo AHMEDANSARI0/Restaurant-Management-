@@ -3,6 +3,7 @@
 import { useTr } from "@/lib/i18n/client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CURRENCIES, formatMoney } from "@restaurant/money";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -157,7 +158,9 @@ export function MenuManager({ data }: Props) {
                 {data.items.map((item) => (
                   <tr key={item.id} className="border-b align-top">
                     <td className="py-2">
-                      <p className="font-medium">{item.name}</p>
+                      <Link href={`/admin/menu/${item.id}`} className="font-medium underline-offset-2 hover:underline">
+                        {item.name}
+                      </Link>
                       {item.sku && <p className="text-xs text-muted-foreground">{item.sku}</p>}
                       {item.isWeighed && <Badge variant="outline">per kg</Badge>}
                     </td>

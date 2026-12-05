@@ -42,6 +42,9 @@ export function pickSource(sizes: Record<string, string>, width: number): string
   return sizes[String(chosen)] ?? null;
 }
 
+/** 48.2 — dish photo ka public URL (logic `lib/menu/photo-url.ts` mein hai, aik hi jagah). */
+export { menuPhotoUrl } from "@/lib/menu/photo-url";
+
 export function requireAlt(alt: string | null | undefined): string {
   const value = (alt ?? "").trim();
   return value.length > 0 ? value : "";

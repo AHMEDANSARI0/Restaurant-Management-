@@ -18,6 +18,35 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M5 9.6V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.6" />
     </>
   ),
+  // Phase 47 — plan/billing (credit-card), support (lifebuoy), announce (megaphone2 alag)
+  "credit-card": (
+    <>
+      <path d="M3 6.5h18v11H3z" />
+      <path d="M3 10.5h18" />
+      <path d="M6.5 14.5h3" />
+    </>
+  ),
+  database: (
+    <>
+      <ellipse cx="12" cy="6.2" rx="7.5" ry="2.9" />
+      <path d="M4.5 6.2v11.6c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9V6.2" />
+      <path d="M4.5 12c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9" />
+    </>
+  ),
+  rocket: (
+    <>
+      <path d="M13.5 4.5c3-1.5 6-1 6-1s.5 3-1 6c-1.4 2.8-4.2 5-7 6.5L8 12.5C9.5 9.7 10.7 5.9 13.5 4.5z" />
+      <path d="M8 12.5 4.5 14l1.5-4M11.5 16l-1.5 3.5L14 18" />
+      <circle cx="15" cy="8.5" r="1.3" />
+    </>
+  ),
+  lifebuoy: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="3.6" />
+      <path d="M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" />
+    </>
+  ),
   // Phase 46.6 — reviews (star) aur website inbox (mail)
   star: (
     <path d="M12 3.4l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.7l6-.8z" />
@@ -59,6 +88,13 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M21 8.2v7.6a1 1 0 0 1-.5.9l-8 4.4a1 1 0 0 1-1 0l-8-4.4a1 1 0 0 1-.5-.9V8.2a1 1 0 0 1 .5-.9l8-4.4a1 1 0 0 1 1 0l8 4.4a1 1 0 0 1 .5.9z" />
       <path d="M3.3 7.6 12 12.1l8.7-4.5" />
       <path d="M12 12.1V21" />
+    </>
+  ),
+  notebook: (
+    <>
+      <path d="M7 4h12v16H7z" />
+      <path d="M4.5 4.5v15" />
+      <path d="M9.5 9h6M9.5 13h6" />
     </>
   ),
   book: (

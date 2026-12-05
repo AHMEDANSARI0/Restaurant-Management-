@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { loadSiteOrderContext } from "@/lib/website/cart-server";
 
 export const DIET_FILTERS = ["veg", "vegan", "gluten_free", "jain"] as const;
 export const ALLERGEN_FILTERS = [
@@ -31,6 +32,8 @@ export type SiteMenuPhoto = {
   altUr: string;
 };
 
+export type SiteMenuVariant = { id: string; nameEn: string; nameUr: string | null; priceMinor: number };
+
 export type SiteMenuItem = {
   id: string;
   name: string;
@@ -42,6 +45,8 @@ export type SiteMenuItem = {
   photo: SiteMenuPhoto | null;
   tags: string[];
   allergens: string[];
+  /** 48.2 — half/full (khaali ho to sirf ek price). */
+  variants: SiteMenuVariant[];
 };
 
 export type SiteMenu = {
@@ -197,6 +202,7 @@ export async function loadSiteMenu(slug: string, filter: MenuFilter = EMPTY_FILT
       photo: PhotoRow | null;
       tags: string[];
       allergens: string[];
+      variants?: { id: string; name_en: string; name_ur: string | null; price_minor: number }[] | null;
     }[];
   };
 
@@ -211,6 +217,12 @@ export async function loadSiteMenu(slug: string, filter: MenuFilter = EMPTY_FILT
     photo: mapPhoto(row.photo),
     tags: row.tags ?? [],
     allergens: row.allergens ?? [],
+    variants: (row.variants ?? []).map((variant) => ({
+      id: variant.id,
+      nameEn: variant.name_en,
+      nameUr: variant.name_ur ?? null,
+      priceMinor: Number(variant.price_minor ?? 0),
+    })),
   }));
 
   return { items, count: items.length, filter };
@@ -304,6 +316,8 @@ export async function loadSiteReviews(slug: string, limit = 12): Promise<SiteRev
 export type SiteLiveData = {
   basePath: string;
   menu: SiteMenu;
+  /** 48.3 — website cart ke liye: order khula hai ya band, aur currency. */
+  order: { canOrder: boolean; currency: string };
   reviews: SiteReviews;
   delivery: DeliveryCheck;
   orderToken: string | null;
@@ -367,9 +381,12 @@ export async function loadSiteLive(
 
   const order = token ? await loadOrderForReview(slug, token) : null;
 
+  const orderContext = await loadSiteOrderContext(slug);
+
   return {
     basePath,
     menu,
+    order: { canOrder: orderContext.canOrder, currency: orderContext.currency },
     reviews,
     delivery,
     orderToken: order?.token ?? null,
