@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
-import { priceCart, type CartLine, type MenuPricingRow } from "@/lib/pos/pricing";
+import { priceCart, priceCartV2, toOrderTotals, type CartLine, type MenuPricingRow } from "@/lib/pos/pricing";
 import { buildOrderPayload } from "@/lib/pos/payload";
 import { manualDiscountMinor, normalizeCode } from "@/lib/discounts/math";
 import { loadPosSettings, businessDateFor } from "@/lib/pos/settings";
@@ -14,6 +14,7 @@ import { notifyOrderCreated } from "@/lib/notifications/events";
 import { findActiveTable } from "@/lib/tables/data";
 import { tableLabel as labelForTable } from "@/lib/tables/board";
 import { linkAddonOrder } from "@/lib/pos/addons-data";
+import { originGuard } from "@/lib/http/origin";
 
 const cartLineSchema = z.object({
   lineId: z.string().min(1),
@@ -77,6 +78,9 @@ type OptionRow = {
 };
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;
@@ -262,15 +266,17 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     discountReason = input.discount.reason;
   }
 
+  let totalsV2;
   let totals;
   try {
-    totals = priceCart(cart, {
+    totalsV2 = priceCartV2(cart, {
       menu,
       orderDiscountMinor: discountMinor,
       serviceChargePercentBps: settings.serviceChargePercentBps,
       tipMinor: input.tipMinor ?? 0,
       roundingUnitMinor: settings.roundingUnitMinor,
     });
+    totals = toOrderTotals(totalsV2);
   } catch {
     return NextResponse.json({ error: "pricing_failed" }, { status: 400 });
   }
@@ -352,6 +358,38 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (attachError) {
       logError("pos.order.table_attach_failed", { error: attachError.message });
     }
+  }
+
+  // Phase 50 (M1): billing snapshot — version ke sath, immutable. Replay par dobara nahi likhta.
+  const { error: snapshotError } = await supabase.from("order_billing_snapshots").upsert(
+    {
+      order_id: row.created_order_id,
+      tenant_id: tenantId,
+      branch_id: branchId,
+      billing_version: totalsV2.billingVersion,
+      totals: totalsV2,
+      settings: totalsV2.settings,
+      lines: totalsV2.lines,
+    },
+    { onConflict: "order_id", ignoreDuplicates: true },
+  );
+
+  if (snapshotError) {
+    logError("pos.order.snapshot_failed", { error: snapshotError.message });
+  }
+
+  const { error: idempotencyError } = await supabase.from("billing_idempotency").upsert(
+    {
+      tenant_id: tenantId,
+      idempotency_key: input.idempotencyKey,
+      kind: "order",
+      entity_id: row.created_order_id,
+    },
+    { onConflict: "tenant_id,idempotency_key,kind", ignoreDuplicates: true },
+  );
+
+  if (idempotencyError) {
+    logError("pos.order.idempotency_failed", { error: idempotencyError.message });
   }
 
   // Phase 30 — course timing: RPC columns nahi parhta, is liye line_no se set karte hain.

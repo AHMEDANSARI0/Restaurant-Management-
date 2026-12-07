@@ -6,6 +6,7 @@ import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
 import { parseCourse } from "@/lib/pos/courses";
+import { originGuard } from "@/lib/http/origin";
 
 /**
  * Phase 30 — kitchen "Fire course" dabata hai.
@@ -20,6 +21,9 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;

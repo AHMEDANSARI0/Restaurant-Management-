@@ -1,0 +1,37 @@
+# Phase 50 (M1) — nightly billing proof: 1,000,000 random carts + 1,000,000 oracle comparisons.
+# Master prompt §5.4: "at least 100,000 random carts in CI and 1,000,000 in the nightly/pre-release run".
+name: nightly-billing
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Random carts (default 1000000)"
+        required: false
+        default: "1000000"
+
+jobs:
+  billing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - name: Golden + edge cases
+        run: npm test -- --run billing-v2
+      - name: Property tests (1,000,000 carts)
+        env:
+          BILLING_PROP_RUNS: ${{ github.event.inputs.runs || '1000000' }}
+        run: npx vitest run tests/unit/billing-v2.property.test.ts --root apps/web
+      - name: Independent oracle (1,000,000 comparisons)
+        env:
+          BILLING_ORACLE_RUNS: ${{ github.event.inputs.runs || '1000000' }}
+        run: npx vitest run tests/unit/billing-v2.oracle.test.ts --root apps/web
+      - name: UI-to-total harness
+        run: npx vitest run tests/unit/ui-to-total.test.ts --root apps/web

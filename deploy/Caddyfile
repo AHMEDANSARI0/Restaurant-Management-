@@ -1,0 +1,27 @@
+# Phase 49 (M0) — LAN HTTPS.
+# Restaurant ke tablets/cashier isi https:// address par jaate hain; certificate Caddy khud banata hai
+# (internal CA). Har device par ek dafa root certificate install karna hota hai — steps: docs/LOCAL-FIRST.md
+{
+	# LAN ka hostname; IP se bhi khul jayega
+	local_certs
+	admin off
+}
+
+pos.local, 192.168.1.10 {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+	reverse_proxy web:3000
+
+	# Supabase services usi origin par (NEXT_PUBLIC_SUPABASE_URL=.../supabase)
+	handle_path /supabase/* {
+		reverse_proxy auth:9999
+	}
+	handle_path /rest/* {
+		reverse_proxy rest:3001
+	}
+}

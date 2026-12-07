@@ -4,6 +4,7 @@ import { z } from "zod";
 import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { closeSession, confirmOrder, resolveServiceRequest } from "@/lib/tables/sessions-data";
 import { error as logError } from "@/lib/logger";
+import { originGuard } from "@/lib/http/origin";
 
 const bodySchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("confirm"), orderId: z.string().uuid() }),
@@ -13,6 +14,9 @@ const bodySchema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const token = (await cookies()).get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;
   if (!session || !session.tenantId) {

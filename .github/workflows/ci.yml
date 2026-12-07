@@ -18,6 +18,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run check:service-role
+      - run: npm run audit
+      - run: git diff --exit-code docs/DEAD-UI.md docs/SURFACES.md
       - run: npm audit --audit-level=high || true
 
   security:

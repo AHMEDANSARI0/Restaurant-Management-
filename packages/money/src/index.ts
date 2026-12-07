@@ -105,21 +105,30 @@ export function allocate(totalMinor: number, weights: readonly number[]): number
     });
   }
 
-  const raw = positive.map((w) => (totalMinor * w) / sum);
-  const floored = raw.map((v) => Math.floor(v));
+  // Largest remainder — exact integer math (BigInt), koi float nahi.
+  // Wajah: `(total * weight) / sum` float mein 1 paisa ka farq daal sakta hai jab totals bare hon
+  // (oracle test ne 40,665 carts ke baad yahi pakda).
+  const negative = totalMinor < 0;
+  const magnitude = Math.abs(totalMinor);
+  const totalBig = BigInt(magnitude);
+  const sumBig = BigInt(sum);
+  const products = positive.map((w) => totalBig * BigInt(w));
+  const floored = products.map((product) => Number(product / sumBig));
   const allocated = floored.reduce((a, b) => a + b, 0);
-  let remainder = totalMinor - allocated;
-  const order = raw
-    .map((v, i) => ({ i, fraction: v - Math.floor(v) }))
-    .sort((a, b) => b.fraction - a.fraction || a.i - b.i);
+  let remainder = magnitude - allocated;
+
+  const order = products
+    .map((product, i) => ({ i, fraction: product % sumBig }))
+    .sort((a, b) => (a.fraction === b.fraction ? a.i - b.i : b.fraction > a.fraction ? 1 : -1));
 
   const result = [...floored];
   for (const { i } of order) {
-    if (remainder === 0) break;
+    if (remainder <= 0) break;
     result[i] = (result[i] ?? 0) + 1;
     remainder -= 1;
   }
-  return result;
+
+  return negative ? result.map((value) => -value) : result;
 }
 
 export function sumMinor(values: readonly number[]): number {

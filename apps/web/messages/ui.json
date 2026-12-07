@@ -7758,5 +7758,69 @@
   "Order online": {
     "en": "Order online",
     "ur": "آن لائن آرڈر کریں"
+  },
+  "Counted cash pehle likhein — system ka hisaab close ke baad dikhega": {
+    "en": "Enter the counted cash first. The system total is shown only after the shift closes.",
+    "ur": "پہلے گنی گئی نقدی لکھیں۔ سسٹم کا حساب شفٹ بند ہونے کے بعد دکھے گا۔"
+  },
+  "Drafts": {
+    "en": "Drafts",
+    "ur": "ڈرافٹس"
+  },
+  "Koi draft mojood nahi.": {
+    "en": "No drafts saved.",
+    "ur": "کوئی ڈرافٹ موجود نہیں۔"
+  },
+  "Drafts load nahi hui.": {
+    "en": "Drafts could not be loaded.",
+    "ur": "ڈرافٹس لوڈ نہیں ہو سکیں۔"
+  },
+  "Yeh kaam nahi ho saka.": {
+    "en": "That did not work.",
+    "ur": "یہ کام نہیں ہو سکا۔"
+  },
+  "Hold": {
+    "en": "Hold",
+    "ur": "ہولڈ"
+  },
+  "Doosre device par khula": {
+    "en": "Open on another device",
+    "ur": "دوسرے ڈیوائس پر کھلا ہے"
+  },
+  "Purana": {
+    "en": "Old",
+    "ur": "پرانا"
+  },
+  "Kholen": {
+    "en": "Open",
+    "ur": "کھولیں"
+  },
+  "Hold karein": {
+    "en": "Hold",
+    "ur": "ہولڈ کریں"
+  },
+  "Chhor dein": {
+    "en": "Abandon",
+    "ur": "چھوڑ دیں"
+  },
+  "Draft save ho raha hai…": {
+    "en": "Saving draft…",
+    "ur": "ڈرافٹ محفوظ ہو رہا ہے…"
+  },
+  "Draft server se nahi mila — aap ka kaam yahan mehfooz hai.": {
+    "en": "The draft did not reach the server — your work is still here.",
+    "ur": "ڈرافٹ سرور تک نہیں پہنچا — آپ کا کام یہیں محفوظ ہے۔"
+  },
+  "Doosre device ne yeh order badal diya.": {
+    "en": "Another device changed this order.",
+    "ur": "دوسرے ڈیوائس نے یہ آرڈر بدل دیا۔"
+  },
+  "Server se refresh karein": {
+    "en": "Refresh from server",
+    "ur": "سرور سے تازہ کریں"
+  },
+  "Draft khol diya": {
+    "en": "Draft opened.",
+    "ur": "ڈرافٹ کھل گیا۔"
   }
 }

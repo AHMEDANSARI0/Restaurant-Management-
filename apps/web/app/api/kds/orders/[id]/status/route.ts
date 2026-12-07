@@ -7,6 +7,7 @@ import { canTransition, isOrderStatus } from "@/lib/orders/status";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
 import { notifyOrderReady } from "@/lib/notifications/events";
+import { originGuard } from "@/lib/http/origin";
 
 const bodySchema = z.object({
   status: z.string().min(1),
@@ -17,6 +18,9 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;

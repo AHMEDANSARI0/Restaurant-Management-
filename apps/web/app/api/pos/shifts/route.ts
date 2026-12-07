@@ -6,6 +6,7 @@ import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { loadShiftSummary } from "@/lib/payments/shift";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
+import { originGuard } from "@/lib/http/origin";
 
 const openSchema = z.object({
   action: z.literal("open"),
@@ -45,6 +46,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const session = await currentSession();
   if (!session || !session.tenantId || !session.branchId) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

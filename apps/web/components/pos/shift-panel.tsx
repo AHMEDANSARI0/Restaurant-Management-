@@ -7,7 +7,7 @@ import { CURRENCIES, formatMoney, type CurrencyCode } from "@restaurant/money";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { shiftVariance, varianceLabel } from "@/lib/payments/tender";
+import { varianceLabel } from "@/lib/payments/tender";
 
 type Breakdown = { method_code: string; method_name: string; amount_minor: number; count: number };
 
@@ -17,7 +17,8 @@ export type Shift = {
   openedAt: string;
   closedAt: string | null;
   openingFloatMinor: number;
-  expectedMinor: number;
+  /** Blind count: shift khula ho to server expected figure nahi bhejta (null). */
+  expectedMinor: number | null;
   countedMinor: number | null;
   varianceMinor: number | null;
   collectedMinor: number;
@@ -102,7 +103,7 @@ export function ShiftPanel({ initialShift, currencyCode, currencySymbol, currenc
       openedAt: new Date().toISOString(),
       closedAt: null,
       openingFloatMinor: value,
-      expectedMinor: value,
+      expectedMinor: null,
       countedMinor: null,
       varianceMinor: null,
       collectedMinor: 0,
@@ -213,7 +214,7 @@ export function ShiftPanel({ initialShift, currencyCode, currencySymbol, currenc
           </div>
           <div className="flex justify-between border-t pt-1">
             <dt>Expected in drawer</dt>
-            <dd className="tabular-nums">{money(summary.expectedMinor)}</dd>
+            <dd className="tabular-nums">{summary.expectedMinor === null ? "—" : money(summary.expectedMinor)}</dd>
           </div>
           {summary.countedMinor !== null && (
             <>
@@ -254,11 +255,10 @@ export function ShiftPanel({ initialShift, currencyCode, currencySymbol, currenc
               <dt className="text-muted-foreground">Opening float</dt>
               <dd className="tabular-nums">{money(shift.openingFloatMinor)}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-muted-foreground">Cash expected in drawer</dt>
-              <dd className="tabular-nums">{money(shift.expectedMinor)}</dd>
-            </div>
           </dl>
+          <p className="text-xs text-muted-foreground">
+            {tr("Counted cash pehle likhein — system ka hisaab close ke baad dikhega")}
+          </p>
 
           <div className="space-y-2">
             <Label htmlFor="counted">Counted cash</Label>
@@ -269,14 +269,6 @@ export function ShiftPanel({ initialShift, currencyCode, currencySymbol, currenc
               onChange={(event) => setCountedText(event.target.value)}
               placeholder={tr("Drawer mein jitna cash hai")}
             />
-            {countedText && toMinor(countedText) !== null && (
-              <p className="text-sm text-muted-foreground">
-                Variance:{" "}
-                <span className="font-medium">
-                  {varianceLabel(shiftVariance(shift.expectedMinor, toMinor(countedText) ?? 0), 10 ** currencyExponent)}
-                </span>
-              </p>
-            )}
           </div>
 
           <Button type="button" className="min-h-[48px] w-full" onClick={() => void close()} disabled={busy}>

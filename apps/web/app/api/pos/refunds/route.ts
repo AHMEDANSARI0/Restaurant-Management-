@@ -8,10 +8,14 @@ import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
 import { apiTr } from "@/lib/i18n/api";
 import { notifyRefund } from "@/lib/notifications/events";
+import { originGuard } from "@/lib/http/origin";
 
 const MANAGER_ROLES = new Set(["owner", "manager"]);
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const tr = apiTr(request);
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;

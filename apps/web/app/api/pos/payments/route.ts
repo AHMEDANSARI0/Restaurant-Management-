@@ -8,8 +8,12 @@ import { allocationsTotal, type Allocation } from "@/lib/payments/item-split";
 import { validateTender, TENDER_ERRORS, type PaymentMethodCode } from "@/lib/payments/tender";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
+import { originGuard } from "@/lib/http/origin";
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;

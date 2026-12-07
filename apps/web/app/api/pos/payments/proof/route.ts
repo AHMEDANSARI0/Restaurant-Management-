@@ -3,11 +3,15 @@ import { cookies } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { error as logError } from "@/lib/logger";
+import { originGuard } from "@/lib/http/origin";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;

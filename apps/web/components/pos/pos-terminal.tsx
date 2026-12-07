@@ -9,8 +9,8 @@ import { CURRENCIES, formatMoney, type CurrencyCode } from "@restaurant/money";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { PosMenu, PosMenuItem, PosModifierGroup } from "@/lib/pos/menu";
-import { buildBillingInput } from "@/lib/pos/pricing";
-import { computeOrder } from "@restaurant/billing";
+import { buildBillingInput, priceLines } from "@/lib/pos/pricing";
+
 import {
   createQueuedOrder,
   dueOrders,
@@ -22,6 +22,9 @@ import { deleteQueuedOrder, readQueue, writeCachedMenu, writeQueuedOrder } from 
 import { PaymentSheet, type PaymentMethod } from "@/components/pos/payment-sheet";
 import { DiscountSheet, type AppliedDiscount } from "@/components/pos/discount-sheet";
 import { TableBillSheet } from "@/components/pos/table-bill-sheet";
+import { DraftsPanel } from "@/components/pos/drafts-panel";
+import { deviceId, useDraftSync } from "@/components/pos/use-draft-sync";
+import type { DraftLine, DraftSummary } from "@/lib/pos/draft-state";
 
 type TerminalSettings = {
   currencyCode: string;
@@ -86,9 +89,12 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
   const [discount, setDiscount] = useState<AppliedDiscount | null>(null);
   /** Phase 19 — mobile par cart ek slide-up sheet hai (desktop par side panel). */
   const [cartOpen, setCartOpen] = useState(false);
+  const [draftsOpen, setDraftsOpen] = useState(false);
   /** Phase 22 — dine-in ya takeaway, aur kaunsi table. */
   const [orderType, setOrderType] = useState<"dine_in" | "takeaway">("takeaway");
   const [tableId, setTableId] = useState<string>("");
+  // Phase 51 (M2): working order server par rehta hai — pehla tap draft banata hai.
+  const { state: draftState, save: saveDraft, refresh: refreshDraft } = useDraftSync({ orderType, tableId });
   const [tableState, setTableState] = useState<PosTableOption[]>(tables);
   /** Phase 24 — table ka poora bill (kai order, split). */
   const [billOpen, setBillOpen] = useState(false);
@@ -131,13 +137,10 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
         })),
         { menu: new Map(menu.pricing.map((row) => [row.itemId, row])) },
       );
-      return computeOrder({
-        lines,
+      return priceLines(lines, {
+        menu: new Map(menu.pricing.map((row) => [row.itemId, row])),
         orderDiscountMinor: Math.min(discount?.discountMinor ?? 0, subtotalCap),
-        serviceCharge:
-          settings.serviceChargePercentBps > 0
-            ? { percentBps: settings.serviceChargePercentBps }
-            : null,
+        serviceChargePercentBps: settings.serviceChargePercentBps,
         roundingUnitMinor: settings.roundingUnitMinor,
       });
     } catch {
@@ -330,6 +333,39 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
     );
   }, []);
 
+  // Har change debounce ke sath server draft par jata hai (row_version ke sath).
+  useEffect(() => {
+    if (cart.length === 0) return;
+    const lines: DraftLine[] = cart.map((line) => ({
+      id: line.lineId,
+      itemId: line.item.id,
+      name: line.item.name,
+      unitPriceMinor: line.item.priceMinor,
+      quantityMilli: line.quantityMilli,
+      modifiers: line.modifiers.map((modifier) => ({
+        optionId: modifier.optionId,
+        name: modifier.name,
+        priceDeltaMinor: modifier.priceDeltaMinor,
+        quantity: modifier.quantity,
+      })),
+      notes: null,
+      course: line.course,
+      seat: null,
+      lineDiscountMinor: 0,
+      status: "active" as const,
+    }));
+    saveDraft(lines);
+  }, [cart, saveDraft]);
+
+  const recallDraft = useCallback(
+    (draft: DraftSummary) => {
+      setDraftsOpen(false);
+      setFlash({ kind: "ok", text: tr("Draft khol diya") });
+      window.location.assign(`/pos?draft=${draft.id}`);
+    },
+    [tr],
+  );
+
   const submitOrder = useCallback(async () => {
     if (cart.length === 0 || submitting) return;
 
@@ -450,8 +486,41 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 pb-28 lg:flex-row lg:pb-3">
+      <DraftsPanel
+        open={draftsOpen}
+        onClose={() => setDraftsOpen(false)}
+        onRecall={recallDraft}
+        deviceId={deviceId()}
+      />
       <section className="flex min-h-0 flex-1 flex-col gap-3">
+        {draftState.conflict && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-sm">
+            <span>
+              {tr("Doosre device ne yeh order badal diya.")} (v{draftState.conflict.localVersion} → v
+              {draftState.conflict.serverVersion})
+            </span>
+            <Button type="button" size="sm" variant="outline" onClick={() => void refreshDraft()}>
+              {tr("Server se refresh karein")}
+            </Button>
+          </div>
+        )}
+
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <Button type="button" size="sm" variant="outline" className="min-h-[44px]" onClick={() => setDraftsOpen(true)}>
+            <Icon name="layers" className="size-4" />
+            <span className="ms-1">{tr("Drafts")}</span>
+          </Button>
+          {draftState.draftId && (
+            <Badge variant={draftState.saving ? "secondary" : "outline"} className="whitespace-nowrap">
+              {draftState.saving ? tr("Draft save ho raha hai…") : `v${draftState.rowVersion}`}
+            </Badge>
+          )}
+          {draftState.error && (
+            <Badge variant="destructive" className="whitespace-nowrap">
+              {tr("Draft server se nahi mila — aap ka kaam yahan mehfooz hai.")}
+            </Badge>
+          )}
+
           {categories.map((category) => (
             <button
               key={category.id}

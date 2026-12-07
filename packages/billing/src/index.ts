@@ -271,3 +271,5 @@ export function assertTotalsConsistent(totals: OrderTotals): void {
     throw new BillingError(`tax breakdown does not reconcile: ${taxSum} vs ${totals.taxMinor}`);
   }
 }
+
+export * from "./v2";

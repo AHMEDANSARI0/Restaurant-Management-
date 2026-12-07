@@ -26,12 +26,21 @@
     "budget": "node scripts/check-bundle.mjs",
     "print:agent": "node scripts/print-agent.mjs",
     "autostart": "node scripts/autostart.mjs",
-    "backup:daily": "node scripts/backup-daily.mjs"
+    "backup:daily": "node scripts/backup-daily.mjs",
+    "audit:ui": "node scripts/audit-ui.mjs",
+    "audit:surfaces": "node scripts/audit-surfaces.mjs",
+    "audit": "npm run audit:ui && npm run audit:surfaces",
+    "check:service-role": "node scripts/check-service-role.mjs",
+    "cli": "node scripts/cli.mjs",
+    "test:billing": "npm test -- --run billing-v2",
+    "test:billing:100k": "node scripts/billing-100k.mjs"
   },
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
-    "prettier": "^3.6.2"
+    "prettier": "^3.6.2",
+    "fast-check": "^3.23.2",
+    "decimal.js": "^10.6.0"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

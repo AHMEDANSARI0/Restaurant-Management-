@@ -5,6 +5,7 @@ import { confirmClaim, decideClaim, loadClaimQueue } from "@/lib/claims/data";
 import { canRoleConfirm, validateRejectReason } from "@/lib/claims/claims";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
+import { originGuard } from "@/lib/http/origin";
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const actor = await getActor();
@@ -37,6 +38,9 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const actor = await getActor();
   if (!actor?.tenantId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!actor.profileId) return NextResponse.json({ error: "no_profile" }, { status: 403 });

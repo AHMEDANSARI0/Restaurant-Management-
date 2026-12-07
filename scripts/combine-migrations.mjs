@@ -80,6 +80,12 @@ export const ORDER = [
   "0048_site_cart.sql",
   // website online payment: guest claim view + admin queue source
   "0049_site_payment.sql",
+  // website order: time slot + risk-based OTP (DB-enforced)
+  "0050_site_slot_otp.sql",
+  "0051_site_cart_modifiers.sql",
+  "0052_modules.sql",
+  "0053_billing_snapshots.sql",
+  "0054_order_drafts.sql",
 ];
 
 function log(message = "") {

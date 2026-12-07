@@ -18,6 +18,15 @@ type Summary = {
   refunds: { method_code: string; method_name: string; amount_minor: number; count: number }[];
 };
 
+/**
+ * Blind count: jab tak shift khula hai, drawer ka expected figure staff ko nahi dikhna chahiye —
+ * warna count system ke mutabiq "theek" kar diya jata hai aur farq chhup jata hai.
+ * Close hone ke baad hi figure wapas aata hai.
+ */
+export function blindExpectedMinor(status: string, expectedMinor: number): number | null {
+  return status === "open" ? null : expectedMinor;
+}
+
 export async function loadShiftSummary(
   tenantId: string,
   branchId: string,
@@ -63,7 +72,7 @@ export async function loadShiftSummary(
     openedAt: summary.opened_at,
     closedAt: summary.closed_at,
     openingFloatMinor: Number(summary.opening_float_minor),
-    expectedMinor: Number(summary.expected_minor),
+    expectedMinor: blindExpectedMinor(summary.status, Number(summary.expected_minor)),
     countedMinor: summary.counted_minor === null ? null : Number(summary.counted_minor),
     varianceMinor: summary.variance_minor === null ? null : Number(summary.variance_minor),
     collectedMinor: Number(summary.collected_minor),

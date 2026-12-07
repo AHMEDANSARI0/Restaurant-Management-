@@ -6,6 +6,7 @@ import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { error as logError, info } from "@/lib/logger";
 import { buildKot, buildReceipt, toBase64 } from "@/lib/print/escpos";
 import { loadOrderDocument } from "@/lib/print/load";
+import { originGuard } from "@/lib/http/origin";
 
 /**
  * Phase 36 — browser ke baghair printer (ESC/POS).
@@ -78,6 +79,9 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const csrf = originGuard(request);
+  if (csrf) return csrf;
+
   const cookieStore = await cookies();
   const token = cookieStore.get(PIN_SESSION_COOKIE)?.value;
   const session = token ? await verifyPinSession(token) : null;

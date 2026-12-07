@@ -1,4 +1,12 @@
-import { computeOrder, type BillingLineInput, type OrderTotals, type TaxRule } from "@restaurant/billing";
+import {
+  computeOrderV2,
+  type BillingLineInput,
+  type BillingLineInput2,
+  type BillingSettings,
+  type OrderTotals,
+  type OrderTotals2,
+  type TaxRule,
+} from "@restaurant/billing";
 
 export type MenuPricingRow = {
   itemId: string;
@@ -78,19 +86,70 @@ export function buildBillingInput(cart: readonly CartLine[], context: PricingCon
   });
 }
 
-export function priceCart(cart: readonly CartLine[], context: PricingContext): OrderTotals {
-  const lines = buildBillingInput(cart, context);
-  return computeOrder({
-    lines,
-    orderDiscountMinor: context.orderDiscountMinor ?? 0,
+/** v2 engine ke settings — server route aur POS terminal dono yehi banate hain (client == server). */
+export function billingSettingsFor(context: PricingContext): BillingSettings {
+  return {
     serviceCharge:
       context.serviceChargePercentBps && context.serviceChargePercentBps > 0
-        ? {
-            percentBps: context.serviceChargePercentBps,
-            taxRate: context.serviceChargeTaxRule ?? null,
-          }
+        ? { percentBps: context.serviceChargePercentBps, taxRate: context.serviceChargeTaxRule ?? null }
         : null,
     tipMinor: context.tipMinor ?? 0,
     roundingUnitMinor: context.roundingUnitMinor ?? 1,
+  };
+}
+
+/**
+ * v2 result ka "legacy view" — purana payload/screens waise hi kaam karte rehte hain.
+ * `totalMinor` woh raqam hai jo customer deta hai (cash par rounded), kyunke POS wahi collect karta hai;
+ * v2 ka poora breakdown `priceCartV2` se milta hai.
+ */
+export function toOrderTotals(totals: OrderTotals2): OrderTotals {
+  return {
+    lines: totals.lines.map((line) => ({
+      itemId: line.itemId,
+      name: line.name,
+      unitPriceMinor: line.unitPriceMinor,
+      quantityMilli: line.quantityMilli,
+      modifiers: line.modifiers,
+      tax: line.tax,
+      grossMinor: line.grossMinor,
+      discountMinor: line.discountMinor,
+      netMinor: line.netMinor,
+      taxMinor: line.taxMinor,
+      totalMinor: line.totalMinor,
+    })),
+    subtotalMinor: totals.subtotalMinor,
+    discountMinor: totals.discountMinor,
+    serviceChargeMinor: totals.serviceChargeMinor,
+    serviceChargeTaxMinor: totals.serviceChargeTaxMinor,
+    taxMinor: totals.taxMinor + totals.feeTaxMinor,
+    tipMinor: totals.tipMinor,
+    roundingMinor: totals.roundingMinor,
+    totalMinor: totals.cashPayableMinor,
+    taxBreakdown: totals.taxBreakdown,
+  };
+}
+
+export function priceCartV2(cart: readonly CartLine[], context: PricingContext): OrderTotals2 {
+  const lines = buildBillingInput(cart, context);
+  return computeOrderV2({
+    lines,
+    orderDiscountMinor: context.orderDiscountMinor ?? 0,
+    settings: billingSettingsFor(context),
   });
+}
+
+export function priceCart(cart: readonly CartLine[], context: PricingContext): OrderTotals {
+  return toOrderTotals(priceCartV2(cart, context));
+}
+
+/** POS terminal ke liye: pehle se bane lines par hisaab (wahi engine). */
+export function priceLines(lines: readonly BillingLineInput2[], context: PricingContext): OrderTotals {
+  return toOrderTotals(
+    computeOrderV2({
+      lines,
+      orderDiscountMinor: context.orderDiscountMinor ?? 0,
+      settings: billingSettingsFor(context),
+    }),
+  );
 }
