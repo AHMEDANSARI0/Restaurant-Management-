@@ -47,6 +47,17 @@ export type SiteMenuItem = {
   allergens: string[];
   /** 48.2 — half/full (khaali ho to sirf ek price). */
   variants: SiteMenuVariant[];
+  /** 48.7 — "Extra cheese", "Teekha" waghaira. */
+  modifiers: SiteModifierGroup[];
+};
+
+export type SiteModifierGroup = {
+  id: string;
+  name: string;
+  minSelect: number;
+  maxSelect: number;
+  isRequired: boolean;
+  options: { id: string; name: string; priceDeltaMinor: number }[];
 };
 
 export type SiteMenu = {
@@ -203,6 +214,17 @@ export async function loadSiteMenu(slug: string, filter: MenuFilter = EMPTY_FILT
       tags: string[];
       allergens: string[];
       variants?: { id: string; name_en: string; name_ur: string | null; price_minor: number }[] | null;
+      modifiers?:
+        | {
+            id: string;
+            name: string;
+            name_ur: string | null;
+            min_select: number;
+            max_select: number;
+            is_required: boolean;
+            options: { id: string; name: string; name_ur: string | null; price_delta_minor: number }[] | null;
+          }[]
+        | null;
     }[];
   };
 
@@ -223,6 +245,21 @@ export async function loadSiteMenu(slug: string, filter: MenuFilter = EMPTY_FILT
       nameUr: variant.name_ur ?? null,
       priceMinor: Number(variant.price_minor ?? 0),
     })),
+    // 48.7 — guest inhein cart mein chun sakta hai
+    modifiers: (row.modifiers ?? [])
+      .map((group) => ({
+        id: group.id,
+        name: group.name,
+        minSelect: Number(group.min_select ?? 0),
+        maxSelect: Number(group.max_select ?? 1),
+        isRequired: Boolean(group.is_required),
+        options: (group.options ?? []).map((option) => ({
+          id: option.id,
+          name: option.name,
+          priceDeltaMinor: Number(option.price_delta_minor ?? 0),
+        })),
+      }))
+      .filter((group) => group.options.length > 0),
   }));
 
   return { items, count: items.length, filter };

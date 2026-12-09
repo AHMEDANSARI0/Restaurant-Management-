@@ -58,6 +58,17 @@ export default async function SiteOrderDonePage({
             ))}
           </ul>
 
+          {order.requestedFor ? (
+            <p className="text-xs text-muted-foreground">
+              {tr("Aap ne ye waqt chuna tha")}:{" "}
+              {new Date(order.requestedFor).toLocaleString("en-PK", {
+                weekday: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </p>
+          ) : null}
+
           <p className="flex justify-between border-t pt-2 font-semibold">
             <span>{tr("Total")}</span>
             <span className="tabular-nums">{formatMoney(order.totalMinor, 0)}</span>

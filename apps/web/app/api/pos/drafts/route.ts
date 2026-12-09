@@ -13,6 +13,7 @@ const createSchema = z.object({
   tableId: z.string().uuid().nullish(),
   tableLabel: z.string().max(80).nullish(),
   label: z.string().max(80).nullish(),
+  isTraining: z.boolean().optional(),
 });
 
 async function currentSession() {
@@ -66,6 +67,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       tableId: parsed.data.tableId ?? null,
       tableLabel: parsed.data.tableLabel ?? null,
       label: parsed.data.label ?? null,
+      isTraining: parsed.data.isTraining ?? false,
     });
     return NextResponse.json(draft, { status: 201 });
   } catch (cause) {

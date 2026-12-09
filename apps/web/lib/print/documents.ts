@@ -4,6 +4,8 @@ export type PrintModifier = { name: string; priceDeltaMinor: number; quantity: n
 
 export type PrintLine = {
   name: string;
+  /** Phase 60 — sale ke waqt ka Urdu naam (snapshot). Urdu receipt/KOT isi se chapte hain. */
+  nameUr?: string | null;
   quantityMilli: number;
   unitPriceMinor: number;
   totalMinor: number;

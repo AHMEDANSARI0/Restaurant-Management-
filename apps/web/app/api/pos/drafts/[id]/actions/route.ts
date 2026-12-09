@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { DraftRuleError } from "@/lib/pos/draft-state";
-import { markConverted, setDraftStatus, voidDraftLine } from "@/lib/pos/drafts";
+import { clearOrder, markConverted, sendRound, setDraftStatus, voidDraftLine } from "@/lib/pos/drafts";
 import { originGuard } from "@/lib/http/origin";
 import { writeAudit } from "@/lib/audit";
 import { error as logError } from "@/lib/logger";
@@ -19,6 +19,11 @@ const bodySchema = z.union([
   z.object({ action: z.literal("hold"), label: z.string().max(80).nullish() }),
   z.object({ action: z.literal("recall") }),
   z.object({ action: z.literal("convert"), orderId: z.string().uuid() }),
+  z.object({
+    action: z.literal("send-round"),
+    lineIds: z.array(z.string().uuid()).min(1).max(200),
+  }),
+  z.object({ action: z.literal("clear"), reason: z.string().min(3).max(200) }),
 ]);
 
 async function currentSession() {
@@ -95,6 +100,46 @@ export async function POST(request: NextRequest, context: Context): Promise<Next
         actor: session.profileId,
       });
       return NextResponse.json({ ok: true });
+    }
+
+    if (parsed.data.action === "send-round") {
+      const result = await sendRound({
+        tenantId: session.tenantId,
+        draftId: id,
+        lineIds: parsed.data.lineIds,
+        actor: session.profileId,
+      });
+
+      await writeAudit({
+        tenantId: session.tenantId,
+        actorId: session.profileId,
+        action: "pos.draft.round_sent",
+        entityType: "order_draft",
+        entityId: id,
+        after: { round: result.round, lines: parsed.data.lineIds.length },
+      });
+
+      return NextResponse.json(result);
+    }
+
+    if (parsed.data.action === "clear") {
+      const result = await clearOrder({
+        tenantId: session.tenantId,
+        draftId: id,
+        reason: parsed.data.reason,
+        actor: session.profileId,
+      });
+
+      await writeAudit({
+        tenantId: session.tenantId,
+        actorId: session.profileId,
+        action: "pos.draft.order_cleared",
+        entityType: "order_draft",
+        entityId: id,
+        after: { reason: parsed.data.reason, ...result },
+      });
+
+      return NextResponse.json(result);
     }
 
     await markConverted({

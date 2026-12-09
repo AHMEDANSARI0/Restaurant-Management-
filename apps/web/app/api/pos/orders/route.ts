@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { syncOrderRounds } from "@/lib/pos/round-sync";
 import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { priceCart, priceCartV2, toOrderTotals, type CartLine, type MenuPricingRow } from "@/lib/pos/pricing";
 import { buildOrderPayload } from "@/lib/pos/payload";
@@ -15,6 +16,12 @@ import { findActiveTable } from "@/lib/tables/data";
 import { tableLabel as labelForTable } from "@/lib/tables/board";
 import { linkAddonOrder } from "@/lib/pos/addons-data";
 import { originGuard } from "@/lib/http/origin";
+import { requireSensitive } from "@/lib/auth/permission-service";
+import { PermissionDeniedError } from "@/lib/auth/permissions";
+import { ipFromHeaders } from "@/lib/security/events";
+import { requireModule } from "@/lib/modules/guard";
+import { loadPosDeals } from "@/lib/deals/data";
+import { bestDeal } from "@/lib/deals/pricing";
 
 const cartLineSchema = z.object({
   lineId: z.string().min(1),
@@ -48,6 +55,11 @@ const orderRequestSchema = z.object({
     .discriminatedUnion("type", [
       z.object({ type: z.literal("coupon"), code: z.string().min(2).max(32) }),
       z.object({
+        // Phase 58 — deal/combos (server khud discount nikalta hai, browser ka number nahi).
+        type: z.literal("deal"),
+        dealId: z.string().uuid().optional(),
+      }),
+      z.object({
         type: z.literal("manual"),
         valueType: z.enum(["percent", "amount"]),
         value: z.number().positive().max(1_000_000_000),
@@ -58,6 +70,8 @@ const orderRequestSchema = z.object({
   tipMinor: z.number().int().min(0).optional(),
   /** Phase 43 — settled bill ke baad dusra round. */
   addonOf: z.string().uuid().optional(),
+  /** Phase 52 — training mode: order asli sale mein nahi ginta. */
+  isTraining: z.boolean().optional(),
   lines: z.array(cartLineSchema).min(1).max(100),
 });
 
@@ -88,6 +102,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (!session || !session.tenantId || !session.branchId) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+
+  // Phase 58 — POS core module (plan mein na ho to order nahi banta).
+  const blockedModule = await requireModule(session.tenantId, "pos_core");
+  if (blockedModule) return blockedModule;
 
   const limited = await rateLimit(`pos-order:${session.profileId}`, 120, 60);
   if (!limited.allowed) {
@@ -212,7 +230,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const subtotalMinor = baseTotals.subtotalMinor;
   let discountMinor = 0;
   let discountCode: string | null = null;
-  let discountKind: "coupon" | "manual" | null = null;
+  let discountKind: "coupon" | "manual" | "deal" | null = null;
   let discountReason: string | null = null;
 
   if (input.discount?.type === "coupon") {
@@ -245,9 +263,55 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     discountMinor = Number(result.discount_minor ?? 0);
     discountCode = code;
     discountKind = "coupon";
+  } else if (input.discount?.type === "deal") {
+    // Phase 58 — combo/happy hour: server khud hisaab karta hai (best deal ya
+    // jo UI ne chuni). Bachat total se zyada nahi ho sakti.
+    const deals = await loadPosDeals(tenantId);
+    const lines = cart.map((line) => ({
+      itemId: line.itemId,
+      qty: Math.max(1, Math.round(line.quantityMilli / 1000)),
+      unitPriceMinor: menu.get(line.itemId)?.basePriceMinor ?? 0,
+    }));
+
+    const dealId = input.discount.dealId;
+    const chosen = dealId ? deals.find((deal) => deal.id === dealId) ?? null : null;
+
+    const result = chosen
+      ? { dealId: chosen.id, dealName: chosen.name, discountMinor: bestDeal({ deals: [chosen], lines, now: new Date(), timeZone: settings.timezone })?.discountMinor ?? 0 }
+      : (() => {
+          const best = bestDeal({ deals, lines, now: new Date(), timeZone: settings.timezone });
+          return best
+            ? { dealId: best.dealId, dealName: best.dealName, discountMinor: best.discountMinor }
+            : null;
+        })();
+
+    if (!result || result.discountMinor <= 0) {
+      return NextResponse.json(
+        { error: "deal_rejected", reason: "no_discount" },
+        { status: 409 },
+      );
+    }
+
+    discountMinor = Math.min(result.discountMinor, subtotalMinor);
+    discountCode = null;
+    discountKind = "deal";
+    discountReason = result.dealName;
   } else if (input.discount?.type === "manual") {
-    if (!["owner", "manager"].includes(session.role)) {
-      return NextResponse.json({ error: "manager_only" }, { status: 403 });
+    // Phase 57 — manual discount permission se (order.discount), role se nahi.
+    try {
+      await requireSensitive({
+        tenantId: session.tenantId,
+        role: session.role,
+        profileId: session.profileId,
+        branchId: session.branchId,
+        action: "discount",
+        ip: ipFromHeaders(request.headers),
+      });
+    } catch (err) {
+      if (err instanceof PermissionDeniedError) {
+        return NextResponse.json({ error: "forbidden", reason: "order.discount" }, { status: 403 });
+      }
+      throw err;
     }
 
     const decision = manualDiscountMinor({
@@ -328,9 +392,33 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   });
 
   const { data, error } = await supabase.rpc("create_order_with_discount", { p_payload: payload });
+
+  if (!error && input.isTraining && data) {
+    // Training ka nishan alag update se — billing RPC ko chhedne ki zaroorat nahi.
+    const createdId = (data as { id?: string }).id;
+    if (createdId) {
+      await supabase.from("orders").update({ is_training: true }).eq("id", createdId).eq("tenant_id", tenantId);
+    }
+  }
   if (error) {
     logError("pos.order.create_failed", { error: error.message });
     return NextResponse.json({ error: "order_failed" }, { status: 500 });
+  }
+
+  // Phase 56 — draft ke rounds order par stamp karo (KDS round grouping ke liye).
+  if (data) {
+    const createdForRounds = (Array.isArray(data) ? data[0] : data) as { created_order_id?: string } | undefined;
+    if (createdForRounds?.created_order_id) {
+      try {
+        await syncOrderRounds(supabase, {
+          tenantId,
+          orderId: createdForRounds.created_order_id,
+          draftLineIds: cart.map((line) => line.lineId),
+        });
+      } catch {
+        // Rounds na bhi lagen to order apni jagah sahi hai — KDS round 1 dikhayega.
+      }
+    }
   }
 
   const row = (Array.isArray(data) ? data[0] : data) as

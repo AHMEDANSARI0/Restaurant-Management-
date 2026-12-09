@@ -7,12 +7,15 @@
  * Nitiyan (strategies):
  *   - HTML pages (navigation)  : network pehle, 4 second wait; na mile to cache,
  *                                wo bhi na ho to /offline page.
+ *   - Staff pages (/pos, /admin, /kds…) : **kabhi cache nahi**. Warna shared
+ *                                tablet par logout ke baad purane bills/customers
+ *                                cache se khul jate hain (aur numbers bhi purane).
  *   - /_next/static, icons     : cache pehle (ye files kabhi nahi badaltin).
  *   - Baqi same-origin GET     : pehle cache dikhao, peeche se update kar lo (SWR).
  *   - /api/ aur POST/PUT       : kabhi cache nahi — seedha network.
  */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL_CACHE = `resto-shell-${VERSION}`;
 const PAGE_CACHE = `resto-pages-${VERSION}`;
 const ASSET_CACHE = `resto-assets-${VERSION}`;
@@ -55,6 +58,15 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
+
+/** Login ke baad wale pages — inka HTML cache nahi hota (data leak + stale numbers). */
+const PRIVATE_PREFIXES = ["/admin", "/pos", "/kds", "/waiter", "/shift", "/rider", "/platform", "/print"];
+
+function isPrivate(url) {
+  return PRIVATE_PREFIXES.some(
+    (prefix) => url.pathname === prefix || url.pathname.startsWith(prefix + "/"),
+  );
+}
 
 function isAsset(url) {
   return (
@@ -114,6 +126,16 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname === "/sw.js") return;
 
   if (request.mode === "navigate") {
+    // Staff pages: sirf network. Net na ho to offline shell (cache se purana data nahi).
+    if (isPrivate(url)) {
+      event.respondWith(
+        fetch(request).catch(async () => {
+          const shell = await caches.open(SHELL_CACHE);
+          return (await shell.match(OFFLINE_URL)) ?? Response.error();
+        }),
+      );
+      return;
+    }
     event.respondWith(networkFirstPage(request));
     return;
   }

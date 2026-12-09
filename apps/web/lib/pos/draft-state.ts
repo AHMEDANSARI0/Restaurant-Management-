@@ -19,6 +19,9 @@ export type DraftLine = {
   status: "active" | "voided";
   voidReason?: string | null;
   voidManagerPin?: boolean;
+  /** Phase 52 — kitchen round jisme line gayi (null = ab tak nahi bheji). */
+  sentRound?: number | null;
+  sentAt?: string | null;
 };
 
 export type DraftStatus = "draft" | "held" | "converted" | "abandoned";

@@ -8,6 +8,8 @@ import { PIN_SESSION_COOKIE, verifyPinSession } from "@/lib/session";
 import { loadPosMenu } from "@/lib/pos/menu";
 import { loadPosSettings } from "@/lib/pos/settings";
 import { loadTableBoard } from "@/lib/tables/data";
+import { loadPendingConfirmations, loadServiceRequests } from "@/lib/tables/sessions-data";
+import { serviceKindLabelKey } from "@/lib/tables/sessions";
 import { tableLabel } from "@/lib/tables/board";
 import { splitTables, type WaiterTable } from "@/lib/pos/waiter";
 import { WaiterBoard } from "@/components/pos/waiter-board";
@@ -30,10 +32,12 @@ export default async function WaiterPage() {
     redirect("/pin?error=session-required");
   }
 
-  const [menu, settings, board] = await Promise.all([
-    loadPosMenu(session.tenantId),
+  const [menu, settings, board, confirmations, requests] = await Promise.all([
+    loadPosMenu(session.tenantId, session.branchId),
     loadPosSettings(session.tenantId, session.branchId),
     loadTableBoard(session.tenantId, session.branchId),
+    loadPendingConfirmations(session.tenantId, session.branchId),
+    loadServiceRequests(session.tenantId, session.branchId),
   ]);
 
   const tables: WaiterTable[] = board.tables.map((card) => ({
@@ -53,7 +57,7 @@ export default async function WaiterPage() {
   const tr = await getTr();
 
   return (
-    <main className="flex min-h-dvh flex-col">
+    <main className="surface-pos flex min-h-dvh flex-col">
       <header className="flex items-center gap-2 border-b px-3 py-2">
         <div className="min-w-0">
           <h1 className="flex items-center gap-1.5 font-heading text-base font-semibold">
@@ -90,6 +94,19 @@ export default async function WaiterPage() {
 
       <WaiterBoard
         tables={tables}
+        confirmations={confirmations.map((row) => ({
+          orderId: row.orderId,
+          orderNumber: row.orderNumber,
+          tableCode: row.tableCode,
+          totalMinor: row.totalMinor,
+          reason: "",
+        }))}
+        serviceRequests={requests.map((row) => ({
+          id: row.id,
+          tableCode: row.tableCode,
+          kind: row.kind,
+          label: tr(serviceKindLabelKey(row.kind)),
+        }))}
         menu={menu}
         tenantId={session.tenantId}
         locale={locale}

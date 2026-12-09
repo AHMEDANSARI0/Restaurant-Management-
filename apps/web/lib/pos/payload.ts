@@ -25,7 +25,7 @@ export type OrderPayloadInput = {
   customerPhone?: string | null;
   notes?: string | null;
   discountCode?: string | null;
-  discountKind?: "coupon" | "manual" | null;
+  discountKind?: "coupon" | "manual" | "deal" | null;
   discountReason?: string | null;
 };
 

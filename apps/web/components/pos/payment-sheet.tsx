@@ -21,6 +21,8 @@ import {
   sharesPaid,
 } from "@/lib/payments/split";
 import { guestShareOf, guestsWithDue, type GuestLine } from "@/lib/payments/guest-split";
+import { enqueueOfflinePayment } from "@/lib/offline/enqueue";
+import { deviceId } from "@/components/pos/use-draft-sync";
 import {
   buildAllocations,
   changeSelection,
@@ -90,6 +92,8 @@ export function PaymentSheet({
   const [amountText, setAmountText] = useState((dueMinor / 10 ** currencyExponent).toString());
   const [tenderedText, setTenderedText] = useState("");
   const [reference, setReference] = useState("");
+  /** Phase 58 — gift card: code scanner ya haath se (server par redeem hota hai). */
+  const [giftCode, setGiftCode] = useState("");
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -201,6 +205,55 @@ export function PaymentSheet({
       return;
     }
 
+    // Phase 58 — gift card: balance server par kat-ta hai, offline queue mein nahi
+    // (balance check ke baghair card khali ho sakta hai).
+    if (method === "gift_card") {
+      if (giftCode.trim().length < 8) {
+        setError(tr("Gift card code scan karein ya likhein."));
+        return;
+      }
+
+      setBusy(true);
+      try {
+        const response = await fetch("/api/pos/giftcards", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            code: giftCode.trim(),
+            orderId,
+            amountMinor: decision.amountMinor,
+            clientPaymentId: crypto.randomUUID(),
+          }),
+        });
+
+        const body = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          amountMinor?: number;
+          balanceAfterMinor?: number;
+          message?: string;
+        };
+
+        if (!response.ok || body.ok === false) {
+          setError(body.message ?? tr("The gift card could not be used."));
+          return;
+        }
+
+        const paidNow = Number(body.amountMinor ?? 0);
+        setPaidState((previous) => {
+          const next = previous + paidNow;
+          if (next >= totalMinor) onSettled(0);
+          return next;
+        });
+        setAmountText((Math.max(dueMinor - paidNow, 0) / 10 ** currencyExponent).toString());
+        setGiftCode("");
+      } catch {
+        setError(tr("Network problem — gift card check nahi hua."));
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     if (selected?.requiresProof && !proofFile && !reference) {
       setError("Upload a transfer proof or enter a reference number.");
       return;
@@ -208,9 +261,25 @@ export function PaymentSheet({
 
     setBusy(true);
 
-    try {
-      let proofPath: string | undefined;
+    // Phase 56 — network girne par yei payload queue mein jata hai
+    let proofPath: string | undefined;
+    const paymentPayload = {
+      orderId,
+      clientPaymentId: crypto.randomUUID(),
+      methodCode: method,
+      amountMinor: decision.amountMinor,
+      tenderedMinor: decision.tenderedMinor ?? undefined,
+      reference: reference || undefined,
+      allocations: itemMode
+        ? buildAllocations(openItems, selection).map((row) => ({
+            orderItemId: row.orderItemId,
+            quantityMilli: row.quantityMilli,
+            amountMinor: row.amountMinor,
+          }))
+        : undefined,
+    };
 
+    try {
       if (proofFile) {
         const form = new FormData();
         form.set("file", proofFile);
@@ -227,23 +296,7 @@ export function PaymentSheet({
       const response = await fetch("/api/pos/payments", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          orderId,
-          clientPaymentId: crypto.randomUUID(),
-          methodCode: method,
-          amountMinor: decision.amountMinor,
-          tenderedMinor: decision.tenderedMinor ?? undefined,
-          reference: reference || undefined,
-          proofPath,
-          // Phase 29 — ye payment kin lines ka tha
-          allocations: itemMode
-            ? buildAllocations(openItems, selection).map((row) => ({
-                orderItemId: row.orderItemId,
-                quantityMilli: row.quantityMilli,
-                amountMinor: row.amountMinor,
-              }))
-            : undefined,
-        }),
+        body: JSON.stringify({ ...paymentPayload, clientPaymentId: crypto.randomUUID(), proofPath }),
       });
 
       if (!response.ok) {
@@ -273,7 +326,17 @@ export function PaymentSheet({
         setTenderedText("");
       }
     } catch {
-      setError("Network error — the payment was not saved.");
+      // Phase 56 — offline: payment zaya nahi hoti, queue mein jati hai
+      try {
+        await enqueueOfflinePayment({
+          deviceId: deviceId(),
+          orderId,
+          payload: { ...paymentPayload, proofPath },
+        });
+        setError(tr("Offline — payment is saved on this till and will sync"));
+      } catch {
+        setError("Network error — the payment was not saved.");
+      }
     } finally {
       setBusy(false);
     }
@@ -295,6 +358,7 @@ export function PaymentSheet({
     reference,
     selected?.requiresProof,
     tenderedMinor,
+    tr,
   ]);
 
   return (
@@ -342,6 +406,15 @@ export function PaymentSheet({
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md border px-3 text-sm"
               >
                 Print receipt
+              </a>
+              {/* Phase 59 — A4 PDF invoice (customer ko email/WhatsApp par bhejne ke liye) */}
+              <a
+                href={`/api/invoices/${orderId}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md border px-3 text-sm"
+              >
+                {tr("PDF invoice")}
               </a>
               {/* Phase 36 — browser dialog ke baghair printer par */}
               <Button
@@ -571,6 +644,23 @@ export function PaymentSheet({
                 </button>
               ))}
             </div>
+
+            {method === "gift_card" && (
+              <div className="mt-3 space-y-1">
+                <Label htmlFor="pay-giftcode">{tr("Gift card code")}</Label>
+                <Input
+                  id="pay-giftcode"
+                  value={giftCode}
+                  onChange={(event) => setGiftCode(event.target.value.toUpperCase())}
+                  placeholder="XXXX-XXXX-XXXX-XXXX"
+                  autoComplete="off"
+                  inputMode="text"
+                />
+                <p className="text-xs text-muted-foreground">
+                  {tr("Balance server par check hota hai — card ki poori qeemat nahi katti.")}
+                </p>
+              </div>
+            )}
 
             <div className="mt-3 space-y-2">
               <Label htmlFor="pay-amount">{tr("Amount")}</Label>

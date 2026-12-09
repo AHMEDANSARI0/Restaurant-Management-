@@ -37,13 +37,13 @@ export type ModuleDefinition = {
 export const MODULES: readonly ModuleDefinition[] = [
   { code: "pos_core", name: "POS", nameUr: "کاؤنٹر", kind: "core", frozen: false, defaultEnabled: true, hint: ["/pos"] },
   { code: "kds", name: "Kitchen display", nameUr: "کچن اسکرین", kind: "core", frozen: false, defaultEnabled: true, hint: ["/kds"] },
-  { code: "printing", name: "Printing", nameUr: "پرنٹ", kind: "core", frozen: false, defaultEnabled: true, hint: null },
+  { code: "printing", name: "Printing", nameUr: "پرنٹ", kind: "core", frozen: false, defaultEnabled: true, hint: ["/admin/print"] },
   { code: "shifts", name: "Shifts", nameUr: "شفٹ", kind: "core", frozen: false, defaultEnabled: true, hint: ["/shift"] },
   { code: "tables", name: "Tables", nameUr: "میز", kind: "core", frozen: false, defaultEnabled: true, hint: ["/waiter", "/admin/tables"] },
-  { code: "reports", name: "Reports", nameUr: "رپورٹس", kind: "core", frozen: false, defaultEnabled: true, hint: ["/admin/reports"] },
+  { code: "reports", name: "Reports", nameUr: "رپورٹس", kind: "core", frozen: false, defaultEnabled: true, hint: ["/admin/reports", "/admin/alerts"] },
   { code: "admin", name: "Admin", nameUr: "ایڈمن", kind: "core", frozen: false, defaultEnabled: true, hint: ["/admin"] },
-  { code: "deals", name: "Deals", nameUr: "ڈیل", kind: "feature", frozen: false, defaultEnabled: false, hint: ["/admin/discounts"] },
-  { code: "gift_cards", name: "Gift cards", nameUr: "گفٹ کارڈ", kind: "feature", frozen: false, defaultEnabled: false, hint: null },
+  { code: "deals", name: "Deals", nameUr: "ڈیل", kind: "feature", frozen: false, defaultEnabled: false, hint: ["/admin/discounts", "/admin/deals"] },
+  { code: "gift_cards", name: "Gift cards", nameUr: "گفٹ کارڈ", kind: "feature", frozen: false, defaultEnabled: false, hint: ["/admin/gift-cards"] },
   { code: "inventory", name: "Inventory", nameUr: "اسٹاک", kind: "feature", frozen: false, defaultEnabled: false, hint: ["/admin/inventory"] },
   { code: "delivery", name: "Delivery", nameUr: "ڈیلیوری", kind: "feature", frozen: false, defaultEnabled: false, hint: ["/admin/delivery"] },
   { code: "khata", name: "Khata", nameUr: "کھاتہ", kind: "feature", frozen: false, defaultEnabled: false, hint: ["/admin/khata"] },
@@ -95,6 +95,9 @@ export function enabledModules(
 ): ModuleCode[] {
   return MODULES.filter((m) => resolveModuleState(m.code, overrides, planModules)).map((m) => m.code);
 }
+
+/** Saare module codes (nav filter specificity ke liye). */
+export const MODULE_CODES: readonly ModuleCode[] = MODULES.map((module) => module.code);
 
 export function modulesForHint(hint: string): ModuleCode[] {
   return MODULES.filter((m) => (m.hint ?? []).some((prefix) => hint === prefix || hint.startsWith(`${prefix}/`))).map(

@@ -211,6 +211,8 @@ describe("order ka body", () => {
     priceMinor: 5000,
     quantityMilli: 2000,
     isWeighed: false,
+    course: 1,
+    modifiers: [],
   };
 
   it("wahi shape jo /api/pos/orders maangta hai", () => {
@@ -225,7 +227,7 @@ describe("order ka body", () => {
     expect(body.tableId).toBe("22222222-2222-4222-8222-222222222222");
     expect(body.idempotencyKey).toBe("tenant-1:33333333-3333-4333-8333-333333333333");
     expect(body.lines).toEqual([
-      { lineId: "l1", itemId: line.itemId, quantityMilli: 2000, modifiers: [] },
+      { lineId: "l1", itemId: line.itemId, quantityMilli: 2000, modifiers: [], course: 1 },
     ]);
   });
 

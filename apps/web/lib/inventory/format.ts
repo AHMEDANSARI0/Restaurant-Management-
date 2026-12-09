@@ -23,11 +23,34 @@ export function formatQuantity(quantityMilli: number, unit: string): string {
   return `${signed}${trimmed(absolute)} ${unit === "ml" ? "ml" : "g"}`;
 }
 
-/** Recipe input ke liye: grams/ml/pcs string ko milli mein. */
+/**
+ * **Recipe** input: grams/ml/pcs → milli (250 g = 250000).
+ *
+ * Recipe hamesha chhoti miqdaar mein likhi jati hai (250 g chicken per plate), is liye
+ * yahan input ko base unit (g/ml/pcs) samjha jata hai.
+ */
 export function parseQuantityToMilli(input: string): number | null {
   const cleaned = input.trim().replace(",", ".");
   if (!/^\d+(\.\d{1,3})?$/.test(cleaned)) return null;
   return Math.round(Number(cleaned) * 1000);
+}
+
+/**
+ * **Stock** input (purchase / wastage / count): kg / L / pcs → milli.
+ *
+ * Phase 60 ka bug fix: form par "Quantity (kg / L / pcs)" likha tha magar value
+ * grams samajh kar save hoti thi — yani 2.5 kg likhne par 2.5 **g** ledger mein jata
+ * tha (1000× kam). Ab unit ke hisaab se:
+ *   - g/ml: input kg/L hai → ×1,000,000 milli
+ *   - piece: input ginti hai → ×1000 milli
+ */
+export function parseStockQuantityToMilli(input: string, unit: string): number | null {
+  const cleaned = input.trim().replace(",", ".");
+  if (!/^\d+(\.\d{1,3})?$/.test(cleaned)) return null;
+  const value = Number(cleaned);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  const scale = unit === "piece" ? 1000 : 1_000_000;
+  return Math.round(value * scale);
 }
 
 export function formatMoney(minor: number, exponent = 2): string {

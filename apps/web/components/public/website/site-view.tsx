@@ -295,17 +295,33 @@ function SectionBlock({
                     slug={slug}
                     itemId={item.id}
                     name={item.name}
+                    currency={live.order.currency}
                     unitPriceMinor={item.priceMinor}
                     variants={item.variants.map((variant) => ({
                       id: variant.id,
                       name: variant.nameEn,
                       priceMinor: variant.priceMinor,
                     }))}
+                    modifiers={item.modifiers}
                     labels={{
                       add: tr("Cart mein daalein"),
                       added: tr("Cart mein hai"),
+                      cart: tr("Cart"),
+                      empty: tr("Cart khali hai."),
+                      checkout: tr("Checkout"),
+                      remove: tr("Kam karein"),
                       variant: [tr("Size chunein")],
                       variantNames: item.variants.map((variant) => variant.nameEn),
+                      quantities: tr("Zyada karein"),
+                      choose: tr("Options chunein"),
+                      chooseTitle: tr("Is dish ke saath kya chahiye"),
+                      required: tr("Lazmi"),
+                      optional: tr("Marzi"),
+                      upTo: tr("zyada se zyada"),
+                      save: tr("Cart mein daalein"),
+                      edit: tr("Badlein"),
+                      cancel: tr("Wapas"),
+                      extra: tr("+"),
                     }}
                   />
                 ) : null}
@@ -602,7 +618,17 @@ export function SiteView({
           variant: [tr("Size chunein")],
           variantNames: [],
           quantities: tr("Zyada karein"),
+          choose: tr("Options chunein"),
+          chooseTitle: tr("Is dish ke saath kya chahiye"),
+          required: tr("Lazmi"),
+          optional: tr("Marzi"),
+          upTo: tr("zyada se zyada"),
+          save: tr("Cart mein daalein"),
+          edit: tr("Badlein"),
+          cancel: tr("Wapas"),
+          extra: tr("+"),
         }}
+        modifierGroups={Object.fromEntries(live.menu.items.map((item) => [item.id, item.modifiers]))}
       />
       <footer className="mt-auto border-t pt-4 text-xs text-muted-foreground">
         {site.tenant.name} · {tr("Menu, hours and booking")}

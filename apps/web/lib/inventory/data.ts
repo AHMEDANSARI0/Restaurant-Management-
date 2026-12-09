@@ -241,3 +241,142 @@ export async function loadRecentMovements(branchId: string, limit = 20): Promise
     };
   });
 }
+
+/* ------------------------------------------------------------------ *
+ * Phase 60 — wastage, low stock (severity ke saath), auto 86, usage
+ * ------------------------------------------------------------------ */
+
+export type WastageRow = {
+  ingredientId: string;
+  ingredientName: string;
+  unit: string;
+  day: string;
+  reasonCode: string;
+  wastageMilli: number;
+  wastageValueMinor: number;
+  entries: number;
+};
+
+/** `inventory_wastage_view` se — din/ingredient/wajah wise jama. */
+export async function loadWastage(branchId: string, from: string, to: string): Promise<WastageRow[]> {
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from("inventory_wastage_view")
+    .select("ingredient_id, ingredient_name, unit, day, reason_code, wastage_milli, wastage_value_minor, entries")
+    .eq("branch_id", branchId)
+    .gte("day", from)
+    .lte("day", to)
+    .order("day", { ascending: false });
+
+  if (error || !data) return [];
+
+  return (data as Array<Record<string, unknown>>).map((row) => ({
+    ingredientId: String(row.ingredient_id),
+    ingredientName: String(row.ingredient_name ?? "—"),
+    unit: String(row.unit ?? "g"),
+    day: String(row.day).slice(0, 10),
+    reasonCode: String(row.reason_code ?? "other"),
+    wastageMilli: Number(row.wastage_milli ?? 0),
+    wastageValueMinor: Number(row.wastage_value_minor ?? 0),
+    entries: Number(row.entries ?? 0),
+  }));
+}
+
+export type Auto86Row = {
+  menuItemId: string;
+  name: string;
+  nameUr: string | null;
+  auto86At: string | null;
+};
+
+/** Stock khatam hone par khud 86 hue items (Phase 60 view). */
+export async function loadAuto86(tenantId: string, branchId: string): Promise<Auto86Row[]> {
+  const admin = createAdminClient();
+  // View branch-agnostic hai (menu item tenant ka hota hai); branch ka stock
+  // pehle hi `inventory_refresh_86(branch)` se item ko 86 karta hai.
+  const { data, error } = await admin
+    .from("inventory_auto86_view")
+    .select("menu_item_id, name, name_ur, auto_86_at")
+    .eq("tenant_id", tenantId)
+    .order("auto_86_at", { ascending: false })
+    .limit(50);
+
+  if (error || !data) return [];
+  void branchId;
+
+  return (data as Array<Record<string, unknown>>).map((row) => ({
+    menuItemId: String(row.menu_item_id),
+    name: String(row.name),
+    nameUr: (row.name_ur as string | null) ?? null,
+    auto86At: (row.auto_86_at as string | null) ?? null,
+  }));
+}
+
+/** Pichle N din ki roz ki khapat (low stock ke "kitne din chalega" ke liye). */
+export async function loadDailyUsage(branchId: string, days = 14): Promise<Map<string, number>> {
+  const admin = createAdminClient();
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const { data, error } = await admin
+    .from("stock_movements")
+    .select("ingredient_id, kind, quantity_delta_milli, created_at")
+    .eq("branch_id", branchId)
+    .in("kind", ["consumption", "reversal"])
+    .gte("created_at", since)
+    .limit(20_000);
+
+  if (error || !data) return new Map();
+
+  const { dailyUsageFrom } = await import("@/lib/inventory/low-stock");
+  return dailyUsageFrom(
+    (data as Array<Record<string, unknown>>).map((row) => ({
+      ingredientId: String(row.ingredient_id),
+      kind: String(row.kind),
+      quantityDeltaMilli: Number(row.quantity_delta_milli ?? 0),
+      createdAt: String(row.created_at),
+    })),
+    { now: new Date().toISOString(), days },
+  );
+}
+
+/** Low stock list — severity + din ke saath (screen, alert aur CSV). */
+export async function loadLowStock(branchId: string) {
+  const [stock, usage] = await Promise.all([loadStock(branchId), loadDailyUsage(branchId)]);
+  const { buildLowStockList } = await import("@/lib/inventory/low-stock");
+
+  return buildLowStockList(
+    stock.map((row) => ({
+      ingredientId: row.ingredientId,
+      name: row.name,
+      nameUr: row.nameUr,
+      unit: row.unit,
+      stockMilli: row.stockMilli,
+      reorderLevelMilli: row.reorderLevelMilli,
+      costPer1000Minor: row.costPer1000Minor,
+      dailyUsageMilli: usage.get(row.ingredientId) ?? null,
+    })),
+  );
+}
+
+/** Branch ki low stock list ko notification outbox mein daalna (dedupe ke saath). */
+export async function notifyLowStockNow(tenantId: string, branchId: string, branchName?: string) {
+  const { notifyLowStock } = await import("@/lib/notifications/events");
+  const rows = await loadLowStock(branchId);
+  if (rows.length === 0) return { queued: 0, items: 0 };
+
+  const { lowStockLine } = await import("@/lib/inventory/low-stock");
+  const { formatQuantity } = await import("@/lib/inventory/format");
+  const result = await notifyLowStock({
+    tenantId,
+    branchId,
+    branchName,
+    createdBy: null,
+    day: new Date().toISOString().slice(0, 10),
+    items: rows.slice(0, 15).map((row) => ({
+      name: row.name,
+      stockLabel: lowStockLine(row),
+      reorderLabel: formatQuantity(row.reorderLevelMilli, row.unit),
+    })),
+  });
+
+  return { queued: result.queued, items: rows.length };
+}

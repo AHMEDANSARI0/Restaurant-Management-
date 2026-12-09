@@ -1,13 +1,13 @@
 # Dead-UI report (generated)
 
-Generated: 2026-12-07 · files scanned: 128
+Generated: 2026-12-09 · files scanned: 160
 
 ## Counts
 
 | Metric | Value |
 |---|---|
-| Interactive elements | 402 |
-| Wired (onClick / href / form action / submit) | 402 |
+| Interactive elements | 477 |
+| Wired (onClick / href / form action / submit) | 477 |
 | Dead controls | 0 |
 | Fake-behaviour markers | 0 |
 

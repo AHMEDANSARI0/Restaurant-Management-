@@ -1,4 +1,5 @@
-export type PaymentMethodCode = "cash" | "card" | "cod" | "wallet_transfer";
+/** Phase 58 — `gift_card` bhi ek method hai (redeem server par hota hai). */
+export type PaymentMethodCode = "cash" | "card" | "cod" | "wallet_transfer" | "gift_card";
 
 export type TenderInput = {
   method: PaymentMethodCode;

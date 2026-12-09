@@ -8,6 +8,9 @@ import { resolveAdminScope } from "@/lib/reports/access";
 import { getActor } from "@/lib/auth/actor";
 import { canUseAdmin, homeForRole } from "@/lib/auth/roles";
 import { buildAdminNav } from "@/lib/nav/admin-nav";
+import { isNavItemVisible } from "@/lib/modules/nav-filter";
+import { loadTenantModules } from "@/lib/modules/access";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { logoutAction } from "../../(auth)/actions";
 
 /**
@@ -30,6 +33,16 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const locale = cookieStore.get("locale")?.value ?? "en";
   const scope = await resolveAdminScope();
 
+  // Phase 58 — jo module tenant ke paas nahi, us ka link sidebar mein bhi nahi.
+  // (API par bhi gate hai — `requireModule` — ye sirf "dead UI" na dikhne ke liye.)
+  let navVisible: ((href: string) => boolean) | undefined;
+  if (scope) {
+    const admin = createAdminClient();
+    const { data: tenant } = await admin.from("tenants").select("plan_id").eq("id", scope.tenantId).maybeSingle();
+    const modules = await loadTenantModules(scope.tenantId, (tenant?.plan_id as string | null) ?? null);
+    navVisible = (href: string) => isNavItemVisible(href, modules.has);
+  }
+
   return (
     <AppShell
       title="Restaurant SaaS"
@@ -39,7 +52,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       branchLabel={tr("Branch")}
       inactiveBranchLabel={tr("inactive")}
       menuLabel={tr("Open menu")}
-      nav={buildAdminNav(tr)}
+      nav={buildAdminNav(tr, navVisible)}
       actions={
         <form action={logoutAction}>
           <button

@@ -24,7 +24,7 @@ export default async function PosPage() {
   }
 
   const [menu, settings, paymentMethods, board] = await Promise.all([
-    loadPosMenu(session.tenantId),
+    loadPosMenu(session.tenantId, session.branchId),
     loadPosSettings(session.tenantId, session.branchId),
     loadPaymentMethods(session.tenantId),
     // Phase 22: dine-in tables (kaunsi khali, kis par kitna baqi)
@@ -50,7 +50,7 @@ export default async function PosPage() {
   const tr = await getTr();
 
   return (
-    <main className="flex h-screen flex-col">
+    <main className="surface-pos flex h-screen flex-col">
       <header className="flex items-center gap-2 border-b px-3 py-2">
         <div className="min-w-0">
           <h1 className="flex items-center gap-2 font-heading text-base font-semibold">

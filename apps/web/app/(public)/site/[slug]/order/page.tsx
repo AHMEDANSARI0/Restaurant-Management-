@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTr } from "@/lib/i18n/server";
-import { loadAreaQuotes, loadSiteOrderContext } from "@/lib/website/cart-server";
+import { loadAreaQuotes, loadOtpThreshold, loadSiteOrderContext, loadSiteSlots } from "@/lib/website/cart-server";
 import { SiteCheckout } from "@/components/public/website/site-checkout";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,14 @@ const ERRORS: Record<string, string> = {
   rate: "Isi number se thori der mein kai order aa gaye — 10 minute baad koshish karein.",
   quantity: "Quantity 1 se 99 ke darmiyan rakhein.",
   type: "Order ka qism sahi nahi.",
+  otp: "Is raqam par code lazmi hai — code bhej kar likhein.",
+  otp_wrong: "Code ghalat hai — dobara dekhein.",
+  otp_expired: "Code ki muddat khatam — naya code bhejein.",
+  otp_used: "Ye code pehle istemaal ho chuka hai — naya bhejein.",
+  otp_phone: "Code kisi aur number par gaya tha — wohi number likhein.",
+  otp_attempts: "Bohat dafa ghalat code — thori dair baad koshish karein.",
+  slot_past: "Jo waqt chuna tha woh guzar gaya — naya waqt chunein.",
+  slot_far: "Itna aage order nahi le sakte — qareeb ka waqt chunein.",
   not_found: "Ye restaurant ab available nahi.",
 };
 
@@ -43,7 +51,11 @@ export default async function SiteCheckoutPage({
   const { error } = await searchParams;
   const tr = await getTr();
   const context = await loadSiteOrderContext(slug);
-  const quotes = context.delivers ? await loadAreaQuotes(slug, context.areas) : [];
+  const [quotes, slotData, otpThresholdMinor] = await Promise.all([
+    context.delivers ? loadAreaQuotes(slug, context.areas) : Promise.resolve([]),
+    context.canOrder ? loadSiteSlots(slug, 1) : Promise.resolve({ slots: [], busy: false }),
+    loadOtpThreshold(slug),
+  ]);
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-4 px-4 py-6">
@@ -64,6 +76,8 @@ export default async function SiteCheckoutPage({
         slug={slug}
         currency={context.currency}
         quotes={quotes}
+        slots={slotData.slots}
+        otpThresholdMinor={otpThresholdMinor}
         canOrder={context.canOrder}
         busy={context.busy}
         busyNote={context.busyNote}
@@ -90,6 +104,18 @@ export default async function SiteCheckoutPage({
           cashNotice: tr("Payment rider/counter par hogi — online paisa nahi liya jata."),
           remove: tr("Kam karein"),
           plus: tr("Zyada karein"),
+          when: tr("Kab chahiye"),
+          asap: tr("Jitni jaldi ho jaye"),
+          otpTitle: tr("Is raqam par code lazmi hai"),
+          otpWhy: tr("Barhi raqam par hum code bhejte hain — ghalat number se order na ho."),
+          otpSend: tr("Code bhejein"),
+          otpSending: tr("Bhej rahe hain…"),
+          otpSent: tr("Code bhej diya — phone dekhein."),
+          otpCode: tr("Code"),
+          otpDegraded: tr("Code ka raasta abhi kaam nahi kar raha — order restaurant ki manzoori par jayega, code ke baghair."),
+          otpNeeded: tr("Is raqam par code ki zaroorat nahi — seedha order karein."),
+          otpFailed: tr("Code nahi gaya — phone number check karein."),
+          phoneFirst: tr("Pehle phone number likhein."),
         }}
       />
     </main>

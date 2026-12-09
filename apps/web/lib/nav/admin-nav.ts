@@ -33,6 +33,10 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/delivery", label: "Delivery", hint: "Rider ko order, pata aur halat", icon: "truck" },
       { href: "/admin/reservations", label: "Reservations", hint: "Pehle se aane wale aur khare mehman", icon: "calendar" },
       { href: "/admin/reports", label: "Reports", hint: "Sale, orders aur din ka hisaab", icon: "bar-chart" },
+      { href: "/admin/reports/live", label: "Live board", hint: "Abhi ka haal — sale, open orders, tip", icon: "activity" },
+      { href: "/admin/reports/library", label: "Report library", hint: "11 reports, har ek CSV ke saath", icon: "file-text" },
+      { href: "/admin/reports/xz", label: "X / Z report", hint: "Din ke beech ka X, band hone par Z", icon: "printer" },
+      { href: "/admin/reports/tips", label: "Tip pool", hint: "Kis staff ne kitni tip li, pool ka hisaab", icon: "hand-coins" },
       { href: "/admin/day-close", label: "Din band karein", hint: "Cash gin kar din ka hisaab band", icon: "moon" },
     ],
   },
@@ -40,8 +44,10 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     title: "Menu aur stock",
     items: [
       { href: "/admin/menu", label: "Menu", hint: "Items, price aur 86 (khatam) control", icon: "utensils" },
+      { href: "/admin/menu/branch-prices", label: "Branch prices", hint: "Har branch ka apna rate", icon: "price-tags" },
       { href: "/admin/inventory", label: "Stock", hint: "Maal kitna hai, kya kharidna hai", icon: "box" },
       { href: "/admin/inventory/recipes", label: "Recipes", hint: "Ek plate mein kitna maal lagta hai", icon: "book" },
+      { href: "/admin/inventory/wastage", label: "Wastage", hint: "Kya zaya hua, kitne ka, kis wajah se", icon: "trash" },
     ],
   },
   {
@@ -63,6 +69,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/expenses", label: "Kharcha", hint: "Kiraya, bijli, tankha wagaira", icon: "receipt" },
       { href: "/admin/payables", label: "Payables", hint: "Supplier ko kitna dena hai, kab tak", icon: "wallet" },
       { href: "/admin/accounting", label: "Hisab band", hint: "Mahina band karein aur cash book dekhein", icon: "ban" },
+      { href: "/admin/ledger", label: "Daybook", hint: "Har sale, kharcha aur refund — debit aur credit barabar", icon: "scale" },
       { href: "/admin/payment-claims", label: "Payment claims", hint: "Customer ne pay kiya — confirm karein", icon: "check" },
       { href: "/admin/credit-notes", label: "Credit notes", hint: "Supplier ka bill kam karein", icon: "file-minus" },
       { href: "/admin/recurring-expenses", label: "Recurring kharche", hint: "Kiraya, bijli, salary — har mahine khud", icon: "repeat" },
@@ -70,6 +77,8 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/fiscal-invoices", label: "Fiscal invoices", hint: "Gapless invoice number + FBR stub", icon: "file-check" },
       { href: "/admin/refunds", label: "Refunds", hint: "Paise wapas kiye gaye orders", icon: "rotate-ccw" },
       { href: "/admin/discounts", label: "Discounts", hint: "Coupon aur chhoot ke code", icon: "tag" },
+      { href: "/admin/deals", label: "Deals", hint: "Combo aur happy hour ka rate", icon: "layers" },
+      { href: "/admin/gift-cards", label: "Gift cards", hint: "Card issue karein, balance dekhein", icon: "gift-card" },
     ],
   },
   {
@@ -80,11 +89,14 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/reports/team", label: "Waiter performance", hint: "Kis ne kitne order liye, kitni tip", icon: "check-circle" },
       { href: "/admin/reports/tax", label: "Tax summary", hint: "GST return ke liye rate wise tax", icon: "banknote" },
       { href: "/admin/notifications", label: "Notifications", hint: "WhatsApp/SMS par khabar", icon: "bell" },
+      { href: "/admin/print", label: "Printers", hint: "Counter, kitchen aur bar ke printer", icon: "printer-stack" },
+      { href: "/admin/alerts", label: "Alerts", hint: "Void, refund aur cash ki shak wali baatein", icon: "alert-triangle" },
       { href: "/admin/qr", label: "QR menu", hint: "Customer apne phone se order kare", icon: "qr" },
       { href: "/admin/summary", label: "Daily summary", hint: "Roz ka summary ka text", icon: "clipboard" },
       { href: "/admin/import", label: "Import", hint: "Excel/CSV se data laayein", icon: "upload" },
       { href: "/admin/export", label: "Export", hint: "Data bahar nikaalein (backup)", icon: "download" },
       { href: "/admin/settings", label: "Settings", hint: "Receipt, tax aur app setting", icon: "sliders" },
+      { href: "/admin/settings/security", label: "Security", hint: "Session lock, 2FA and who tried what", icon: "shield" },
       { href: "/admin/theme", label: "Theme", hint: "Rang aur look badlein", icon: "palette" },
       { href: "/admin/billing", label: "Mera plan", hint: "Plan, limits aur upgrade", icon: "credit-card" },
       { href: "/admin/onboarding", label: "Shuruat", hint: "Naye tenant ke 6 qadam", icon: "rocket" },
@@ -99,9 +111,26 @@ export const ADMIN_NAV: AdminNavGroup[] = [
 export type NavItemView = { href: string; label: string; hint?: string; icon?: IconName };
 export type NavGroupView = { title: string; defaultOpen: boolean; items: NavItemView[] };
 
-/** Translation lagakar shell ke liye tayyar nav. */
-export function buildAdminNav(tr: (source: string) => string): NavGroupView[] {
-  return ADMIN_NAV.map((group) => ({
+/**
+ * Translation lagakar shell ke liye tayyar nav.
+ *
+ * Phase 58 — entitlements se nav.
+ *
+ * `isVisible` optional hai: admin layout tenant ke modules deta hai aur jo module
+ * off ho us ka link nahi dikhta. Default (undefined) = sab dikhein, is liye purane
+ * callers aur tests waisay hi chalte hain.
+ */
+export function buildAdminNav(
+  tr: (source: string) => string,
+  isVisible?: (href: string) => boolean,
+): NavGroupView[] {
+  const groups = isVisible
+    ? ADMIN_NAV.map((group) => ({ ...group, items: group.items.filter((item) => isVisible(item.href)) })).filter(
+        (group) => group.items.length > 0,
+      )
+    : ADMIN_NAV;
+
+  return groups.map((group) => ({
     title: tr(group.title),
     defaultOpen: Boolean(group.defaultOpen),
     items: group.items.map((item) => ({

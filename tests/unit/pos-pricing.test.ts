@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { priceCart, buildBillingInput, PricingError, type MenuPricingRow } from "../../apps/web/lib/pos/pricing";
 import { businessDateFor } from "../../apps/web/lib/pos/settings";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const menu = new Map<string, MenuPricingRow>([
@@ -137,10 +137,12 @@ describe("business day resolution", () => {
 
 describe("pos menu view contract", () => {
   it("exposes every column the POS loader selects", () => {
-    const sql = readFileSync(
-      join(process.cwd(), "../../supabase/migrations/0003_menu_tax.sql"),
-      "utf8",
-    );
+    // Phase 30: naye columns baad ki migrations mein bhi aa sakte hain (0021 = default_course)
+    const migrationsDir = join(process.cwd(), "../../supabase/migrations");
+    const sql = readdirSync(migrationsDir)
+      .filter((file) => file.endsWith(".sql"))
+      .map((file) => readFileSync(join(migrationsDir, file), "utf8"))
+      .join("\n");
     const loader = readFileSync(join(process.cwd(), "lib/pos/menu.ts"), "utf8");
 
     const selected = loader

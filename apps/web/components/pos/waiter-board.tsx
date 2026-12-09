@@ -492,8 +492,8 @@ export function WaiterBoard({
 
   const toneStyles: Record<string, string> = {
     free: "border-border bg-card hover:bg-muted",
-    running: "border-amber-500/40 bg-amber-500/5",
-    due: "border-emerald-600/40 bg-emerald-600/5",
+    running: "border-border bg-muted/60",
+    due: "border-border bg-muted/60",
   };
 
   const toneLabel = (tone: string) =>
@@ -519,8 +519,8 @@ export function WaiterBoard({
               tone === "free"
                 ? "bg-muted text-muted-foreground"
                 : tone === "due"
-                  ? "bg-emerald-600/15 text-emerald-700 dark:text-emerald-400"
-                  : "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                  ? "bg-foreground/10 text-foreground"
+                  : "bg-muted text-foreground"
             }`}
           >
             {toneLabel(tone)}
@@ -534,7 +534,7 @@ export function WaiterBoard({
           <span className="mt-1 block text-sm font-medium">{money(table.dueMinor)}</span>
         )}
         {pendingCount(table.id) > 0 && (
-          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300">
+          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-foreground/10 px-2 py-0.5 text-[11px] font-medium text-foreground">
             <Icon name="wallet" className="size-3" />
             {pendingCount(table.id)} {tr("payment claim")}
           </span>
@@ -546,7 +546,7 @@ export function WaiterBoard({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {queueBadge(queue) && (
-        <div className="mx-3 mt-2 flex items-center justify-between gap-2 rounded-md bg-amber-500/10 p-2 text-xs">
+        <div className="mx-3 mt-2 flex items-center justify-between gap-2 rounded-md bg-muted p-2 text-xs">
           <span>
             {queueBadge(queue)?.kind === "failed"
               ? `${queue.failed} ${tr("orders failed — try again")}`
@@ -567,7 +567,7 @@ export function WaiterBoard({
         <p
           role="status"
           className={`mx-3 mt-2 rounded-md p-2 text-sm ${
-            flash.kind === "ok" ? "bg-emerald-600/10 text-emerald-700 dark:text-emerald-400" : "bg-destructive/10 text-destructive"
+            flash.kind === "ok" ? "bg-muted text-foreground" : "bg-destructive/10 text-destructive"
           }`}
         >
           {flash.text}
@@ -575,8 +575,8 @@ export function WaiterBoard({
       )}
 
       {confirmations.length > 0 && (
-        <section className="mx-3 mt-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-2">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-amber-700">
+        <section className="mx-3 mt-2 rounded-md border border-border bg-muted p-2">
+          <h2 className="text-xs font-medium uppercase tracking-wide text-foreground">
             {tr("Confirm before kitchen")}
           </h2>
           <ul className="mt-1 space-y-1">
@@ -748,8 +748,8 @@ export function WaiterBoard({
             </header>
 
             {claims.filter((row) => row.status === "pending").length > 0 && (
-              <section className="border-b border-amber-500/40 bg-amber-500/10 px-3 py-2">
-                <h3 className="flex items-center justify-between text-xs font-medium uppercase tracking-wide text-amber-800 dark:text-amber-300">
+              <section className="border-b border-border bg-muted px-3 py-2">
+                <h3 className="flex items-center justify-between text-xs font-medium uppercase tracking-wide text-foreground">
                   <span>{tr("Payment claims")}</span>
                   <button
                     type="button"
@@ -774,11 +774,11 @@ export function WaiterBoard({
                             <p className="truncate text-[11px] text-muted-foreground">
                               {tr(methodLabelKey(row.methodCode))} · {row.reference}
                             </p>
-                            <p className="text-[11px] text-amber-700 dark:text-amber-400">
+                            <p className="text-[11px] text-foreground">
                               {waitingLabel(row.waitingMinutes)} {tr("pehle")}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-medium text-amber-800 dark:text-amber-300">
+                          <span className="shrink-0 rounded-full bg-foreground/10 px-2 py-0.5 text-[10px] font-medium text-foreground">
                             {tr("Pending")}
                           </span>
                         </div>

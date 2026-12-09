@@ -26,6 +26,20 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M6.5 14.5h3" />
     </>
   ),
+  // Phase 57 — security (shield) aur lock screen (lock)
+  shield: (
+    <>
+      <path d="M12 3.2 19 6v5.6c0 4.3-2.9 7.4-7 9.2-4.1-1.8-7-4.9-7-9.2V6z" />
+      <path d="m9.2 12.2 2 2 3.6-3.9" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4.5" y="10.5" width="15" height="9.5" rx="1.8" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+      <path d="M12 14.4v2.2" />
+    </>
+  ),
   database: (
     <>
       <ellipse cx="12" cy="6.2" rx="7.5" ry="2.9" />
@@ -88,6 +102,44 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M21 8.2v7.6a1 1 0 0 1-.5.9l-8 4.4a1 1 0 0 1-1 0l-8-4.4a1 1 0 0 1-.5-.9V8.2a1 1 0 0 1 .5-.9l8-4.4a1 1 0 0 1 1 0l8 4.4a1 1 0 0 1 .5.9z" />
       <path d="M3.3 7.6 12 12.1l8.7-4.5" />
       <path d="M12 12.1V21" />
+    </>
+  ),
+  // Phase 55 — reports (activity = live board, file-text = report library, printer = X/Z,
+  // hand-coins = tip pool)
+  activity: (
+    <>
+      <path d="M3 12h3.2l2.3-6.2 4 12.4 2.4-6.2H21" />
+    </>
+  ),
+  "file-text": (
+    <>
+      <path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z" />
+      <path d="M14 3.5V8h4.5" />
+      <path d="M9 12h6M9 15.5h6" />
+    </>
+  ),
+  printer: (
+    <>
+      <path d="M7 8V4h10v4" />
+      <path d="M5 8h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2z" />
+      <path d="M7 16h10" />
+    </>
+  ),
+  "hand-coins": (
+    <>
+      <path d="M3 12.5h3.5l3 3h5.5l3-3H21" />
+      <path d="M3 12.5V19h18v-6.5" />
+      <circle cx="9" cy="6.5" r="2.5" />
+      <path d="M15 9h4M15 6.5h4M15 4h4" />
+    </>
+  ),
+  scale: (
+    <>
+      <path d="M12 4v16" />
+      <path d="M7 20h10" />
+      <path d="M5 8h14" />
+      <path d="M5 8 2.5 14h5z" />
+      <path d="M19 8l-2.5 6h5z" />
     </>
   ),
   notebook: (
@@ -244,6 +296,38 @@ const PATHS: Record<string, ReactNode> = {
       <circle cx="15.6" cy="9.4" r="1.1" />
     </>
   ),
+  // Phase 58 — printers (printer-stack), deals/combos (layers), gift cards (gift-card),
+  // branch pricing (price-tags). Alerts ke liye pehle se maujood `alert-triangle`.
+  "printer-stack": (
+    <>
+      <path d="M7 3.5h10v4H7z" />
+      <path d="M4.5 7.5h15a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H18v-4H6v4H4.5A1.5 1.5 0 0 1 3 15V9a1.5 1.5 0 0 1 1.5-1.5z" />
+      <path d="M6 12.5h12V20H6z" />
+      <path d="M8.5 15.5h7M8.5 17.5h4" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3.5 8.5 4.2L12 11.9 3.5 7.7z" />
+      <path d="m3.5 12.2 8.5 4.2 8.5-4.2" />
+      <path d="m3.5 16.6 8.5 4.2 8.5-4.2" />
+    </>
+  ),
+  "gift-card": (
+    <>
+      <path d="M3 8.5h18v4.2H3z" />
+      <path d="M4.5 12.7h15V20h-15z" />
+      <path d="M12 8.5V20" />
+      <path d="M12 8.5C10.4 5 7.2 4.4 6.4 6s1.8 2.5 5.6 2.5c3.8 0 6.4-.9 5.6-2.5s-4-1-5.6 2.5z" />
+    </>
+  ),
+  "price-tags": (
+    <>
+      <path d="M11.3 3.2H20v8.7l-8.4 8.4a1.6 1.6 0 0 1-2.3 0l-6.4-6.4a1.6 1.6 0 0 1 0-2.3z" />
+      <path d="M16.2 7.8h.01" />
+      <path d="m8.6 11.2 4.2 4.2" />
+    </>
+  ),
   "alert-triangle": (
     <>
       <path d="M10.3 4 2.7 17.1a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z" />
@@ -366,6 +450,15 @@ const PATHS: Record<string, ReactNode> = {
     </>
   ),
   check: <path d="M20 6.6 9.6 17 4 11.4" />,
+  // Phase 60 — wastage (kachra)
+  trash: (
+    <>
+      <path d="M3 6h18" />
+      <path d="M8 6V4h8v2" />
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+      <path d="M10 11v6M14 11v6" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof PATHS;

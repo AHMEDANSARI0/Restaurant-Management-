@@ -2,7 +2,15 @@ import { redirect } from "next/navigation";
 import { getTr } from "@/lib/i18n/server";
 import { PageIntro } from "@/components/page-intro";
 import { resolveAdminScope } from "@/lib/reports/access";
-import { loadRecentMovements, loadStock, loadSuggestions, loadSuppliers } from "@/lib/inventory/data";
+import {
+  loadAuto86,
+  loadLowStock,
+  loadRecentMovements,
+  loadStock,
+  loadSuggestions,
+  loadSuppliers,
+} from "@/lib/inventory/data";
+import { summarizeLowStock } from "@/lib/inventory/low-stock";
 import {
   MOVEMENT_KINDS,
   formatMoney,
@@ -18,7 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { finalizeCountAction, recordMovementAction } from "./actions";
+import { finalizeCountAction, recordMovementAction, refreshAuto86Action } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +35,8 @@ const MESSAGES: Record<string, string> = {
   wastage: "Wastage record ho gaya.",
   adjustment: "Adjustment save ho gaya.",
   count: "Stock count finalize ho gaya — farq ledger mein likh diya.",
+  auto86: "Auto 86 finished — some items were turned off.",
+  "auto86-none": "Auto 86 finished — nothing needed changing.",
 };
 
 const ERRORS: Record<string, string> = {
@@ -50,15 +60,17 @@ export default async function InventoryPage({
   const scope = await resolveAdminScope();
   if (!scope) redirect("/login?next=/admin/inventory");
 
-  const [stock, suppliers, suggestions, movements] = await Promise.all([
+  const [stock, suppliers, suggestions, movements, lowStock, auto86] = await Promise.all([
     loadStock(scope.branchId),
     loadSuppliers(scope.tenantId),
     loadSuggestions(scope.branchId),
     loadRecentMovements(scope.branchId, 12),
+    loadLowStock(scope.branchId),
+    loadAuto86(scope.tenantId, scope.branchId),
   ]);
+  const lowSummary = summarizeLowStock(lowStock);
 
   const totalValue = stock.reduce((sum, row) => sum + row.stockValueMinor, 0);
-  const lowCount = stock.filter((row) => row.isLow).length;
   const outCount = stock.filter((row) => row.stockMilli <= 0).length;
 
   return (
@@ -72,8 +84,17 @@ export default async function InventoryPage({
           <a href="/admin/inventory/recipes" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Recipes
           </a>
+          <a href="/admin/inventory/wastage" className={buttonVariants({ variant: "outline", size: "sm" })}>
+            Wastage
+          </a>
           <a href="/admin/inventory/reports" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Reports
+          </a>
+          <a
+            href={`/api/admin/inventory/export?report=stock`}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            CSV
           </a>
         </div>
       </div>
@@ -101,7 +122,10 @@ export default async function InventoryPage({
             <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Kam stock")}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold tabular-nums">{lowCount}</p>
+            <p className="text-2xl font-semibold tabular-nums">{lowSummary.total}</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("Khatam")}: {lowSummary.out} · {tr("Critical")}: {lowSummary.critical} · {tr("Kam")}: {lowSummary.low}
+            </p>
           </CardContent>
         </Card>
         <Card>
@@ -110,6 +134,77 @@ export default async function InventoryPage({
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-semibold tabular-nums">{outCount}</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>{tr("Kam stock — kitne din chalega")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {lowStock.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{tr("Sab stock reorder level se ooper hai.")}</p>
+            ) : (
+              <ul className="divide-y text-sm">
+                {lowStock.slice(0, 12).map((row) => (
+                  <li key={row.ingredientId} className="flex items-center justify-between gap-2 py-2">
+                    <span className="min-w-0">
+                      <Badge variant={row.severity === "out" ? "destructive" : "outline"}>{tr(
+                        row.severity === "out" ? "Khatam" : row.severity === "critical" ? "Critical" : "Kam",
+                      )}</Badge>{" "}
+                      <span className="truncate">{row.name}</span>
+                      <span className="text-muted-foreground">
+                        {" "}
+                        · {formatQuantity(row.stockMilli, row.unit)}
+                        {row.daysOfCover === null ? "" : ` · ${row.daysOfCover} ${tr("din")}`}
+                      </span>
+                    </span>
+                    <span className="shrink-0 tabular-nums text-muted-foreground">
+                      +{formatQuantity(row.suggestedQtyMilli, row.unit)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{tr("Auto 86 (stock khatam)")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {auto86.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                {tr("Koi item stock khatam hone par band nahi hua.")}
+              </p>
+            ) : (
+              <>
+                <ul className="divide-y text-sm">
+                  {auto86.slice(0, 8).map((row) => (
+                    <li key={row.menuItemId} className="flex items-center justify-between gap-2 py-2">
+                      <span className="min-w-0 truncate">
+                        {row.name}
+                        {row.nameUr ? <span className="text-muted-foreground"> · {row.nameUr}</span> : null}
+                      </span>
+                      <span className="shrink-0 text-xs text-muted-foreground">
+                        {row.auto86At ? new Date(row.auto86At).toISOString().slice(0, 16).replace("T", " ") : "—"}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {tr("Stock wapas aane par item khud on ho jata hai.")}
+                </p>
+              </>
+            )}
+            <form action={refreshAuto86Action} className="mt-3">
+              <Button type="submit" variant="outline" className="min-h-[40px]">
+                {tr("Abhi check karein")}
+              </Button>
+            </form>
           </CardContent>
         </Card>
       </div>

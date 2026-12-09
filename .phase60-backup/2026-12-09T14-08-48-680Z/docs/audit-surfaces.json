@@ -1,0 +1,3952 @@
+{
+  "summary": {
+    "NO-TEST-EVIDENCE": 38,
+    "READ-ONLY": 47,
+    "SERVER-PROVEN": 9
+  },
+  "pages": [
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\accounting\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "lockPeriodAction",
+        "unlockPeriodAction",
+        "BASE"
+      ],
+      "actionImports": [
+        "lockPeriodAction",
+        "unlockPeriodAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [
+        "/api/admin/accounting/ledger"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/reports/format",
+        "@/lib/inventory/format",
+        "@/lib/accounting/data",
+        "@/lib/accounting/ledger"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 42,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\alerts\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/modules/guard",
+        "@/lib/analytics/data",
+        "@/lib/pos/settings"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 15,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\audit\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/audit/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 15,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\billing\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "requestUpgradeAction"
+      ],
+      "actionImports": [
+        "requestUpgradeAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/billing/plan",
+        "@/lib/billing/invoices"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 23,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\branches\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "switchBranchAction",
+        "createBranchAction",
+        "updateBranchAction",
+        "assignMembersAction"
+      ],
+      "actionImports": [
+        "assignMembersAction",
+        "createBranchAction",
+        "switchBranchAction",
+        "updateBranchAction"
+      ],
+      "ownActions": 4,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/expenses/format",
+        "@/lib/branches/data",
+        "@/lib/branches/scope"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 40,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\campaigns\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "createCampaignAction",
+        "runCampaignAction",
+        "cancelCampaignAction"
+      ],
+      "actionImports": [
+        "cancelCampaignAction",
+        "createCampaignAction",
+        "runCampaignAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/campaigns/data",
+        "@/lib/campaigns/segments",
+        "@/lib/campaigns/message",
+        "@/lib/notifications/phone",
+        "@/lib/notifications/providers"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…",
+        "list…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 57,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\credit-notes\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveCreditNoteAction",
+        "voidCreditNoteAction"
+      ],
+      "actionImports": [
+        "saveCreditNoteAction",
+        "voidCreditNoteAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/payables/data",
+        "@/lib/payables/payables",
+        "@/lib/payables/credit-notes",
+        "@/lib/accounting/credits-data"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 27,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\customers\\[id]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveCustomerAction",
+        "pointsAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/crm/data",
+        "@/lib/crm/format",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 16,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\customers\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/crm/data",
+        "@/lib/auth/actor",
+        "@/lib/auth/security-settings",
+        "@/lib/security/mask",
+        "@/lib/crm/format",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 8,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\data\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "requestOffboardAction"
+      ],
+      "actionImports": [
+        "requestOffboardAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [
+        "/api/admin/export/bundle"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/platform/offboarding",
+        "@/lib/billing/plan"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 15,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\day-close\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "tenants",
+        "branches",
+        "day_closes"
+      ],
+      "rpc": [
+        "day_close_report"
+      ],
+      "formActions": [
+        "closeBusinessDayAction"
+      ],
+      "actionImports": [
+        "closeBusinessDayAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/supabase/admin",
+        "@/lib/i18n/server",
+        "@/lib/payments/tender"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\billing_invoices.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\demo_sites.sql",
+        "tests\\security\\khata.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\modules.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\reports_depth.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-invoices.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\branches.test.ts",
+        "tests\\unit\\demo-sites.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\website-marketing.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 8,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\deals\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "menu_items"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/auth/actor",
+        "@/lib/modules/guard",
+        "@/lib/deals/data",
+        "@/lib/supabase/admin"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\group_cart.sql",
+        "tests\\security\\imports.sql",
+        "tests\\security\\inventory.sql",
+        "tests\\security\\kds.sql",
+        "tests\\security\\kds_live.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\table_qr_w3.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\menu-depth.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\website-admin-w4.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 7,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\delivery\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "assignRiderAction",
+        "setRunStatusAction"
+      ],
+      "actionImports": [
+        "assignRiderAction",
+        "setRunStatusAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/delivery/data",
+        "@/lib/delivery/runs",
+        "@/lib/whatsapp/messages"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…",
+        "list…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 27,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\delivery\\zones\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "removeZoneAction",
+        "saveZoneAction"
+      ],
+      "actionImports": [
+        "removeZoneAction",
+        "saveZoneAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/delivery/zones-data",
+        "@/lib/delivery/zones"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 51,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\discounts\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "discounts"
+      ],
+      "rpc": [
+        "discount_usage"
+      ],
+      "formActions": [
+        "toggleDiscountAction",
+        "createDiscountAction"
+      ],
+      "actionImports": [
+        "createDiscountAction",
+        "toggleDiscountAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/reports/access"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\crm.sql",
+        "tests\\security\\discounts.sql",
+        "tests\\unit\\billing.test.ts",
+        "tests\\unit\\discounts.test.ts",
+        "tests\\unit\\ledger.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 10,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\expenses\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "createExpenseAction",
+        "voidExpenseAction"
+      ],
+      "actionImports": [
+        "createExpenseAction",
+        "voidExpenseAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [
+        "/api/admin/export"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/expenses/constants",
+        "@/lib/expenses/format",
+        "@/lib/expenses/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 29,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\export\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/admin/export"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/reports/access"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 5,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\fiscal-invoices\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveFiscalConfigAction",
+        "issueInvoiceAction",
+        "markSubmittedAction"
+      ],
+      "actionImports": [
+        "issueInvoiceAction",
+        "markSubmittedAction",
+        "saveFiscalConfigAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/accounting/extra-data",
+        "@/lib/accounting/fiscal"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 29,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\gift-cards\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/auth/actor",
+        "@/lib/modules/guard",
+        "@/lib/giftcards/data"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 7,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\import\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "import_batches",
+        "import_rows"
+      ],
+      "rpc": [],
+      "formActions": [
+        "commitImportAction",
+        "rollbackImportAction"
+      ],
+      "actionImports": [
+        "commitImportAction",
+        "previewImportAction",
+        "rollbackImportAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [
+        "/api/admin/import/errors"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/reports/access",
+        "@/lib/import/entities"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\imports.sql"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 7,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\inbox\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "handleInboxAction"
+      ],
+      "actionImports": [
+        "handleInboxAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/website/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 9,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\inventory\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "recordMovementAction",
+        "finalizeCountAction"
+      ],
+      "actionImports": [
+        "finalizeCountAction",
+        "recordMovementAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/data",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 14,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\inventory\\recipes\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/data",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 6,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\inventory\\reports\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/data",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 6,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\khata\\[customerId]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "payAction",
+        "chargeAction",
+        "setLimitAction",
+        "writeoffAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/crm/khata",
+        "@/lib/billing/plan"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 32,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\khata\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 4,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/crm/khata",
+        "@/lib/billing/plan"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 16,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\ledger\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/ledger/data",
+        "@/lib/inventory/format",
+        "@/lib/expenses/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 20,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\loyalty\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveLoyaltyConfigAction"
+      ],
+      "actionImports": [
+        "saveLoyaltyConfigAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/crm/data",
+        "@/lib/crm/format",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 9,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\menu\\[itemId]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "removePhotoAction",
+        "savePhotoAction",
+        "removeVariantAction",
+        "saveVariantAction",
+        "saveChannelAction",
+        "saveTagsAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/billing/plan",
+        "@/lib/menu/detail",
+        "@/lib/menu/detail-actions"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 49,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\menu\\branch-prices\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "menu_items",
+        "branch_item_prices"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/auth/actor",
+        "@/lib/supabase/admin"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\group_cart.sql",
+        "tests\\security\\imports.sql",
+        "tests\\security\\inventory.sql",
+        "tests\\security\\kds.sql",
+        "tests\\security\\kds_live.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\table_qr_w3.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\menu-depth.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\website-admin-w4.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 4,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\menu\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "tenants"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 7,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/supabase/admin",
+        "@/lib/i18n/server",
+        "@/lib/menu/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [
+        "tests\\security\\billing_invoices.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\demo_sites.sql",
+        "tests\\security\\khata.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\modules.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-invoices.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\demo-sites.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\website-marketing.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 6,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\notifications\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveSettingsAction",
+        "sendTestAction",
+        "dispatchNowAction",
+        "retryAction"
+      ],
+      "actionImports": [
+        "dispatchNowAction",
+        "retryAction",
+        "saveSettingsAction",
+        "sendTestAction"
+      ],
+      "ownActions": 5,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/notifications/settings",
+        "@/lib/notifications/queue",
+        "@/lib/notifications/providers",
+        "@/lib/notifications/phone"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 55,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\onboarding\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "dismissOnboardingAction"
+      ],
+      "actionImports": [
+        "dismissOnboardingAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/platform/health"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 18,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\ordering\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveOrderingAction"
+      ],
+      "actionImports": [
+        "saveOrderingAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/website/ordering",
+        "@/lib/tenant"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 17,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/dashboard/data",
+        "@/lib/backup/status",
+        "@/lib/dashboard/format",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 43,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\payables\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveBillAction",
+        "payBillAction",
+        "voidBillAction"
+      ],
+      "actionImports": [
+        "payBillAction",
+        "saveBillAction",
+        "voidBillAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/expenses/format",
+        "@/lib/payables/data",
+        "@/lib/payables/payables"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 56,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\payment-claims\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "confirmClaimAction",
+        "rejectClaimAction",
+        "reconcileClaimAction"
+      ],
+      "actionImports": [
+        "confirmClaimAction",
+        "reconcileClaimAction",
+        "rejectClaimAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/auth/actor",
+        "@/lib/inventory/format",
+        "@/lib/claims/data",
+        "@/lib/claims/claims"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 35,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\petty-cash\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "savePettyBoxAction",
+        "spendPettyAction",
+        "topupPettyAction"
+      ],
+      "actionImports": [
+        "savePettyBoxAction",
+        "spendPettyAction",
+        "topupPettyAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/accounting/extra-data",
+        "@/lib/accounting/petty-cash"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 33,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\pnl\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/admin/export"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/expenses/constants",
+        "@/lib/expenses/format",
+        "@/lib/expenses/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 37,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\print\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/auth/actor",
+        "@/lib/modules/guard"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 5,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\qr\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "branches",
+        "orders"
+      ],
+      "rpc": [],
+      "formActions": [
+        "toggleOrderingAction",
+        "saveWelcomeAction",
+        "rotateTokenAction"
+      ],
+      "actionImports": [
+        "rotateTokenAction",
+        "saveWelcomeAction",
+        "toggleOrderingAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/reports/access",
+        "@/lib/qr/data"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\e2e\\drafts.spec.ts",
+        "tests\\e2e\\pos-day.spec.ts",
+        "tests\\security\\addon_orders.sql",
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\billing_v2.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\crm.sql",
+        "tests\\security\\delivery.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\discounts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\imports.sql",
+        "tests\\security\\inventory.sql",
+        "tests\\security\\kds.sql",
+        "tests\\security\\kds_live.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\petty_fiscal.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\pos_completion.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\reports_depth.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\table_qr_w3.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\accounting.test.ts",
+        "tests\\unit\\addons.test.ts",
+        "tests\\unit\\advanced-58.test.ts",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\branches.test.ts",
+        "tests\\unit\\courses.test.ts",
+        "tests\\unit\\crm-format.test.ts",
+        "tests\\unit\\dashboard.test.ts",
+        "tests\\unit\\group-cart.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\import-csv.test.ts",
+        "tests\\unit\\install-health.test.ts",
+        "tests\\unit\\item-split.test.ts",
+        "tests\\unit\\kds-live.test.ts",
+        "tests\\unit\\ledger-backfill.test.ts",
+        "tests\\unit\\offline-queue.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\order-status.test.ts",
+        "tests\\unit\\ordering-w2.test.ts",
+        "tests\\unit\\origin.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\pnl.test.ts",
+        "tests\\unit\\pos-pricing.test.ts",
+        "tests\\unit\\public-cart.test.ts",
+        "tests\\unit\\pwa.test.ts",
+        "tests\\unit\\reports-depth.test.ts",
+        "tests\\unit\\reports-team-tax.test.ts",
+        "tests\\unit\\reports.test.ts",
+        "tests\\unit\\send-rules.test.ts",
+        "tests\\unit\\sessions.test.ts",
+        "tests\\unit\\shell-roles.test.ts",
+        "tests\\unit\\split-bill.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tables.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\waiter.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 27,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\qr\\print\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\recurring-expenses\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "runRecurringAction",
+        "saveRecurringAction",
+        "toggleRecurringAction"
+      ],
+      "actionImports": [
+        "runRecurringAction",
+        "saveRecurringAction",
+        "toggleRecurringAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/inventory/format",
+        "@/lib/accounting/credits-data",
+        "@/lib/expenses/recurring"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 37,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\refunds\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "orders",
+        "refunds",
+        "payment_methods"
+      ],
+      "rpc": [
+        "order_paid_minor",
+        "order_refunded_minor"
+      ],
+      "formActions": [
+        "recordRefundAction",
+        "voidRefundAction"
+      ],
+      "actionImports": [
+        "recordRefundAction",
+        "voidRefundAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/reports/access"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\e2e\\drafts.spec.ts",
+        "tests\\e2e\\pos-day.spec.ts",
+        "tests\\security\\addon_orders.sql",
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\billing_v2.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\crm.sql",
+        "tests\\security\\delivery.sql",
+        "tests\\security\\discounts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\imports.sql",
+        "tests\\security\\inventory.sql",
+        "tests\\security\\kds.sql",
+        "tests\\security\\kds_live.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\petty_fiscal.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\pos_completion.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\reports_depth.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\table_qr_w3.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\accounting.test.ts",
+        "tests\\unit\\addons.test.ts",
+        "tests\\unit\\advanced-58.test.ts",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\courses.test.ts",
+        "tests\\unit\\crm-format.test.ts",
+        "tests\\unit\\dashboard.test.ts",
+        "tests\\unit\\group-cart.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\import-csv.test.ts",
+        "tests\\unit\\install-health.test.ts",
+        "tests\\unit\\item-split.test.ts",
+        "tests\\unit\\kds-live.test.ts",
+        "tests\\unit\\ledger-backfill.test.ts",
+        "tests\\unit\\offline-queue.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\order-status.test.ts",
+        "tests\\unit\\ordering-w2.test.ts",
+        "tests\\unit\\origin.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\pnl.test.ts",
+        "tests\\unit\\pos-pricing.test.ts",
+        "tests\\unit\\public-cart.test.ts",
+        "tests\\unit\\pwa.test.ts",
+        "tests\\unit\\reports-depth.test.ts",
+        "tests\\unit\\reports-team-tax.test.ts",
+        "tests\\unit\\reports.test.ts",
+        "tests\\unit\\send-rules.test.ts",
+        "tests\\unit\\sessions.test.ts",
+        "tests\\unit\\shell-roles.test.ts",
+        "tests\\unit\\split-bill.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tables.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\waiter.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 12,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\library\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/reports/export"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/reports/format",
+        "@/lib/reports/data",
+        "@/lib/reports/kinds",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 18,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\live\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/reports/format",
+        "@/lib/reports/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [
+        "sales_report"
+      ],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/admin/reports/export"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/reports/access",
+        "@/lib/reports/format"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\refunds.sql"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 11,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\tax\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "orders"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/expenses/format",
+        "@/lib/inventory/format",
+        "@/lib/supabase/admin",
+        "@/lib/reports/tax"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\e2e\\drafts.spec.ts",
+        "tests\\e2e\\pos-day.spec.ts",
+        "tests\\security\\addon_orders.sql",
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\billing_v2.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\crm.sql",
+        "tests\\security\\delivery.sql",
+        "tests\\security\\discounts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\imports.sql",
+        "tests\\security\\inventory.sql",
+        "tests\\security\\kds.sql",
+        "tests\\security\\kds_live.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\petty_fiscal.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\pos_completion.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\reports_depth.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\table_qr_w3.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\accounting.test.ts",
+        "tests\\unit\\addons.test.ts",
+        "tests\\unit\\advanced-58.test.ts",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\courses.test.ts",
+        "tests\\unit\\crm-format.test.ts",
+        "tests\\unit\\dashboard.test.ts",
+        "tests\\unit\\group-cart.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\import-csv.test.ts",
+        "tests\\unit\\install-health.test.ts",
+        "tests\\unit\\item-split.test.ts",
+        "tests\\unit\\kds-live.test.ts",
+        "tests\\unit\\ledger-backfill.test.ts",
+        "tests\\unit\\offline-queue.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\order-status.test.ts",
+        "tests\\unit\\ordering-w2.test.ts",
+        "tests\\unit\\origin.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\pnl.test.ts",
+        "tests\\unit\\pos-pricing.test.ts",
+        "tests\\unit\\public-cart.test.ts",
+        "tests\\unit\\pwa.test.ts",
+        "tests\\unit\\reports-depth.test.ts",
+        "tests\\unit\\reports-team-tax.test.ts",
+        "tests\\unit\\reports.test.ts",
+        "tests\\unit\\send-rules.test.ts",
+        "tests\\unit\\sessions.test.ts",
+        "tests\\unit\\shell-roles.test.ts",
+        "tests\\unit\\split-bill.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tables.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\waiter.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 14,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\team\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "orders",
+        "profiles"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/expenses/format",
+        "@/lib/inventory/format",
+        "@/lib/supabase/admin",
+        "@/lib/reports/team"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\e2e\\drafts.spec.ts",
+        "tests\\e2e\\pos-day.spec.ts",
+        "tests\\security\\addon_orders.sql",
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\billing_v2.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\crm.sql",
+        "tests\\security\\delivery.sql",
+        "tests\\security\\discounts.sql",
+        "tests\\security\\drafts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\imports.sql",
+        "tests\\security\\inventory.sql",
+        "tests\\security\\kds.sql",
+        "tests\\security\\kds_live.sql",
+        "tests\\security\\notifications.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\petty_fiscal.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\pos_completion.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\reports_depth.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\security57.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\table_qr_w3.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\accounting.test.ts",
+        "tests\\unit\\addons.test.ts",
+        "tests\\unit\\advanced-58.test.ts",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\courses.test.ts",
+        "tests\\unit\\crm-format.test.ts",
+        "tests\\unit\\dashboard.test.ts",
+        "tests\\unit\\group-cart.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\import-csv.test.ts",
+        "tests\\unit\\install-health.test.ts",
+        "tests\\unit\\item-split.test.ts",
+        "tests\\unit\\kds-live.test.ts",
+        "tests\\unit\\ledger-backfill.test.ts",
+        "tests\\unit\\offline-queue.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\order-status.test.ts",
+        "tests\\unit\\ordering-w2.test.ts",
+        "tests\\unit\\origin.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\pnl.test.ts",
+        "tests\\unit\\pos-pricing.test.ts",
+        "tests\\unit\\public-cart.test.ts",
+        "tests\\unit\\pwa.test.ts",
+        "tests\\unit\\reports-depth.test.ts",
+        "tests\\unit\\reports-team-tax.test.ts",
+        "tests\\unit\\reports.test.ts",
+        "tests\\unit\\send-rules.test.ts",
+        "tests\\unit\\sessions.test.ts",
+        "tests\\unit\\shell-roles.test.ts",
+        "tests\\unit\\split-bill.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tables.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\waiter.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 18,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\tips\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/reports/format",
+        "@/lib/reports/data",
+        "@/lib/reports/tip-pool",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 17,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reports\\xz\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/reports/xz"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/reports/format",
+        "@/lib/reports/data",
+        "@/lib/reports/xz",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 31,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reservations\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "reservationStatusAction",
+        "waitlistStatusAction",
+        "addWaitlistAction",
+        "createReservationAction"
+      ],
+      "actionImports": [
+        "addWaitlistAction",
+        "createReservationAction",
+        "reservationStatusAction",
+        "waitlistStatusAction"
+      ],
+      "ownActions": 4,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/tables/data",
+        "@/lib/tables/reservations-data",
+        "@/lib/tables/reservations"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 37,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\reviews\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "moderateReviewAction"
+      ],
+      "actionImports": [
+        "moderateReviewAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/website/data"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 12,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\settings\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "tenants",
+        "settings_versions"
+      ],
+      "rpc": [],
+      "formActions": [
+        "saveDraftAction",
+        "publishAction",
+        "rollbackAction"
+      ],
+      "actionImports": [
+        "saveDraftAction",
+        "publishAction",
+        "rollbackAction"
+      ],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/supabase/admin",
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\billing_invoices.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\demo_sites.sql",
+        "tests\\security\\khata.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\modules.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-invoices.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\demo-sites.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\website-marketing.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\settings\\security\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "security_events",
+        "profile_mfa",
+        "profiles"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/auth/actor",
+        "@/lib/supabase/admin",
+        "@/lib/auth/security-settings",
+        "@/lib/auth/permissions",
+        "@/lib/auth/permission-service",
+        "@/lib/security/event-kinds",
+        "@/lib/security/mask",
+        "@/lib/security/lockout"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\drafts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\notifications.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\rls_audit.sql",
+        "tests\\security\\security57.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tenant-health.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 13,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\staff\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "tenants",
+        "profiles",
+        "branches"
+      ],
+      "rpc": [],
+      "formActions": [
+        "createStaffAction"
+      ],
+      "actionImports": [
+        "createStaffAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/supabase/admin",
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\billing_invoices.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\demo_sites.sql",
+        "tests\\security\\drafts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\khata.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\modules.sql",
+        "tests\\security\\notifications.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\security57.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-invoices.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\branches.test.ts",
+        "tests\\unit\\demo-sites.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\website-marketing.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\summary\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/crm/data",
+        "@/lib/crm/format",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 8,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\support\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "openTicketAction",
+        "replyTicketAction"
+      ],
+      "actionImports": [
+        "openTicketAction",
+        "replyTicketAction"
+      ],
+      "ownActions": 2,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/platform/support"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 16,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\tables\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "resolveServiceRequestAction",
+        "closeSessionAction",
+        "openSessionAction",
+        "updateTableAction",
+        "assignWaiterAction",
+        "moveTableOrdersAction",
+        "rotateTableTokenAction",
+        "setTableActiveAction",
+        "createTableAction"
+      ],
+      "actionImports": [
+        "assignWaiterAction",
+        "closeSessionAction",
+        "createTableAction",
+        "openSessionAction",
+        "resolveServiceRequestAction",
+        "moveTableOrdersAction",
+        "rotateTableTokenAction",
+        "setTableActiveAction",
+        "updateTableAction"
+      ],
+      "ownActions": 9,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/tables/data",
+        "@/lib/tables/board",
+        "@/lib/tables/service",
+        "@/lib/tables/sessions-data",
+        "@/lib/tables/sessions",
+        "@/lib/inventory/format",
+        "@/lib/pos/settings"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 53,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\tables\\qr\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/tables/data",
+        "@/lib/tables/board"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 7,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\theme\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "tenants",
+        "themes"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/supabase/admin",
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [
+        "tests\\security\\billing_invoices.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\demo_sites.sql",
+        "tests\\security\\khata.sql",
+        "tests\\security\\menu_depth.sql",
+        "tests\\security\\modules.sql",
+        "tests\\security\\ordering_w2.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\platform_ops.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_foundation.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-invoices.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\demo-sites.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\ops-automation.test.ts",
+        "tests\\unit\\platform-ops.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts",
+        "tests\\unit\\theme-tokens.test.ts",
+        "tests\\unit\\website-foundation.test.ts",
+        "tests\\unit\\website-marketing.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(admin)\\admin\\website\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "publishPageAction",
+        "rollbackPageAction",
+        "resetDemoSiteAction",
+        "saveBrandingAction",
+        "savePageAction",
+        "deletePageAction",
+        "moveSectionAction",
+        "toggleSectionAction",
+        "removeSectionAction",
+        "updateSectionAction",
+        "addSectionAction"
+      ],
+      "actionImports": [
+        "addSectionAction",
+        "deletePageAction",
+        "moveSectionAction",
+        "publishPageAction",
+        "removeSectionAction",
+        "resetDemoSiteAction",
+        "rollbackPageAction",
+        "saveBrandingAction",
+        "savePageAction",
+        "toggleSectionAction",
+        "updateSectionAction"
+      ],
+      "ownActions": 11,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/reports/access",
+        "@/lib/tenant",
+        "@/lib/website/data",
+        "@/lib/website/sections"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 66,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(auth)\\login\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "loginAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/auth-errors"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 6,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(auth)\\pin\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "profiles",
+        "branch_members",
+        "branches"
+      ],
+      "rpc": [],
+      "formActions": [
+        "pinLoginAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/supabase/admin",
+        "@/lib/tenant",
+        "@/lib/auth-errors"
+      ],
+      "loaderCalls": [
+        "get…",
+        "list…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\delivery_zones.sql",
+        "tests\\security\\drafts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\notifications.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\plans_limits.sql",
+        "tests\\security\\public_ordering.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\security57.sql",
+        "tests\\security\\site_cart.sql",
+        "tests\\security\\site_cart_modifiers.sql",
+        "tests\\security\\site_payment.sql",
+        "tests\\security\\site_slot_otp.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\security\\website_marketing.sql",
+        "tests\\unit\\backup-verify-59.test.ts",
+        "tests\\unit\\billing-plans.test.ts",
+        "tests\\unit\\branches.test.ts",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tenant-health.test.ts",
+        "tests\\unit\\tenant-offboarding.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 8,
+      "verdict": "SERVER-PROVEN"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\announcements\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "saveAnnouncementAction"
+      ],
+      "actionImports": [
+        "saveAnnouncementAction"
+      ],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/platform/support"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 22,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\billing\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "logDunningAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/billing/invoices",
+        "@/lib/billing/plan"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 23,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\health\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/platform/health"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 13,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "setTenantStatusAction"
+      ],
+      "actionImports": [
+        "setTenantStatusAction"
+      ],
+      "ownActions": 9,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/platform/data",
+        "@/lib/billing/plan"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 30,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\plans\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/billing/plan"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 12,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\tenants\\[id]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "setPlanAction",
+        "generateInvoiceAction",
+        "payInvoiceAction",
+        "creditNoteAction",
+        "offboardTenantAction",
+        "setTenantStatusAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/platform/data",
+        "@/lib/billing/plan",
+        "@/lib/billing/invoices",
+        "@/lib/platform/offboarding"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 46,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(platform)\\platform\\tickets\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [
+        "replyTicketAction",
+        "setTicketStatusAction"
+      ],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/platform/support"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 12,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\display\\[token]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/pos/display"
+      ],
+      "loaderCalls": [],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\kds\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/auth/logout"
+      ],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/kds/data",
+        "@/lib/pos/settings",
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 3,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\lock\\page.tsx",
+      "clientComponent": false,
+      "tables": [
+        "profiles"
+      ],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/supabase/admin",
+        "@/lib/auth/security-settings"
+      ],
+      "loaderCalls": [
+        "load…"
+      ],
+      "tests": [
+        "tests\\security\\advanced58.sql",
+        "tests\\security\\branches.sql",
+        "tests\\security\\campaigns.sql",
+        "tests\\security\\drafts.sql",
+        "tests\\security\\expenses.sql",
+        "tests\\security\\notifications.sql",
+        "tests\\security\\orders.sql",
+        "tests\\security\\payments.sql",
+        "tests\\security\\payment_claims.sql",
+        "tests\\security\\refunds.sql",
+        "tests\\security\\rls.sql",
+        "tests\\security\\rls.test.ts",
+        "tests\\security\\security57.sql",
+        "tests\\security\\tenant_offboarding.sql",
+        "tests\\security\\tenant_onboarding.sql",
+        "tests\\security\\website_admin_w4.sql",
+        "tests\\unit\\hardening.test.ts",
+        "tests\\unit\\table-service.test.ts",
+        "tests\\unit\\tenant-health.test.ts"
+      ],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\pos\\history\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/pos/settings",
+        "@/lib/pos/history",
+        "@/lib/pos/send-rules",
+        "@/lib/pos/draft-state",
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 37,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\pos\\offline\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\pos\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/auth/logout"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/session",
+        "@/lib/pos/menu",
+        "@/lib/pos/settings",
+        "@/lib/payments/methods",
+        "@/lib/tables/data",
+        "@/lib/tables/board"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 13,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\print\\invoice\\[orderId]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/invoices/$"
+      ],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/auth/actor",
+        "@/lib/reports/access",
+        "@/lib/print/load",
+        "@/lib/print/pdf-layout",
+        "@/lib/print/invoice-number"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\print\\kot\\[orderId]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/print/load",
+        "@/lib/print/documents"
+      ],
+      "loaderCalls": [
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\print\\receipt\\[orderId]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/print/load",
+        "@/lib/print/documents"
+      ],
+      "loaderCalls": [
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\rider\\[token]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/delivery/data",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "load…",
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\shift\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/session",
+        "@/lib/pos/settings",
+        "@/lib/payments/shift"
+      ],
+      "loaderCalls": [],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(pos)\\waiter\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [
+        "/api/auth/logout"
+      ],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/session",
+        "@/lib/pos/menu",
+        "@/lib/pos/settings",
+        "@/lib/tables/data",
+        "@/lib/tables/sessions-data",
+        "@/lib/tables/sessions",
+        "@/lib/tables/board",
+        "@/lib/pos/waiter"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 9,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\m\\[token]\\order\\[orderToken]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/public/menu",
+        "@/lib/claims/data",
+        "@/lib/website/guest-actions"
+      ],
+      "loaderCalls": [],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\m\\[token]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/public/menu",
+        "@/lib/tables/data",
+        "@/lib/tables/sessions-data",
+        "@/lib/tables/sessions",
+        "@/lib/tables/board",
+        "@/lib/website/ordering"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 10,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\r\\[token]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/tables/reservations-data",
+        "@/lib/tables/reservations"
+      ],
+      "loaderCalls": [
+        "load…",
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 5,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\site\\[slug]\\[page]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/website/data",
+        "@/lib/website/marketing",
+        "@/lib/website/seo"
+      ],
+      "loaderCalls": [
+        "load…",
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\site\\[slug]\\order\\[token]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/website/cart-server",
+        "@/lib/inventory/format",
+        "@/lib/website/payment"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 11,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\site\\[slug]\\order\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 1,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/website/cart-server"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 37,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(public)\\site\\[slug]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 3,
+      "hasUseServer": true,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/website/data",
+        "@/lib/website/marketing",
+        "@/lib/website/seo"
+      ],
+      "loaderCalls": [
+        "load…",
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 0,
+      "verdict": "NO-TEST-EVIDENCE"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(table)\\t\\[token]\\order\\[orderToken]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/public/menu",
+        "@/lib/claims/data",
+        "@/lib/qr/data",
+        "@/lib/website/guest-actions"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 3,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\(table)\\t\\[token]\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server",
+        "@/lib/public/menu",
+        "@/lib/website/data",
+        "@/lib/qr/data",
+        "@/lib/inventory/format"
+      ],
+      "loaderCalls": [
+        "get…",
+        "load…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 15,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/offline\\",
+      "file": "apps\\web\\app\\offline\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [
+        "@/lib/i18n/server"
+      ],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 3,
+      "verdict": "READ-ONLY"
+    },
+    {
+      "route": "/",
+      "file": "apps\\web\\app\\page.tsx",
+      "clientComponent": false,
+      "tables": [],
+      "rpc": [],
+      "formActions": [],
+      "actionImports": [],
+      "ownActions": 0,
+      "hasUseServer": null,
+      "apiCalls": [],
+      "libImports": [],
+      "loaderCalls": [
+        "get…"
+      ],
+      "tests": [],
+      "setsInterval": false,
+      "realtime": false,
+      "usesTr": 2,
+      "verdict": "READ-ONLY"
+    }
+  ],
+  "apiMethods": [
+    {
+      "path": "/api/admin\\accounting\\ledger\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\accounting\\ledger\\route.ts"
+    },
+    {
+      "path": "/api/admin\\branch-prices\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\branch-prices\\route.ts"
+    },
+    {
+      "path": "/api/admin\\deals\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\deals\\route.ts"
+    },
+    {
+      "path": "/api/admin\\export\\bundle\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\export\\bundle\\route.ts"
+    },
+    {
+      "path": "/api/admin\\export\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\export\\route.ts"
+    },
+    {
+      "path": "/api/admin\\giftcards\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\giftcards\\route.ts"
+    },
+    {
+      "path": "/api/admin\\import\\errors\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\import\\errors\\route.ts"
+    },
+    {
+      "path": "/api/admin\\import\\parse\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\import\\parse\\route.ts"
+    },
+    {
+      "path": "/api/admin\\import\\template\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\import\\template\\route.ts"
+    },
+    {
+      "path": "/api/admin\\print\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\print\\route.ts"
+    },
+    {
+      "path": "/api/admin\\reports\\export\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\admin\\reports\\export\\route.ts"
+    },
+    {
+      "path": "/api/auth\\logout\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\auth\\logout\\route.ts"
+    },
+    {
+      "path": "/api/auth\\touch\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\auth\\touch\\route.ts"
+    },
+    {
+      "path": "/api/auth\\unlock\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\auth\\unlock\\route.ts"
+    },
+    {
+      "path": "/api/campaigns\\dispatch\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\campaigns\\dispatch\\route.ts"
+    },
+    {
+      "path": "/api/health\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\health\\route.ts"
+    },
+    {
+      "path": "/api/invoices\\[orderId]\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\invoices\\[orderId]\\route.ts"
+    },
+    {
+      "path": "/api/kds\\courses\\fire\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\courses\\fire\\route.ts"
+    },
+    {
+      "path": "/api/kds\\health\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\health\\route.ts"
+    },
+    {
+      "path": "/api/kds\\orders\\[id]\\priority\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\orders\\[id]\\priority\\route.ts"
+    },
+    {
+      "path": "/api/kds\\orders\\[id]\\stage\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\orders\\[id]\\stage\\route.ts"
+    },
+    {
+      "path": "/api/kds\\orders\\[id]\\status\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\orders\\[id]\\status\\route.ts"
+    },
+    {
+      "path": "/api/kds\\stream\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\stream\\route.ts"
+    },
+    {
+      "path": "/api/kds\\tickets\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\kds\\tickets\\route.ts"
+    },
+    {
+      "path": "/api/ledger\\daybook\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\ledger\\daybook\\route.ts"
+    },
+    {
+      "path": "/api/ledger\\post\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\ledger\\post\\route.ts"
+    },
+    {
+      "path": "/api/menu\\photo\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\menu\\photo\\route.ts"
+    },
+    {
+      "path": "/api/notifications\\dispatch\\route.ts",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\notifications\\dispatch\\route.ts"
+    },
+    {
+      "path": "/api/pos\\claims\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\claims\\route.ts"
+    },
+    {
+      "path": "/api/pos\\deals\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\deals\\route.ts"
+    },
+    {
+      "path": "/api/pos\\discounts\\validate\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\discounts\\validate\\route.ts"
+    },
+    {
+      "path": "/api/pos\\display\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\display\\route.ts"
+    },
+    {
+      "path": "/api/pos\\display\\[token]\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\display\\[token]\\route.ts"
+    },
+    {
+      "path": "/api/pos\\drafts\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\drafts\\route.ts"
+    },
+    {
+      "path": "/api/pos\\drafts\\[id]\\actions\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\drafts\\[id]\\actions\\route.ts"
+    },
+    {
+      "path": "/api/pos\\drafts\\[id]\\route.ts",
+      "methods": [
+        "GET",
+        "PATCH",
+        "POST",
+        "DELETE"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\drafts\\[id]\\route.ts"
+    },
+    {
+      "path": "/api/pos\\giftcards\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\giftcards\\route.ts"
+    },
+    {
+      "path": "/api/pos\\orders\\history\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\orders\\history\\route.ts"
+    },
+    {
+      "path": "/api/pos\\orders\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\orders\\route.ts"
+    },
+    {
+      "path": "/api/pos\\orders\\[orderId]\\items\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\orders\\[orderId]\\items\\route.ts"
+    },
+    {
+      "path": "/api/pos\\orders\\[orderId]\\round\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\orders\\[orderId]\\round\\route.ts"
+    },
+    {
+      "path": "/api/pos\\override\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\override\\route.ts"
+    },
+    {
+      "path": "/api/pos\\payments\\proof\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\payments\\proof\\route.ts"
+    },
+    {
+      "path": "/api/pos\\payments\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\payments\\route.ts"
+    },
+    {
+      "path": "/api/pos\\refunds\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\refunds\\route.ts"
+    },
+    {
+      "path": "/api/pos\\session\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\session\\route.ts"
+    },
+    {
+      "path": "/api/pos\\shifts\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\shifts\\route.ts"
+    },
+    {
+      "path": "/api/pos\\tables\\[tableId]\\orders\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\pos\\tables\\[tableId]\\orders\\route.ts"
+    },
+    {
+      "path": "/api/print\\escpos\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\print\\escpos\\route.ts"
+    },
+    {
+      "path": "/api/public\\cart\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\cart\\route.ts"
+    },
+    {
+      "path": "/api/public\\cart\\send\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\cart\\send\\route.ts"
+    },
+    {
+      "path": "/api/public\\claims\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\claims\\route.ts"
+    },
+    {
+      "path": "/api/public\\delivery-quote\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\delivery-quote\\route.ts"
+    },
+    {
+      "path": "/api/public\\orders\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\orders\\route.ts"
+    },
+    {
+      "path": "/api/public\\orders\\[token]\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\public\\orders\\[token]\\route.ts"
+    },
+    {
+      "path": "/api/public\\reservation\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\reservation\\route.ts"
+    },
+    {
+      "path": "/api/public\\session\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\public\\session\\route.ts"
+    },
+    {
+      "path": "/api/reports\\export\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\reports\\export\\route.ts"
+    },
+    {
+      "path": "/api/reports\\live\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\reports\\live\\route.ts"
+    },
+    {
+      "path": "/api/reports\\tips\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\reports\\tips\\route.ts"
+    },
+    {
+      "path": "/api/reports\\xz\\route.ts",
+      "methods": [
+        "GET"
+      ],
+      "file": "apps\\web\\app\\api\\reports\\xz\\route.ts"
+    },
+    {
+      "path": "/api/rider\\[token]\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\rider\\[token]\\route.ts"
+    },
+    {
+      "path": "/api/security\\mfa\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\security\\mfa\\route.ts"
+    },
+    {
+      "path": "/api/security\\settings\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\security\\settings\\route.ts"
+    },
+    {
+      "path": "/api/site\\otp\\route.ts",
+      "methods": [
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\site\\otp\\route.ts"
+    },
+    {
+      "path": "/api/whatsapp\\webhook\\route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "apps\\web\\app\\api\\whatsapp\\webhook\\route.ts"
+    }
+  ]
+}

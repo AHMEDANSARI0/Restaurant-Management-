@@ -25,7 +25,7 @@ export default async function ShiftPage() {
   const lastClosed = summary && summary.status !== "open" ? summary : null;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col gap-4 p-4">
+    <main className="surface-pos mx-auto flex min-h-screen max-w-md flex-col gap-4 p-4">
       <header className="flex items-center justify-between">
         <h1 className="font-heading text-lg font-semibold">Cash shift</h1>
         <a href="/pos" className="min-h-[44px] px-3 text-sm underline">

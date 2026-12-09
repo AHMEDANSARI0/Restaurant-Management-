@@ -12,9 +12,10 @@ import {
   movementKindLabel,
 } from "@/lib/inventory/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { STOCK_REPORTS } from "@/lib/inventory/stock-reports";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +57,24 @@ export default async function InventoryReportsPage({
         <PageIntro icon="clipboard" title={tr("Stock reports")} hint={tr("Khapat, wastage aur stock ki value")} />
         <p className="text-sm text-muted-foreground">{scope.branchName}</p>
       </div>
+
+      {/* Phase 60 — CSV: har report ka download (Excel mein khul jata hai). */}
+      <Card>
+        <CardHeader>
+          <CardTitle>{tr("CSV download")}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          {STOCK_REPORTS.map((report) => (
+            <a
+              key={report.kind}
+              href={`/api/admin/inventory/export?kind=${report.kind}&from=${from}&to=${to}`}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              {tr(report.title)} · CSV
+            </a>
+          ))}
+        </CardContent>
+      </Card>
 
       <form method="get" className="flex flex-wrap items-end gap-2">
         <div>

@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SwRegister } from "@/components/sw-register";
 import { InstallPrompt } from "@/components/install-prompt";
 import { OfflineBanner } from "@/components/offline-banner";
+import { IdleGuard } from "@/components/idle-guard";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { normalizeLocale } from "@/lib/i18n";
 import { validateTokens } from "@restaurant/theme-tokens";
@@ -72,6 +73,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           */}
           <NextIntlClientProvider locale={locale} messages={messages}>
             <OfflineBanner />
+            {/* Phase 57 — idle auto-lock: POS/KDS/admin, not login/lock/site */}
+            <IdleGuard />
             {children}
             <InstallPrompt />
           </NextIntlClientProvider>

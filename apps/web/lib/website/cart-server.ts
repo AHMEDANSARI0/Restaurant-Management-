@@ -68,12 +68,30 @@ export async function loadAreaQuotes(slug: string, areas: string[]): Promise<Are
   return quotes.filter((quote): quote is AreaQuote => quote !== null);
 }
 
+export type SiteSlot = { at: string; label: string };
+
+/** 48.6 — guest ke liye aglay din ke slots (lead time + interval DB se aate hain). */
+export async function loadSiteSlots(slug: string, days = 1): Promise<{ slots: SiteSlot[]; busy: boolean }> {
+  const { loadOrderSlots } = await import("@/lib/website/ordering");
+  const result = await loadOrderSlots(slug, days);
+  return { slots: result.slots.slice(0, 40), busy: result.busy };
+}
+
+/** OTP sirf is raqam se ooper chahiye. */
+export async function loadOtpThreshold(slug: string): Promise<number> {
+  const { loadOrderingStatus } = await import("@/lib/website/ordering");
+  const status = await loadOrderingStatus(slug);
+  return status?.otpThresholdMinor ?? 500000;
+}
+
 export type PlacedOrder = {
   orderNumber: number;
   status: string;
   orderType: string;
   totalMinor: number;
   currency: string;
+  /** 48.6 — chuna hua waqt (na ho to jitni jaldi ho). */
+  requestedFor: string | null;
   items: { name: string; quantityMilli: number; totalMinor: number }[];
 };
 
@@ -89,6 +107,7 @@ export async function loadPlacedOrder(token: string): Promise<PlacedOrder | null
     order_type: string;
     total_minor: number;
     currency: string;
+    requested_for?: string | null;
     items?: { name: string; quantity_milli: number; total_minor: number }[];
   };
 
@@ -98,6 +117,7 @@ export async function loadPlacedOrder(token: string): Promise<PlacedOrder | null
     orderType: String(raw.order_type),
     totalMinor: Number(raw.total_minor),
     currency: String(raw.currency),
+    requestedFor: raw.requested_for ? String(raw.requested_for) : null,
     items: (raw.items ?? []).map((item) => ({
       name: item.name,
       quantityMilli: Number(item.quantity_milli),

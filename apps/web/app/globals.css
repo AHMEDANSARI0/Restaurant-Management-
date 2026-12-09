@@ -47,6 +47,32 @@
   --font-heading: system-ui, sans-serif;
 }
 
+/*
+ * Phase 54 — POS/kitchen surfaces are always neutral, whatever theme the owner picked
+ * for the website and dashboard. Shopify-admin jaisa: safed card, halka gray parda,
+ * gehri gray primary, sirf ghalti ke liye laal.
+ */
+.surface-pos {
+  --primary: #111827;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f2f4;
+  --background: #f7f7f8;
+  --foreground: #1f2937;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --muted: #f4f4f5;
+  --muted-foreground: #6b7280;
+  --accent: #f1f2f4;
+  --accent-foreground: #111827;
+  --border: #e3e5e8;
+  --input: #d9dce1;
+  --ring: #111827;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  background: var(--background);
+  color: var(--foreground);
+}
+
 * {
   border-color: var(--border);
 }
@@ -106,5 +132,117 @@ html[dir="rtl"] .side-group[open] > summary .side-chev {
     width: 100%;
     overflow-x: auto;
     white-space: nowrap;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Phase 59 — print CSS (invoice / receipt / reports).
+
+   Niyam:
+   1. Screen par jo chrome hai (sidebar, buttons, banners) print par nahi.
+   2. Kaghaz par sirf kaala text — grey shading printer par daag ban jati hai.
+   3. `.print-sheet` A4 ki chaurai (210mm) par rehta hai, magar screen par page
+      ke andar fit hota hai.
+   4. Table ki line kabhi do kaghaz par nahi tooti (`break-inside: avoid`) —
+      warna qty ek page par aur amount doosre par chala jata hai.
+   5. URL/date header/footer browser apne aap lagata hai — usay band karte hain,
+      kyunke invoice par apna number aur date chhapta hai.
+--------------------------------------------------------------------------- */
+
+.print-sheet {
+  background: #fff;
+  color: #000;
+  width: 100%;
+  max-width: 210mm;
+}
+
+@media print {
+  /* 1. chrome band */
+  .no-print,
+  nav,
+  aside,
+  header.site-header,
+  footer.site-footer,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* 2. kaghaz par sirf kaala */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background-image: none !important;
+  }
+
+  /* 3. page setup */
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  .print-sheet {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* 4. line kabhi do page par nahi */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  tr,
+  img,
+  .keep-together {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group; /* har page par column heading dohraye */
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* 5. browser ka apna header/footer band (Chrome/Edge) */
+  /* (browser par depend karta hai — user ke print dialog ki setting se bhi band hota hai) */
+
+  a[href]::after {
+    content: ""; /* URL na likhein — invoice par CRM link ka koi matlab nahi */
+  }
+
+  /* chhote font par bhi saaf */
+  body {
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+  .print-mono {
+    font-family: ui-monospace, "Courier New", monospace;
+  }
+}
+
+/* Thermal receipt (58mm / 80mm) — POS ke print pages */
+.print-receipt-58 {
+  width: 58mm;
+}
+.print-receipt-80 {
+  width: 80mm;
+}
+
+@media print {
+  .print-receipt-58,
+  .print-receipt-80 {
+    margin: 0;
+  }
+  /* Thermal printer ka page size driver se aata hai; yahan sirf margin chhota. */
+  body:has(.print-receipt-58),
+  body:has(.print-receipt-80) {
+    margin: 0;
   }
 }

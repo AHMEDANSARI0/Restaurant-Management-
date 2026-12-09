@@ -7,6 +7,9 @@ import { error as logError, info } from "@/lib/logger";
 import { buildKot, buildReceipt, toBase64 } from "@/lib/print/escpos";
 import { loadOrderDocument } from "@/lib/print/load";
 import { originGuard } from "@/lib/http/origin";
+import { requireModule } from "@/lib/modules/guard";
+import { decidePrintRoute } from "@/lib/print/routing-data";
+import { charsetBytes, type PrinterCharset } from "@/lib/print/routing-core";
 
 /**
  * Phase 36 — browser ke baghair printer (ESC/POS).
@@ -25,6 +28,10 @@ const bodySchema = z.object({
   courseOnly: z.number().int().min(1).max(9).optional(),
   /** Receipt ke saath cash drawer kholein. */
   openDrawer: z.boolean().optional(),
+  /** Phase 58 — KOT kis station ka hai (kitchen, bar, grill…). */
+  station: z.string().min(1).max(30).optional(),
+  /** Phase 58 — receipt ki zubaan (Urdu sirf pc864 printer par asal mein chhapti hai). */
+  language: z.enum(["en", "ur"]).optional(),
   /** Agent ka pata (default: env ya 127.0.0.1:17777). */
   agentUrl: z.string().url().optional(),
 });
@@ -36,14 +43,17 @@ function agentBase(): string {
   return (process.env.PRINT_AGENT_URL ?? "http://127.0.0.1:17777").replace(/\/$/, "");
 }
 
-async function sendToAgent(bytesBase64: string): Promise<{ ok: boolean; status: number; body: unknown }> {
+async function sendToAgent(
+  bytesBase64: string,
+  printerTarget?: string | null,
+): Promise<{ ok: boolean; status: number; body: unknown }> {
   try {
     const response = await fetch(`${agentBase()}/print`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         bytesBase64,
-        printer: process.env.PRINT_PRINTER ?? undefined,
+        printer: printerTarget ?? process.env.PRINT_PRINTER ?? undefined,
       }),
       cache: "no-store",
     });
@@ -90,6 +100,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
+  // Phase 58 — printing plan ka hissa hai ya nahi (API par bhi gate).
+  const blocked = await requireModule(session.tenantId, "printing");
+  if (blocked) return blocked;
+
   let raw: unknown;
   try {
     raw = await request.json();
@@ -103,7 +117,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const { kind, orderId } = parsed.data;
 
   if (kind === "test") {
-    const result = await sendToAgent(toBase64(TEST_LINE));
+    const { decision: testRoute } = await decidePrintRoute({
+      tenantId: session.tenantId,
+      branchId: session.branchId,
+      kind: "receipt",
+    });
+    const result = await sendToAgent(toBase64(TEST_LINE), testRoute.printer?.target ?? null);
     return NextResponse.json({ ok: result.ok, agent: result.body }, { status: result.ok ? 200 : 502 });
   }
 
@@ -126,7 +145,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   const { data: items } = await admin
     .from("order_items")
-    .select("id, name, quantity_milli, total_minor, notes, course_no, fired_at")
+    .select("id, name, name_ur, quantity_milli, total_minor, notes, course_no, fired_at")
     .eq("tenant_id", session.tenantId)
     .eq("order_id", orderId)
     .order("line_no");
@@ -143,6 +162,17 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     list.push(modifier.name as string);
     modifiersByLine.set(modifier.order_item_id as string, list);
   }
+
+  // Phase 58 — printer routing: station ka printer (fallback ke sath).
+  // Phase 60 — ye faisla **bytes banane se pehle** hota hai, kyunki printer ka
+  // charset hi batata hai Urdu (pc864) bhejni hai ya roman (pc437) mein.
+  const { decision } = await decidePrintRoute({
+    tenantId: session.tenantId,
+    branchId: session.branchId,
+    kind: kind === "kot" ? "kot" : "receipt",
+    station: kind === "kot" ? (parsed.data.station ?? "kitchen") : "receipt",
+  });
+  const routeCharset: PrinterCharset = decision.printer?.charset ?? "pc437";
 
   let bytesBase64: string;
 
@@ -167,8 +197,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         createdAt: String(order.created_at),
         notes: null,
         courseOnly: parsed.data.courseOnly ?? null,
+        // Phase 60 — kitchen printer Urdu janta ho to item ka Urdu naam chhapega.
+        language: (parsed.data.language ?? "en") as "en" | "ur",
+        support: routeCharset === "pc864" ? "pc864" : "pc437",
         lines: (items ?? []).map((item) => ({
           name: item.name as string,
+          nameUr: (item.name_ur as string | null) ?? null,
           quantityMilli: Number(item.quantity_milli),
           notes: (item.notes as string | null) ?? null,
           course: Number(item.course_no ?? 1),
@@ -195,6 +229,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         currencySymbol: document.order.currency.symbol,
         lines: document.order.lines.map((line) => ({
           name: line.name,
+          // Phase 60 — Urdu naam ka snapshot (agar us waqt menu par tha).
+          nameUr: line.nameUr ?? null,
           quantityMilli: line.quantityMilli,
           totalMinor: line.totalMinor,
         })),
@@ -206,16 +242,42 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         paidMinor: document.order.paidMinor ?? 0,
         footer: document.branding.footer || null,
         openDrawer: parsed.data.openDrawer ?? false,
+        language: parsed.data.language ?? "en",
+        // Phase 58 ka route-decided printer charset: pc864 ho to Urdu asal mein chhapti hai.
+        support: routeCharset === "pc864" ? "pc864" : "pc437",
       }),
     );
   }
 
-  const result = await sendToAgent(bytesBase64);
+  const printerTarget = decision.printer?.target ?? null;
+  const charset: PrinterCharset = routeCharset;
+
+  // Urdu codepage: printer profile pc864 ho to pehle codepage byte bhejein.
+  if (charset === "pc864") {
+    const prefix = Buffer.from(charsetBytes("pc864"));
+    bytesBase64 = Buffer.concat([prefix, Buffer.from(bytesBase64, "base64")]).toString("base64");
+  }
+
+  const result = await sendToAgent(bytesBase64, printerTarget);
   if (!result.ok) {
     logError("print.escpos.agent_failed", { status: result.status });
     return NextResponse.json({ ok: false, agent: result.body }, { status: 502 });
   }
 
-  info("print.escpos.sent", { kind, orderNumber: order.order_number });
-  return NextResponse.json({ ok: true, kind, agent: result.body });
+  info("print.escpos.sent", {
+    kind,
+    orderNumber: order.order_number,
+    station: decision.station,
+    printer: decision.printer?.name ?? null,
+    routed: decision.reason,
+  });
+
+  return NextResponse.json({
+    ok: true,
+    kind,
+    station: decision.station,
+    printer: decision.printer?.name ?? null,
+    routeReason: decision.reason,
+    agent: result.body,
+  });
 }

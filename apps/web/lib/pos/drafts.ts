@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { planSendRound } from "@/lib/pos/send-rules";
 import {
   DraftRuleError,
   activeLines,
@@ -17,6 +18,9 @@ export type DraftRecord = DraftSummary & {
   notes: string | null;
   createdBy: string | null;
   convertedOrderId: string | null;
+  /** Phase 52 — kitne round kitchen ja chuke hain. */
+  sentRounds: number;
+  isTraining: boolean;
   lines: DraftLine[];
 };
 
@@ -37,6 +41,8 @@ type DraftRow = {
   row_version: number;
   lock_expires_at: string | null;
   converted_order_id: string | null;
+  sent_rounds?: number | null;
+  is_training?: boolean | null;
   updated_at: string;
   created_at: string;
 };
@@ -55,6 +61,8 @@ type LineRow = {
   status: "active" | "voided";
   void_reason: string | null;
   void_manager_pin: boolean;
+  sent_round?: number | null;
+  sent_at?: string | null;
 };
 
 export class DraftConflictError extends Error {
@@ -81,6 +89,8 @@ function toLine(row: LineRow): DraftLine {
     status: row.status,
     voidReason: row.void_reason,
     voidManagerPin: row.void_manager_pin,
+    sentRound: row.sent_round ?? null,
+    sentAt: row.sent_at ?? null,
   };
 }
 
@@ -113,6 +123,7 @@ export async function createDraft(input: {
   tableId?: string | null;
   tableLabel?: string | null;
   label?: string | null;
+  isTraining?: boolean;
 }): Promise<{ id: string; rowVersion: number }> {
   const admin = createAdminClient();
   const { data, error } = await admin
@@ -127,6 +138,7 @@ export async function createDraft(input: {
       label: input.label ?? null,
       device_id: input.deviceId,
       created_by: input.profileId,
+      is_training: input.isTraining ?? false,
       lock_expires_at: new Date(Date.now() + 120_000).toISOString(),
     })
     .select("id, row_version")
@@ -182,6 +194,8 @@ export async function getDraft(tenantId: string, draftId: string): Promise<Draft
     notes: row.notes,
     createdBy: row.created_by,
     convertedOrderId: row.converted_order_id,
+    sentRounds: Number(row.sent_rounds ?? 0),
+    isTraining: Boolean(row.is_training ?? false),
     lines: mapped,
   };
 }
@@ -450,4 +464,53 @@ export async function archiveStaleDrafts(tenantId: string, hours: number): Promi
 
 export function linesTotal(lines: readonly DraftLine[]): number {
   return draftSubtotalMinor(activeLines(lines));
+}
+
+/**
+ * Phase 52 — round kitchen bhejna. Server line par sent_round/sent_at lagata hai aur
+ * "sent_to_kitchen" event likhta hai; bheji hui line dobara nahi ja sakti.
+ */
+export async function sendRound(input: {
+  tenantId: string;
+  draftId: string;
+  lineIds: readonly string[];
+  actor: string | null;
+}): Promise<{ round: number }> {
+  const admin = createAdminClient();
+  const draft = await getDraft(input.tenantId, input.draftId);
+  if (!draft) throw new DraftRuleError("draft_not_found");
+
+  const plan = planSendRound({
+    lines: draft.lines,
+    lineIds: input.lineIds,
+    sentRounds: draft.sentRounds ?? 0,
+  });
+
+  const { data, error } = await admin.rpc("draft_send_round", {
+    p_draft: input.draftId,
+    p_line_ids: [...input.lineIds],
+    p_actor: input.actor,
+  });
+
+  if (error) throw new DraftRuleError(error.message);
+  return { round: Number(data ?? plan.round) };
+}
+
+/** Phase 52 — clear order: bina bheji lines hatt ti hain, bheji hui void ke liye rukti hain. */
+export async function clearOrder(input: {
+  tenantId: string;
+  draftId: string;
+  reason: string;
+  actor: string | null;
+}): Promise<{ removed: number; blocked: number }> {
+  const admin = createAdminClient();
+  const { data, error } = await admin.rpc("draft_clear_order", {
+    p_draft: input.draftId,
+    p_reason: input.reason,
+    p_actor: input.actor,
+  });
+
+  if (error) throw new DraftRuleError(error.message);
+  const payload = (data ?? {}) as { removed?: number; blocked?: number };
+  return { removed: Number(payload.removed ?? 0), blocked: Number(payload.blocked ?? 0) };
 }

@@ -164,12 +164,16 @@ describe("verify script", () => {
     scripts: Record<string, string>;
   };
 
-  it("npm run verify mojood hai", () => {
-    expect(pkg.scripts.verify).toContain("scripts/verify-install.mjs");
+  it("npm run verify poora gate chalata hai (Phase 59)", () => {
+    // Phase 59 se `verify` = ek command, poora gate. Purana 4-check script
+    // `verify:install` par chala gaya (wo bhi mojood rehta hai, docs ke liye).
+    expect(pkg.scripts.verify).toContain("scripts/verify-all.mjs");
+    expect(pkg.scripts["verify:install"]).toContain("scripts/verify-install.mjs");
+    expect(fs.existsSync(path.join(ROOT, "scripts/verify-all.mjs"))).toBe(true);
     expect(fs.existsSync(path.join(ROOT, "scripts/verify-install.mjs"))).toBe(true);
   });
 
-  it("verify sirf padhta hai — kuch likhta ya delete karta nahi", () => {
+  it("verify:install sirf padhta hai — kuch likhta ya delete karta nahi", () => {
     const script = fs.readFileSync(path.join(ROOT, "scripts/verify-install.mjs"), "utf8");
     expect(script).not.toMatch(/writeFileSync|unlinkSync|rmSync|renameSync/);
   });

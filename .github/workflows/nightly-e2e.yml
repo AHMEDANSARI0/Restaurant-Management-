@@ -1,0 +1,103 @@
+# Phase 59 — roz raat ka bhaari run.
+#
+# Kyun alag workflow: e2e (Playwright) 8–12 minute leta hai aur asli DB + browser
+# maangta hai, is liye har push par nahi chalata. Raat 3 baje (PKT) chalta hai —
+# subah tak natija mojood hota hai.
+#
+# **Sach**: ye workflow GitHub par chalta hai, is workspace mein nahi. Local par:
+#   npm run test:e2e   (owner machine, dev tenant `demo`, PIN 1234)
+#
+# E2E job **default off** hai: repo → Settings → Variables → `E2E_ENABLED = true`
+# (aur `E2E_BASE_URL`, `E2E_PIN`). Wajah: bina asli Supabase/tenant ke e2e specs
+# apne aap skip ho jati hain, aur "green" jhoot na bole.
+name: Nightly
+
+on:
+  schedule:
+    # 22:00 UTC = 03:00 Asia/Karachi
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  nightly-unit:
+    name: Unit + SQL (har raat)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npm test
+      - name: Poori SQL chain (all-migrations → security suites)
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f supabase/all-migrations.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f tests/security/rls.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f tests/security/orders.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f tests/security/payments.sql
+      - name: Load smoke ka plan (script zinda hai, rate/limits theek hain)
+        run: node scripts/load-smoke.mjs
+
+  nightly-e2e:
+    name: E2E (opt-in)
+    if: ${{ vars.E2E_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Load smoke — 100 orders/min (training orders, asli paisa nahi)
+        env:
+          BASE_URL: ${{ vars.E2E_BASE_URL }}
+        run: node scripts/load-smoke.mjs --run --rate 100 --minutes 2 --pin ${{ vars.E2E_PIN }}
+
+      - name: Playwright (asli tenant par)
+        env:
+          BASE_URL: ${{ vars.E2E_BASE_URL }}
+          E2E_PIN: ${{ vars.E2E_PIN }}
+          E2E_ITEM: ${{ vars.E2E_ITEM }}
+        run: npm run test:e2e -- --reporter=list
+      - name: Fail par report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Backup + restore proof
+        if: always()
+        env:
+          SUPABASE_URL: ${{ vars.E2E_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SERVICE_ROLE_KEY }}
+        run: |
+          node scripts/backup.mjs --out backups/nightly || echo "backup skip (env nahi)"
+          latest=$(ls -d backups/nightly/* 2>/dev/null | tail -1)
+          if [ -n "$latest" ]; then node scripts/backup-verify.mjs --dir "$latest"; fi

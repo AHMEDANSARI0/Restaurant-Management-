@@ -1,4 +1,4 @@
-import type { PosMenu, PosMenuCategory, PosMenuItem } from "@/lib/pos/menu";
+import type { PosMenu, PosMenuCategory, PosMenuItem, PosModifierGroup } from "@/lib/pos/menu";
 
 /**
  * Phase 27 — waiter ka mobile view.
@@ -24,6 +24,14 @@ export type WaiterTable = {
 /** Table ka rang: khali, chalu, ya bill baqi. */
 export type TableTone = "free" | "running" | "due";
 
+/** Line par chuna hua modifier (size, extra cheese, wagaira). */
+export type WaiterModifier = {
+  optionId: string;
+  name: string;
+  priceDeltaMinor: number;
+  quantity: number;
+};
+
 /** Cart ki ek line — app mein sirf itna chahiye (pricing server karta hai). */
 export type WaiterLine = {
   lineId: string;
@@ -33,6 +41,10 @@ export type WaiterLine = {
   priceMinor: number;
   quantityMilli: number;
   isWeighed: boolean;
+  /** Phase 30 — course (1 = foran, 2+ = hold). */
+  course: number;
+  /** Phase 31 — chune hue modifiers. */
+  modifiers: WaiterModifier[];
 };
 
 export type CartSummary = {
@@ -82,10 +94,25 @@ export function splitTables(tables: readonly WaiterTable[]): { mine: WaiterTable
  * Wazan wali cheez (isWeighed) har dafa nayi line banti hai — 250g aur 500g
  * alag rehne chahiye. Baqi items ek hi line mein jama ho jate hain.
  */
-export function addItem(lines: readonly WaiterLine[], item: PosMenuItem, lineId: string): WaiterLine[] {
+export function addItem(
+  lines: readonly WaiterLine[],
+  item: PosMenuItem,
+  lineId: string,
+  course = 1,
+  modifiers: readonly WaiterModifier[] = [],
+): WaiterLine[] {
+  const wanted = Math.min(9, Math.max(1, Math.round(course)));
+  const wantedKey = modifierKey(modifiers);
+  // Ek hi line mein sirf tab jama hota hai jab item, course aur modifiers bilkul wahi hon
   const existing = item.isWeighed
     ? undefined
-    : lines.find((line) => line.itemId === item.id && !line.isWeighed);
+    : lines.find(
+        (line) =>
+          line.itemId === item.id &&
+          !line.isWeighed &&
+          line.course === wanted &&
+          modifierKey(line.modifiers) === wantedKey,
+      );
 
   if (existing) {
     return lines.map((line) =>
@@ -105,6 +132,8 @@ export function addItem(lines: readonly WaiterLine[], item: PosMenuItem, lineId:
       priceMinor: item.priceMinor,
       quantityMilli: 1000,
       isWeighed: item.isWeighed,
+      course: wanted,
+      modifiers: modifiers.map((modifier) => ({ ...modifier })),
     },
   ];
 }
@@ -136,6 +165,27 @@ export function changeQuantity(
   return next;
 }
 
+/** Modifiers ka nishan — isi se pata chalta hai line jama karni hai ya nayi. */
+export function modifierKey(modifiers: readonly WaiterModifier[]): string {
+  return modifiers
+    .map((modifier) => `${modifier.optionId}x${modifier.quantity}`)
+    .sort()
+    .join("|");
+}
+
+/** Ek line ka unit rate: item + us ke modifiers. */
+export function lineUnitMinor(line: Pick<WaiterLine, "priceMinor" | "modifiers">): number {
+  return line.modifiers.reduce(
+    (sum, modifier) => sum + modifier.priceDeltaMinor * modifier.quantity,
+    line.priceMinor,
+  );
+}
+
+/** Ek line ki poori raqam (quantity ke saath). */
+export function lineTotalMinor(line: Pick<WaiterLine, "priceMinor" | "quantityMilli" | "modifiers">): number {
+  return Math.round((lineUnitMinor(line) * line.quantityMilli) / 1000);
+}
+
 /** Cart ka jumla — line kitni, item kitne, aur menu ke hisaab se subtotal. */
 export function cartSummary(lines: readonly WaiterLine[]): CartSummary {
   let itemCount = 0;
@@ -143,7 +193,7 @@ export function cartSummary(lines: readonly WaiterLine[]): CartSummary {
 
   for (const line of lines) {
     itemCount += line.quantityMilli / 1000;
-    subtotalMinor += Math.round((line.priceMinor * line.quantityMilli) / 1000);
+    subtotalMinor += lineTotalMinor(line);
   }
 
   return { lineCount: lines.length, itemCount, subtotalMinor };
@@ -179,6 +229,70 @@ export function availableItems(category: PosMenuCategory): PosMenuItem[] {
   return category.items.filter((item) => item.isAvailable);
 }
 
+/** Item ke modifier groups (jo is item par lagte hain). */
+export function groupsForItem(
+  groups: readonly PosModifierGroup[],
+  itemId: string,
+): PosModifierGroup[] {
+  return groups.filter((group) => group.itemIds.includes(itemId));
+}
+
+/** Item par koi group lazmi (required) hai? — warna seedha cart mein. */
+export function needsModifierSheet(groups: readonly PosModifierGroup[], itemId: string): boolean {
+  return groupsForItem(groups, itemId).length > 0;
+}
+
+/** Shuru mein har required group ka pehla option chuna hua. */
+export function defaultSelection(groups: readonly PosModifierGroup[]): Record<string, string[]> {
+  const selection: Record<string, string[]> = {};
+  for (const group of groups) {
+    selection[group.id] = group.isRequired && group.options[0] ? [group.options[0].id] : [];
+  }
+  return selection;
+}
+
+export type SelectionProblem = "required" | "min" | "max";
+
+/**
+ * Selection theek hai ya nahi.
+ * Har group: required ho to kam az kam ek, min/max ke andar.
+ */
+export function validateSelection(
+  groups: readonly PosModifierGroup[],
+  selection: Readonly<Record<string, string[]>>,
+): SelectionProblem | null {
+  for (const group of groups) {
+    const chosen = selection[group.id] ?? [];
+    if (group.isRequired && chosen.length === 0) return "required";
+    if (chosen.length > 0 && chosen.length < group.minSelect) return "min";
+    if (group.maxSelect > 0 && chosen.length > group.maxSelect) return "max";
+  }
+  return null;
+}
+
+/** Selection ko cart line ke modifiers mein badlein (naam + rate ke saath). */
+export function selectionToModifiers(
+  groups: readonly PosModifierGroup[],
+  selection: Readonly<Record<string, string[]>>,
+): WaiterModifier[] {
+  const modifiers: WaiterModifier[] = [];
+
+  for (const group of groups) {
+    for (const optionId of selection[group.id] ?? []) {
+      const option = group.options.find((row) => row.id === optionId);
+      if (!option) continue;
+      modifiers.push({
+        optionId: option.id,
+        name: option.name,
+        priceDeltaMinor: option.priceDeltaMinor,
+        quantity: 1,
+      });
+    }
+  }
+
+  return modifiers;
+}
+
 /**
  * Order ka body — bilkul wahi shape jo `/api/pos/orders` maangta hai.
  * Pricing server karta hai (tax, service charge, discount) — yahan sirf lines.
@@ -200,7 +314,11 @@ export function buildOrderBody(input: {
       lineId: line.lineId,
       itemId: line.itemId,
       quantityMilli: line.quantityMilli,
-      modifiers: [],
+      modifiers: line.modifiers.map((modifier) => ({
+        optionId: modifier.optionId,
+        quantity: modifier.quantity,
+      })),
+      course: line.course,
     })),
   };
 }

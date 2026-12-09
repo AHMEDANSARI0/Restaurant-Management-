@@ -21,10 +21,13 @@ import {
 import { deleteQueuedOrder, readQueue, writeCachedMenu, writeQueuedOrder } from "@/lib/offline/store";
 import { PaymentSheet, type PaymentMethod } from "@/components/pos/payment-sheet";
 import { DiscountSheet, type AppliedDiscount } from "@/components/pos/discount-sheet";
+import { DealSheet } from "@/components/pos/deal-sheet";
+import { ScanCapture } from "@/components/pos/scan-capture";
 import { TableBillSheet } from "@/components/pos/table-bill-sheet";
 import { DraftsPanel } from "@/components/pos/drafts-panel";
 import { deviceId, useDraftSync } from "@/components/pos/use-draft-sync";
 import type { DraftLine, DraftSummary } from "@/lib/pos/draft-state";
+import { clearOrderPlan, isSent, sendableLines, type ClearPlan } from "@/lib/pos/send-rules";
 
 type TerminalSettings = {
   currencyCode: string;
@@ -86,15 +89,24 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
   const [submitting, setSubmitting] = useState(false);
   const [pendingOrder, setPendingOrder] = useState<PendingOrder | null>(null);
   const [discountSheetOpen, setDiscountSheetOpen] = useState(false);
+  /** Phase 58 — deals (combo / happy hour) aur scanner. */
+  const [dealSheetOpen, setDealSheetOpen] = useState(false);
   const [discount, setDiscount] = useState<AppliedDiscount | null>(null);
   /** Phase 19 — mobile par cart ek slide-up sheet hai (desktop par side panel). */
   const [cartOpen, setCartOpen] = useState(false);
   const [draftsOpen, setDraftsOpen] = useState(false);
+  const [sentLines, setSentLines] = useState<Record<string, number>>({});
+  const [clearOpen, setClearOpen] = useState(false);
+  const [clearReason, setClearReason] = useState("");
+  const [training, setTraining] = useState(false);
+  const [scanBuffer, setScanBuffer] = useState("");
+  const [kdsDown, setKdsDown] = useState(false);
   /** Phase 22 — dine-in ya takeaway, aur kaunsi table. */
   const [orderType, setOrderType] = useState<"dine_in" | "takeaway">("takeaway");
   const [tableId, setTableId] = useState<string>("");
   // Phase 51 (M2): working order server par rehta hai — pehla tap draft banata hai.
-  const { state: draftState, save: saveDraft, refresh: refreshDraft } = useDraftSync({ orderType, tableId });
+  const draftSync = useDraftSync({ orderType, tableId, isTraining: training });
+  const { state: draftState, save: saveDraft, refresh: refreshDraft } = draftSync;
   const [tableState, setTableState] = useState<PosTableOption[]>(tables);
   /** Phase 24 — table ka poora bill (kai order, split). */
   const [billOpen, setBillOpen] = useState(false);
@@ -255,7 +267,26 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
     return () => window.clearTimeout(timer);
   }, [flash]);
 
-  // Phase 34 — naye items kis course mein jayen (KDS par hold dikhta hai)
+  // Phase 53 — kitchen screen zinda hai? Na ho to ticket printer par bhejne ki hidayat.
+  useEffect(() => {
+    let alive = true;
+    const check = async () => {
+      try {
+        const response = await fetch("/api/kds/health", { cache: "no-store" });
+        if (alive) setKdsDown(!response.ok);
+      } catch {
+        if (alive) setKdsDown(true);
+      }
+    };
+    void check();
+    const timer = window.setInterval(() => void check(), 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  // Phase 34 — naye items kis course mein jayen (KDS par hold chalta hai)
   const [course, setCourse] = useState(1);
 
   const groupsForItem = useCallback(
@@ -276,6 +307,45 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
       },
     ]);
   }, []);
+
+  /**
+   * Phase 58 — scanner/keyboard-first mode `ScanCapture` se aata hai (neeche JSX
+   * mein). Purana Phase-52 handler hata diya gaya: do listeners ek hi scan par
+   * do dafa item daal dete the.
+   */
+  const scanItems = useMemo(
+    () => menu.categories.flatMap((category) => category.items).map((item) => ({ id: item.id, sku: item.sku, name: item.name })),
+    [menu.categories],
+  );
+
+  const onScanPick = useCallback(
+    (scanned: { id: string }) => {
+      const item = menu.categories.flatMap((category) => category.items).find((entry) => entry.id === scanned.id);
+      if (!item || !item.isAvailable) return;
+      setScanBuffer(item.sku ?? item.name);
+      window.setTimeout(() => setScanBuffer(""), 2_000);
+      addToCart(item, []);
+    },
+    [addToCart, menu.categories],
+  );
+
+  const onShortcut = useCallback(
+    (shortcut: string) => {
+      if (shortcut === "new_order") {
+        if (cart.length > 0) setClearOpen(true);
+        return;
+      }
+      if (shortcut === "payment") setBillOpen(true);
+      if (shortcut === "hold") void refreshDraft();
+      if (shortcut === "close") {
+        setDiscountSheetOpen(false);
+        setDealSheetOpen(false);
+        setModifierSheetItem(null);
+        return;
+      }
+    },
+    [cart.length, refreshDraft],
+  );
 
   const onSelectItem = useCallback(
     (item: PosMenuItem) => {
@@ -366,6 +436,108 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
     [tr],
   );
 
+  // Phase 52 — screen par kitni lines kitchen ja chuki hain (rules server se aate hain).
+  const cartDraftLines: DraftLine[] = cart.map((line) => ({
+    id: line.lineId,
+    itemId: line.item.id,
+    name: line.item.name,
+    unitPriceMinor: line.item.priceMinor,
+    quantityMilli: line.quantityMilli,
+    modifiers: line.modifiers.map((modifier) => ({
+      optionId: modifier.optionId,
+      name: modifier.name,
+      priceDeltaMinor: modifier.priceDeltaMinor,
+      quantity: modifier.quantity,
+    })),
+    notes: null,
+    course: line.course,
+    seat: null,
+    lineDiscountMinor: 0,
+    status: "active" as const,
+    sentRound: sentLines[line.lineId] ?? null,
+    sentAt: sentLines[line.lineId] ? new Date().toISOString() : null,
+  }));
+
+  const pendingSend = sendableLines(cartDraftLines);
+  const clearPlan: ClearPlan = clearOrderPlan(cartDraftLines);
+
+  /** Phase 52 — jo lines abhi tak kitchen nahi gayin, woh ek round mein bhejna. */
+  const sendToKitchen = useCallback(async () => {
+    const lines = sendableLines(cartDraftLines);
+    if (lines.length === 0) {
+      setFlash({ kind: "error", text: tr("Sab kuch pehle hi kitchen ja chuka hai.") });
+      return;
+    }
+
+    const draftId = await draftSync.ensureDraft();
+    if (!draftId) {
+      setFlash({ kind: "error", text: tr("Draft server par nahi bani — internet check karein.") });
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/pos/drafts/${draftId}/actions`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "send-round", lineIds: lines.map((line) => line.id) }),
+      });
+
+      if (!response.ok) {
+        setFlash({ kind: "error", text: tr("Kitchen nahi bhej saka.") });
+        return;
+      }
+
+      const body = (await response.json()) as { round: number };
+      setSentLines((previous) => {
+        const next = { ...previous };
+        for (const line of lines) next[line.id] = body.round;
+        return next;
+      });
+      setFlash({ kind: "ok", text: tr("Round {round} kitchen chala gaya.", { round: body.round }) });
+    } catch {
+      setFlash({ kind: "error", text: tr("Kitchen nahi bhej saka.") });
+    }
+  }, [cartDraftLines, draftSync, tr]);
+
+  /** Phase 52 — clear order: bina bheji lines hatt ti hain, bheji hui void ke liye rukti hain. */
+  const clearOrder = useCallback(async () => {
+    if (clearReason.trim().length < 3) {
+      setFlash({ kind: "error", text: tr("Wajah likhein (kam az kam 3 harf).") });
+      return;
+    }
+
+    if (clearPlan.requiresVoid.length > 0) {
+      setFlash({
+        kind: "error",
+        text: tr("{n} line kitchen ja chuki hai — usay void karein, clear se nahi hategi.", {
+          n: clearPlan.requiresVoid.length,
+        }),
+      });
+      return;
+    }
+
+    const draftId = await draftSync.ensureDraft();
+    if (draftId) {
+      const response = await fetch(`/api/pos/drafts/${draftId}/actions`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "clear", reason: clearReason.trim() }),
+      });
+      if (!response.ok) {
+        setFlash({ kind: "error", text: tr("Order clear nahi hua.") });
+        return;
+      }
+    }
+
+    setCart([]);
+    setSentLines({});
+    setDiscount(null);
+    draftSync.reset();
+    setClearOpen(false);
+    setClearReason("");
+    setFlash({ kind: "ok", text: tr("Order clear ho gaya.") });
+  }, [clearPlan.requiresVoid.length, clearReason, draftSync, tr]);
+
   const submitOrder = useCallback(async () => {
     if (cart.length === 0 || submitting) return;
 
@@ -381,13 +553,16 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
       clientOrderId,
       idempotencyKey: `${tenantId}:${clientOrderId}`,
       orderType,
+      isTraining: training,
       tableId: orderType === "dine_in" && tableId ? tableId : undefined,
       addonOf:
         orderType === "dine_in" && tableId && addon && addon.tableId === tableId
           ? addon.parentOrderId
           : undefined,
       discount:
-        discount?.type === "coupon"
+        discount?.type === "deal"
+          ? { type: "deal" as const, dealId: discount.dealId }
+          : discount?.type === "coupon"
           ? { type: "coupon" as const, code: discount.code }
           : discount?.type === "manual"
             ? {
@@ -475,7 +650,8 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
 
     setDiscount(null);
     setSubmitting(false);
-  }, [cart, discount, online, submitting, tenantId, orderType, tableId, tableState.length, addon, tr]);
+  }, [cart, discount, online, submitting, tenantId, orderType, tableId, tableState.length, addon, training, tr]);
+
 
   const categories = menu.categories;
   const visibleItems = categories.find((c) => c.id === activeCategory)?.items ?? [];
@@ -486,6 +662,50 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 pb-28 lg:flex-row lg:pb-3">
+      {clearOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-lg bg-card p-4">
+            <h2 className="font-heading text-base font-semibold">{tr("Order clear karein")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {clearPlan.requiresVoid.length > 0
+                ? tr("{n} line kitchen ja chuki hai — pehle usay void karein.", { n: clearPlan.requiresVoid.length })
+                : tr("{n} line hatt jayegi. Wajah likhna zaroori hai.", { n: clearPlan.removable.length })}
+            </p>
+            <input
+              value={clearReason}
+              onChange={(event) => setClearReason(event.target.value)}
+              placeholder={tr("Wajah (kam az kam 3 harf)")}
+              aria-label={tr("Wajah")}
+              className="mt-3 min-h-[44px] w-full rounded-md border px-3 text-sm"
+            />
+            <div className="mt-3 flex gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive"
+                className="min-h-[44px] flex-1"
+                onClick={() => void clearOrder()}
+                disabled={clearPlan.requiresVoid.length > 0}
+              >
+                {tr("Clear karein")}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="min-h-[44px]"
+                onClick={() => {
+                  setClearOpen(false);
+                  setClearReason("");
+                }}
+              >
+                {tr("Cancel")}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <DraftsPanel
         open={draftsOpen}
         onClose={() => setDraftsOpen(false)}
@@ -505,6 +725,18 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
           </div>
         )}
 
+        {kdsDown && (
+          <div className="rounded-md bg-muted p-2 text-sm text-foreground">
+            {tr("Kitchen screen se rabta nahi — ticket printer par bhejein.")}
+          </div>
+        )}
+
+        {training && (
+          <div className="rounded-md bg-muted p-2 text-sm text-foreground">
+            {tr("Training mode chalu hai — is order par paisa nahi liya jata aur yeh asli sale mein nahi ginta.")}
+          </div>
+        )}
+
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <Button type="button" size="sm" variant="outline" className="min-h-[44px]" onClick={() => setDraftsOpen(true)}>
             <Icon name="layers" className="size-4" />
@@ -520,6 +752,27 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
               {tr("Draft server se nahi mila — aap ka kaam yahan mehfooz hai.")}
             </Badge>
           )}
+          <Button
+            type="button"
+            size="sm"
+            variant={training ? "destructive" : "outline"}
+            className="min-h-[44px] whitespace-nowrap"
+            onClick={() => setTraining((previous) => !previous)}
+            aria-pressed={training}
+            title={tr("Training mode: asli sale par asar nahi")}
+          >
+            {training ? tr("Training band karein") : tr("Training mode")}
+          </Button>
+          <a
+            href="/pos/history"
+            className="flex min-h-[44px] items-center gap-1 rounded-md border px-2 text-xs"
+            title={tr("Order history")}
+          >
+            <Icon name="search" className="size-4 text-muted-foreground" />
+            <span className="hidden sm:inline">{tr("Order history")}</span>
+          </a>
+          {scanBuffer && <Badge variant="secondary" className="whitespace-nowrap">{tr("Scan")}: {scanBuffer}</Badge>}
+          <ScanCapture items={scanItems} onPick={onScanPick} onShortcut={onShortcut} />
 
           {categories.map((category) => (
             <button
@@ -728,6 +981,11 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
                       </span>
                     )}
                     {line.item.name}
+                    {sentLines[line.lineId] && (
+                      <span className="ms-1 rounded bg-foreground/10 px-1 text-[10px] uppercase text-foreground">
+                        {tr("Kitchen")} R{sentLines[line.lineId]}
+                      </span>
+                    )}
                   </p>
                   {line.modifiers.length > 0 && (
                     <p className="text-xs text-muted-foreground">
@@ -771,6 +1029,30 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
           ))}
         </ul>
 
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            size="sm"
+            className="min-h-[44px] flex-1"
+            onClick={() => void sendToKitchen()}
+            disabled={pendingSend.length === 0}
+            title={tr("Bheji na gayi lines kitchen bhejein")}
+          >
+            <Icon name="flame" className="size-4" />
+            <span className="ms-1">{tr("Kitchen bhejein")} ({pendingSend.length})</span>
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="min-h-[44px]"
+            onClick={() => setClearOpen(true)}
+            disabled={cart.length === 0}
+          >
+            {tr("Order clear karein")}
+          </Button>
+        </div>
+
         <dl className="space-y-1 border-t pt-2 text-sm">
           <div className="flex justify-between">
             <dt>{tr("Subtotal")}</dt>
@@ -786,6 +1068,16 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
               >
                 {discount ? `Discount: ${discount.label}` : tr("Add discount")}
               </button>
+              {canManageDiscounts && (
+                <button
+                  type="button"
+                  onClick={() => setDealSheetOpen(true)}
+                  className="ml-2 min-h-[32px] text-xs underline"
+                  disabled={cart.length === 0}
+                >
+                  {tr("Deals")}
+                </button>
+              )}
             </dt>
             <dd className={discount ? "text-destructive" : ""}>
               {discount ? `− ${money(discount.discountMinor)}` : "—"}
@@ -873,6 +1165,22 @@ export function PosTerminal({ menu, settings, tenantId, profileRole, paymentMeth
             setDiscount(next);
             setDiscountSheetOpen(false);
           }}
+        />
+      )}
+
+      {dealSheetOpen && (
+        <DealSheet
+          lines={cart.map((line) => ({
+            itemId: line.item.id,
+            qty: Math.max(1, Math.round(line.quantityMilli / 1000)),
+            unitPriceMinor: menu.pricing.find((row) => row.itemId === line.item.id)?.basePriceMinor ?? line.item.priceMinor,
+          }))}
+          currencyCode={settings.currencyCode}
+          currencySymbol={settings.currencySymbol}
+          currencyExponent={settings.currencyExponent}
+          displayDecimals={settings.displayDecimals}
+          onClose={() => setDealSheetOpen(false)}
+          onApply={(deal) => setDiscount({ type: "deal", dealId: deal.dealId, label: deal.label, discountMinor: deal.discountMinor })}
         />
       )}
 

@@ -8,6 +8,8 @@
     "conn": "node scripts/check-conn.mjs",
     "db:check": "node scripts/check-conn.mjs",
     "sql:all": "node scripts/combine-migrations.mjs",
+    "hashes:make": "node scripts/make-hashes.mjs",
+    "check:drift": "node scripts/check-drift.mjs",
     "build": "npm run build --workspace web",
     "start": "npm run start --workspace web",
     "lint": "npm run lint --workspaces --if-present",
@@ -21,7 +23,11 @@
     "format": "prettier --write .",
     "backup": "node scripts/backup.mjs",
     "load:test": "node scripts/load-test.mjs",
-    "verify": "node scripts/verify-install.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "verify:install": "node scripts/verify-install.mjs",
+    "verify:backup": "node scripts/backup-verify.mjs",
+    "load:smoke": "node scripts/load-smoke.mjs",
+    "release:notes": "node scripts/release-notes.mjs",
     "manifest": "node scripts/make-manifest.mjs",
     "budget": "node scripts/check-bundle.mjs",
     "print:agent": "node scripts/print-agent.mjs",
@@ -30,17 +36,22 @@
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:surfaces": "node scripts/audit-surfaces.mjs",
     "audit": "npm run audit:ui && npm run audit:surfaces",
-    "check:service-role": "node scripts/check-service-role.mjs",
     "cli": "node scripts/cli.mjs",
+    "check:service-role": "node scripts/check-service-role.mjs",
     "test:billing": "npm test -- --run billing-v2",
-    "test:billing:100k": "node scripts/billing-100k.mjs"
+    "test:billing:100k": "node scripts/billing-100k.mjs",
+    "tenant:create": "node scripts/tenant-admin.mjs tenant:create",
+    "tenant:admin": "node scripts/tenant-admin.mjs",
+    "entitlement:set": "node scripts/tenant-admin.mjs entitlement:set",
+    "entitlement:list": "node scripts/tenant-admin.mjs entitlement:list",
+    "demo:reset": "node scripts/tenant-admin.mjs demo:reset"
   },
   "devDependencies": {
+    "decimal.js": "^10.6.0",
+    "fast-check": "^3.23.2",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
-    "prettier": "^3.6.2",
-    "fast-check": "^3.23.2",
-    "decimal.js": "^10.6.0"
+    "prettier": "^3.6.2"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -54,5 +65,6 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "version": "1.0.0"
 }

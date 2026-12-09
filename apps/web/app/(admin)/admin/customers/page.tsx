@@ -3,6 +3,9 @@ import { getTr } from "@/lib/i18n/server";
 import { PageIntro } from "@/components/page-intro";
 import { resolveAdminScope } from "@/lib/reports/access";
 import { loadCustomers } from "@/lib/crm/data";
+import { getActor } from "@/lib/auth/actor";
+import { loadSecuritySettings } from "@/lib/auth/security-settings";
+import { canSeeFullPii, maskCustomerForDisplay } from "@/lib/security/mask";
 import { formatPhone, formatPoints, relDays, segmentLabel, segmentTone, tierLabel } from "@/lib/crm/format";
 import { formatMoney } from "@/lib/inventory/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,7 +25,15 @@ export default async function CustomersPage({
   const scope = await resolveAdminScope();
   if (!scope) redirect("/login?next=/admin/customers");
 
-  const customers = await loadCustomers(scope.tenantId, q);
+  const rows = await loadCustomers(scope.tenantId, q);
+
+  // Phase 57 — PII masking: waiter/cashier ko poora phone/naam nahi (setting se).
+  const [actor, security] = await Promise.all([
+    getActor(),
+    loadSecuritySettings(scope.tenantId),
+  ]);
+  const fullPii = canSeeFullPii(actor?.role, security.maskPii);
+  const customers = rows.map((row) => maskCustomerForDisplay(row, fullPii));
 
   const totalSpend = customers.reduce((sum, row) => sum + row.lifetimeSpendMinor, 0);
   const repeat = customers.filter((row) => row.ordersCount > 1).length;
@@ -43,6 +54,12 @@ export default async function CustomersPage({
         <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
           {tr("Kuch ghalat hua — dobara koshish karein.")}
         </div>
+      )}
+
+      {security.maskPii && !fullPii && (
+        <p className="rounded-md border bg-muted px-3 py-2 text-xs text-muted-foreground">
+          {tr("Phone numbers and names are masked for your role. Ask an owner to see them in full.")}
+        </p>
       )}
 
       <div className="grid gap-3 sm:grid-cols-3">

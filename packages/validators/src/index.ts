@@ -173,4 +173,6 @@ export const refundRequestSchema = z.object({
   methodCode: paymentMethodSchema,
   reason: z.string().min(3).max(300),
   paymentId: z.string().uuid().optional(),
+  /** Phase 58 — manager ki ijazat (limit se zyada refund par). */
+  overrideToken: z.string().min(10).max(64).optional(),
 });

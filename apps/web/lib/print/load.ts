@@ -54,7 +54,7 @@ export async function loadOrderDocument(
   const [{ data: lines }, { data: tenant }, { data: branch }, { data: settings }] = await Promise.all([
     supabase
       .from("order_items")
-      .select("id, name, quantity_milli, unit_price_minor, total_minor, tax_minor, notes, line_no")
+      .select("id, name, name_ur, quantity_milli, unit_price_minor, total_minor, tax_minor, notes, line_no")
       .eq("tenant_id", tenantId)
       .eq("order_id", orderId)
       .order("line_no"),
@@ -135,6 +135,7 @@ export async function loadOrderDocument(
 
   const printLines: PrintLine[] = (lines ?? []).map((line) => ({
     name: line.name as string,
+    nameUr: (line.name_ur as string | null) ?? null,
     quantityMilli: Number(line.quantity_milli),
     unitPriceMinor: Number(line.unit_price_minor),
     totalMinor: Number(line.total_minor),

@@ -86,6 +86,15 @@ export const ORDER = [
   "0052_modules.sql",
   "0053_billing_snapshots.sql",
   "0054_order_drafts.sql",
+  "0055_pos_completion.sql",
+  "0056_kds_live.sql",
+  "0057_ledger.sql",
+  // reports depth: 11 report kinds, X/Z, reconcile, ledger P&L reads
+  "0058_reports_depth.sql",
+  // offline day: order line rounds (KDS grouping)
+  "0059_offline_rounds.sql",
+  "0060_security.sql",
+  "0061_advanced.sql",
 ];
 
 function log(message = "") {

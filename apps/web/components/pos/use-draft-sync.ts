@@ -40,6 +40,7 @@ export function useDraftSync(input: {
   orderType: "dine_in" | "takeaway" | "delivery" | "pickup";
   tableId?: string | null;
   tableLabel?: string | null;
+  isTraining?: boolean;
 }) {
   const [state, setState] = useState<SyncState>({
     draftId: null,
@@ -67,6 +68,7 @@ export function useDraftSync(input: {
           orderType: input.orderType,
           tableId: input.tableId ?? null,
           tableLabel: input.tableLabel ?? null,
+          isTraining: input.isTraining ?? false,
         }),
       });
       if (!response.ok) return null;
@@ -78,7 +80,7 @@ export function useDraftSync(input: {
     } catch {
       return null;
     }
-  }, [input.orderType, input.tableId, input.tableLabel]);
+  }, [input.orderType, input.tableId, input.tableLabel, input.isTraining]);
 
   const flush = useCallback(async () => {
     if (busy.current || !queue.current) return;

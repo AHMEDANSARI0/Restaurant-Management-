@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { MenuPricingRow } from "@/lib/pos/pricing";
+import type { BranchPriceRow } from "@/lib/menu/branch-price";
 
 export type PosMenuItem = {
   id: string;
@@ -13,6 +14,12 @@ export type PosMenuItem = {
   taxName: string | null;
   taxRateBps: number | null;
   taxInclusive: boolean;
+  /** Phase 30 — menu ka default course (1 = pehla). */
+  defaultCourse: number;
+  /** Phase 58 — tenant ka base price (override se pehle). */
+  basePriceMinor?: number;
+  /** Phase 58 — "override" yani is branch ki apni qeemat. */
+  priceSource?: "override" | "base";
 };
 
 export type PosMenuCategory = {
@@ -42,6 +49,8 @@ export type PosMenu = {
   categories: PosMenuCategory[];
   modifierGroups: PosModifierGroup[];
   pricing: MenuPricingRow[];
+  /** Phase 58 — kitne items par is branch ka apna price laga. */
+  branchPrices?: number;
 };
 
 type MenuRow = {
@@ -61,16 +70,42 @@ type MenuRow = {
   tax_name: string | null;
   tax_rate_bps: number | null;
   tax_inclusive: boolean | null;
+  default_course: number | null;
 };
 
-export async function loadPosMenu(tenantId: string): Promise<PosMenu> {
+/**
+ * Phase 58 — branch price overrides.
+ *
+ * `branch_id` diya jaye to us branch ki `branch_item_prices` load hoti hain aur
+ * **screen ki qeemat aur bill ki qeemat dono** wahi hoti hain (pricing rows bhi
+ * override ke sath banti hain — warna POS Rs 520 dikhata aur receipt Rs 500 ki
+ * chhapti).
+ */
+async function loadBranchOverrides(
+  supabase: ReturnType<typeof createAdminClient>,
+  tenantId: string,
+  branchId: string,
+): Promise<BranchPriceRow[]> {
+  const { data } = await supabase
+    .from("branch_item_prices")
+    .select("item_id, price_minor")
+    .eq("tenant_id", tenantId)
+    .eq("branch_id", branchId);
+
+  return (data ?? []).map((row) => ({
+    itemId: row.item_id as string,
+    priceMinor: Number(row.price_minor),
+  }));
+}
+
+export async function loadPosMenu(tenantId: string, branchId?: string | null): Promise<PosMenu> {
   const supabase = createAdminClient();
 
-  const [{ data: rows }, { data: groups }, { data: options }, { data: links }] = await Promise.all([
+  const [{ data: rows }, { data: groups }, { data: options }, { data: links }, overrides] = await Promise.all([
     supabase
       .from("pos_menu")
       .select(
-        "category_id, category_name, category_name_ur, category_sort, item_id, item_name, item_name_ur, sku, base_price_minor, is_weighed, is_available, item_sort, tax_rate_id, tax_name, tax_rate_bps, tax_inclusive",
+        "category_id, category_name, category_name_ur, category_sort, item_id, item_name, item_name_ur, sku, base_price_minor, is_weighed, is_available, item_sort, tax_rate_id, tax_name, tax_rate_bps, tax_inclusive, default_course",
       )
       .eq("tenant_id", tenantId)
       .order("category_sort")
@@ -87,8 +122,10 @@ export async function loadPosMenu(tenantId: string): Promise<PosMenu> {
       .eq("is_available", true)
       .order("sort_order"),
     supabase.from("item_modifier_groups").select("item_id, group_id").eq("tenant_id", tenantId),
+    branchId ? loadBranchOverrides(supabase, tenantId, branchId) : Promise.resolve([] as BranchPriceRow[]),
   ]);
 
+  const overrideByItem = new Map(overrides.map((row) => [row.itemId, row]));
   const typedRows = (rows ?? []) as MenuRow[];
   const categories = new Map<string, PosMenuCategory>();
   const pricing: MenuPricingRow[] = [];
@@ -106,20 +143,24 @@ export async function loadPosMenu(tenantId: string): Promise<PosMenu> {
       name: row.item_name,
       nameUr: row.item_name_ur,
       sku: row.sku,
-      priceMinor: Number(row.base_price_minor),
+      priceMinor: effectivePriceFor(row.item_id, Number(row.base_price_minor), overrideByItem).priceMinor,
+      basePriceMinor: Number(row.base_price_minor),
+      priceSource: effectivePriceFor(row.item_id, Number(row.base_price_minor), overrideByItem).source,
       isWeighed: row.is_weighed,
       isAvailable: row.is_available,
       taxRateId: row.tax_rate_id,
       taxName: row.tax_name,
       taxRateBps: row.tax_rate_bps === null ? null : Number(row.tax_rate_bps),
       taxInclusive: row.tax_inclusive ?? true,
+      defaultCourse: Number(row.default_course ?? 1),
     });
     categories.set(row.category_id, category);
 
     pricing.push({
       itemId: row.item_id,
       name: row.item_name,
-      basePriceMinor: Number(row.base_price_minor),
+      // Server ki pricing bhi wahi qeemat use kare jo screen par hai.
+      basePriceMinor: effectivePriceFor(row.item_id, Number(row.base_price_minor), overrideByItem).priceMinor,
       taxRateId: row.tax_rate_id,
       taxName: row.tax_name,
       taxRateBps: row.tax_rate_bps === null ? null : Number(row.tax_rate_bps),
@@ -150,5 +191,20 @@ export async function loadPosMenu(tenantId: string): Promise<PosMenu> {
       })),
   }));
 
-  return { categories: [...categories.values()], modifierGroups, pricing };
+  return {
+    categories: [...categories.values()],
+    modifierGroups,
+    pricing,
+    branchPrices: branchId ? overrides.length : 0,
+  };
+}
+
+function effectivePriceFor(
+  itemId: string,
+  basePriceMinor: number,
+  overrides: Map<string, BranchPriceRow>,
+): { priceMinor: number; source: "override" | "base" } {
+  const override = overrides.get(itemId);
+  if (override) return { priceMinor: override.priceMinor, source: "override" };
+  return { priceMinor: basePriceMinor, source: "base" };
 }

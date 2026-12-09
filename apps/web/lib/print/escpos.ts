@@ -15,6 +15,8 @@ export const GS = "\x1d";
 /** 80mm kaghaz, font A — 42 columns. */
 export const RECEIPT_WIDTH = 42;
 
+import { pickReceiptText } from "./rtl";
+
 export type Align = "left" | "center" | "right";
 
 export type PrintLine = {
@@ -23,6 +25,11 @@ export type PrintLine = {
   bold?: boolean;
   /** Bara font (total ke liye). */
   double?: boolean;
+  /**
+   * Phase 58 — `raw` = text ko ASCII mein na badlein (Urdu bytes jaise hain waise
+   * jayein). Sirf tab set hota hai jab printer ka codepage 864 ho.
+   */
+  raw?: boolean;
 };
 
 export type ReceiptInput = {
@@ -32,7 +39,7 @@ export type ReceiptInput = {
   tableLabel?: string | null;
   createdAt: string;
   currencySymbol: string;
-  lines: { name: string; quantityMilli: number; totalMinor: number }[];
+  lines: { name: string; nameUr?: string | null; quantityMilli: number; totalMinor: number }[];
   subtotalMinor: number;
   discountMinor: number;
   serviceChargeMinor: number;
@@ -42,6 +49,10 @@ export type ReceiptInput = {
   changeMinor?: number;
   footer?: string | null;
   openDrawer?: boolean;
+  /** Phase 58 — receipt ki zubaan (urdu support sirf pc864 printer par). */
+  language?: "en" | "ur";
+  support?: "pc437" | "pc864";
+  footerUr?: string | null;
 };
 
 export type KotInput = {
@@ -51,6 +62,8 @@ export type KotInput = {
   createdAt: string;
   lines: {
     name: string;
+    /** Phase 60 — Urdu naam ka snapshot (kitchen par Urdu chhapti hai). */
+    nameUr?: string | null;
     quantityMilli: number;
     modifiers?: string[];
     notes?: string | null;
@@ -60,6 +73,9 @@ export type KotInput = {
   notes?: string | null;
   /** Sirf ye course print karein (Fire course ke waqt). */
   courseOnly?: number | null;
+  /** Phase 60 — KOT ki zubaan aur printer ka charset (receipt ki tarah). */
+  language?: "en" | "ur";
+  support?: "pc437" | "pc864";
 };
 
 /**
@@ -145,6 +161,7 @@ export function lineBytes(line: PrintLine): string {
   if (line.bold) out += `${ESC}E\x01`;
   if (line.double) out += `${GS}!\x11`;
 
+  // Phase 58 — `raw` lines (Urdu, codepage 864) jaise hain waise jate hain.
   out += `${line.text}\n`;
 
   if (line.double) out += `${GS}!\x00`;
@@ -157,7 +174,9 @@ export function lineBytes(line: PrintLine): string {
 export function buildReceipt(input: ReceiptInput, width = RECEIPT_WIDTH): string {
   const rule = "-".repeat(width);
   const parts: string[] = [`${ESC}@`]; // init
-  parts.push(`${ESC}t\x00`); // character set: PC437
+  // Phase 58 — pc864 (Arabic/Urdu) printer par PC437 set karna urdu bytes ko
+  // khaa jata hai, is liye code page sirf Latin printers par set hota hai.
+  if ((input.support ?? "pc437") !== "pc864") parts.push(`${ESC}t\x00`);
 
   const add = (line: PrintLine) => parts.push(lineBytes(line));
 
@@ -181,10 +200,27 @@ export function buildReceipt(input: ReceiptInput, width = RECEIPT_WIDTH): string
   });
   add({ text: rule });
 
+  const language = input.language ?? "en";
+  const support = input.support ?? "pc437";
+
   for (const line of input.lines) {
-    const left = `${qtyText(line.quantityMilli)} x ${line.name}`;
     const amount = moneyText(line.totalMinor, 2, input.currencySymbol);
-    for (const [index, row] of wrapText(padBetween(left, amount, width), width).entries()) {
+    const picked = pickReceiptText(
+      {
+        en: `${qtyText(line.quantityMilli)} x ${line.name}`,
+        ur: line.nameUr ? `${qtyText(line.quantityMilli)} x ${line.nameUr}` : null,
+      },
+      { language, support },
+    );
+
+    if (picked.hasUrdu) {
+      // Urdu line: printer right-aligned + raw bytes (toAscii se guzarna mana hai).
+      add({ text: picked.text, align: "right", raw: true });
+      add({ text: amount, align: "right" });
+      continue;
+    }
+
+    for (const [index, row] of wrapText(padBetween(picked.text, amount, width), width).entries()) {
       add({ text: row, align: index === 0 ? "left" : "right" });
     }
   }
@@ -217,7 +253,15 @@ export function buildReceipt(input: ReceiptInput, width = RECEIPT_WIDTH): string
   }
 
   add({ text: "" });
-  add({ text: input.footer ? toAscii(input.footer) : "Thank you", align: "center" });
+  const footerLine = pickReceiptText(
+    { en: input.footer || "Thank you", ur: input.footerUr ?? null },
+    { language, support },
+  );
+  add({
+    text: footerLine.hasUrdu ? footerLine.text : toAscii(footerLine.text),
+    align: "center",
+    raw: footerLine.hasUrdu,
+  });
   add({ text: "" });
   add({ text: "" });
 
@@ -248,10 +292,27 @@ export function buildKot(input: KotInput, width = RECEIPT_WIDTH): string {
   if (input.tableLabel) add({ text: `Table ${toAscii(input.tableLabel)}`, bold: true });
   add({ text: rule });
 
+  const kotLanguage = input.language ?? "en";
+  const kotSupport = input.support ?? "pc437";
+
   for (const line of input.lines) {
     if (input.courseOnly && (line.course ?? 1) !== input.courseOnly) continue;
 
     const course = line.course && line.course > 1 ? ` [C${line.course}${line.held ? " hold" : ""}]` : "";
+    const picked = pickReceiptText(
+      {
+        en: `${qtyText(line.quantityMilli)} x ${line.name}${course}`,
+        ur: line.nameUr ? `${qtyText(line.quantityMilli)} x ${line.nameUr}${course}` : null,
+      },
+      { language: kotLanguage, support: kotSupport },
+    );
+
+    if (picked.hasUrdu) {
+      // Urdu bytes ko ASCII mein na badlein — printer (pc864) khud shape karta hai.
+      add({ text: picked.text, raw: true, bold: true });
+      continue;
+    }
+
     add({ text: `${qtyText(line.quantityMilli)} x ${toAscii(line.name)}${course}`, bold: true });
 
     for (const modifier of line.modifiers ?? []) {

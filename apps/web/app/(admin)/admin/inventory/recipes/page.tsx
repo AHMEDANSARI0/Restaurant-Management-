@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/page-intro";
 import { resolveAdminScope } from "@/lib/reports/access";
 import { loadCosting, loadRecipe, loadStock } from "@/lib/inventory/data";
 import { foodCostTone, formatMoney, formatPercentFromBps } from "@/lib/inventory/format";
+import { costItems, summarizeCosting, DEFAULT_TARGET_FOOD_COST_BPS } from "@/lib/inventory/costing";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RecipeEditor } from "@/components/inventory/recipe-editor";
@@ -21,14 +22,67 @@ export default async function RecipesPage({
   const scope = await resolveAdminScope();
   if (!scope) redirect("/login?next=/admin/inventory/recipes");
 
-  const [costing, stock] = await Promise.all([loadCosting(scope.tenantId), loadStock(scope.branchId)]);
+  const [costingRaw, stock] = await Promise.all([loadCosting(scope.tenantId), loadStock(scope.branchId)]);
+  // Phase 60 — margin/food-cost ka hisaab pure lib se (UI aur CSV ek hi niyam).
+  const costing = costItems(
+    costingRaw.map((row) => ({
+      menuItemId: row.menuItemId,
+      itemName: row.itemName,
+      categoryName: row.categoryName,
+      priceMinor: row.priceMinor,
+      costMinor: row.costMinor,
+      hasRecipe: row.hasRecipe,
+    })),
+  );
+  const costingSummary = summarizeCosting(costing);
   const selected = costing.find((row) => row.menuItemId === item) ?? costing.find((row) => row.hasRecipe) ?? costing[0];
   const lines = selected ? await loadRecipe(scope.tenantId, selected.menuItemId) : [];
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <PageIntro icon="book" title={tr("Recipes")} hint={tr("Ek plate mein kitna maal lagta hai")} />
+        <a
+          href="/api/admin/inventory/export?report=costing"
+          className="inline-flex min-h-[36px] items-center rounded-md border px-3 text-sm"
+        >
+          CSV
+        </a>
+      </div>
+
+      {/* Phase 60 — costing ka khulasa: kaun se items mehange pad rahe hain */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Average food cost")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-2xl font-semibold tabular-nums">{formatPercentFromBps(costingSummary.averageFoodCostBps)}</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("Target")} {formatPercentFromBps(DEFAULT_TARGET_FOOD_COST_BPS)}
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Mehange items")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-2xl font-semibold tabular-nums">{costingSummary.bad}</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("Food cost 45% se zyada")} · {tr("dekhne wale")}: {costingSummary.watch}
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Recipe nahi")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-2xl font-semibold tabular-nums">{costingSummary.itemsWithoutRecipe}</p>
+            <p className="text-xs text-muted-foreground">{tr("In ka cost maloom nahi — recipe likhein.")}</p>
+          </CardContent>
+        </Card>
       </div>
 
       {ok && (
@@ -71,7 +125,14 @@ export default async function RecipesPage({
                             {formatPercentFromBps(row.foodCostBps)}
                           </Badge>
                         )}
-                        <span className="tabular-nums text-muted-foreground">{formatMoney(row.priceMinor)}</span>
+                        <span className="tabular-nums text-muted-foreground">
+                          {formatMoney(row.priceMinor)}
+                          {row.suggestedIncreaseBps > 0 ? (
+                            <span className="block text-xs text-destructive">
+                              {tr("barhayein")} {formatPercentFromBps(row.suggestedIncreaseBps)}
+                            </span>
+                          ) : null}
+                        </span>
                       </span>
                     </a>
                   </li>

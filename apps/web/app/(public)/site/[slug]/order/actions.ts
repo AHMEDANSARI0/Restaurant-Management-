@@ -4,18 +4,49 @@ import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { log } from "@/lib/logger";
 import { ORDER_ERRORS, orderErrorCode } from "@/lib/website/cart-server";
+import { phoneHash } from "@/lib/website/ordering";
 
-type CartInput = { itemId?: unknown; variantId?: unknown; quantity?: unknown }[];
 
-function parseCart(raw: string): { itemId: string; variantId: string | null; quantity: number }[] {
+type CartInputRow = {
+  itemId?: unknown;
+  variantId?: unknown;
+  quantity?: unknown;
+  modifierOptionIds?: unknown;
+  modifiers?: unknown;
+};
+
+function optionIdsOf(row: CartInputRow): string[] {
+  const raw = Array.isArray(row.modifierOptionIds)
+    ? row.modifierOptionIds
+    : Array.isArray(row.modifiers)
+      ? row.modifiers.map((modifier) =>
+          typeof modifier === "object" && modifier !== null
+            ? (modifier as Record<string, unknown>).optionId
+            : modifier,
+        )
+      : [];
+
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const value of raw) {
+    const id = String(value ?? "").trim();
+    if (!/^[0-9a-f-]{36}$/i.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out.slice(0, 20);
+}
+
+function parseCart(raw: string): { itemId: string; variantId: string | null; quantity: number; modifierOptionIds: string[] }[] {
   try {
-    const parsed = JSON.parse(raw) as CartInput;
+    const parsed = JSON.parse(raw) as CartInputRow[];
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .map((row) => ({
+      .map((row: CartInputRow) => ({
         itemId: String(row.itemId ?? ""),
         variantId: row.variantId ? String(row.variantId) : null,
         quantity: Math.max(1, Math.min(20, Number(row.quantity ?? 1))),
+        modifierOptionIds: optionIdsOf(row),
       }))
       .filter((row) => row.itemId);
   } catch {
@@ -32,6 +63,9 @@ export async function placeSiteOrderAction(formData: FormData): Promise<void> {
   const area = String(formData.get("area") ?? "").trim().slice(0, 60);
   const address = String(formData.get("address") ?? "").trim().slice(0, 240);
   const notes = String(formData.get("notes") ?? "").trim().slice(0, 240);
+  const requestedFor = String(formData.get("requestedFor") ?? "").trim();
+  const otpChallengeId = String(formData.get("otpChallengeId") ?? "").trim();
+  const otpCode = String(formData.get("otpCode") ?? "").trim();
   const items = parseCart(String(formData.get("cart") ?? "[]"));
 
   const back = `/site/${slug}/order`;
@@ -66,6 +100,10 @@ export async function placeSiteOrderAction(formData: FormData): Promise<void> {
       area,
       address,
       notes,
+      requested_for: requestedFor || null,
+      otp_challenge_id: otpChallengeId || null,
+      otp_code: otpCode || null,
+      phone_hash: otpChallengeId ? phoneHash(phone) : null,
       items,
     },
   });
@@ -73,6 +111,14 @@ export async function placeSiteOrderAction(formData: FormData): Promise<void> {
   if (error || !data) {
     log("warn", "site.order.failed", { error: error?.message });
     const message = (error?.message ?? "").toLowerCase();
+    if (message.includes("otp is required")) redirect(`${back}?error=otp`);
+    if (message.includes("otp code is wrong")) redirect(`${back}?error=otp_wrong`);
+    if (message.includes("otp code expired")) redirect(`${back}?error=otp_expired`);
+    if (message.includes("otp code already used")) redirect(`${back}?error=otp_used`);
+    if (message.includes("another number")) redirect(`${back}?error=otp_phone`);
+    if (message.includes("too many otp attempts")) redirect(`${back}?error=otp_attempts`);
+    if (message.includes("requested time is in the past")) redirect(`${back}?error=slot_past`);
+    if (message.includes("requested time is too far")) redirect(`${back}?error=slot_far`);
     const matched = ORDER_ERRORS.find((needle) => message.includes(needle));
     redirect(`${back}?error=${orderErrorCode(matched ?? message)}`);
   }

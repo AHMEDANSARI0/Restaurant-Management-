@@ -17,6 +17,8 @@ import {
 
 export type AppliedDiscount =
   | { type: "coupon"; code: string; label: string; discountMinor: number }
+  /** Phase 58 — deal/consom; discount server ne di thi, yahan sirf dikh rahi hai. */
+  | { type: "deal"; dealId: string; label: string; discountMinor: number }
   | { type: "manual"; label: string; discountMinor: number; valueType: "percent" | "amount"; value: number; reason: string };
 
 type Props = {

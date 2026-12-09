@@ -75,9 +75,15 @@ export async function middleware(request: NextRequest) {
   requestHeaders.set("x-nonce", nonce);
   if (tenantSlug) requestHeaders.set("x-tenant-slug", tenantSlug);
 
+  // Dev mein Next ka HMR/webpack runtime `eval` use karta hai. Agar usay rok dein to
+  // React hydrate hi nahi hota — page dikhta hai magar har click bekar (POS par
+  // "item add nahi hota" wali shikayat isi wajah se thi). Production bundle eval
+  // nahi karta, is liye wahan CSP sakht hi rehti hai.
+  const devEval = process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'";
+
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'`,
+    `script-src 'self' 'nonce-${nonce}'${devEval}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",

@@ -28,7 +28,7 @@ export default async function KdsPage() {
   const tr = await getTr();
 
   return (
-    <main className="flex h-screen flex-col">
+    <main className="surface-pos flex h-screen flex-col">
       <header className="flex items-center justify-between border-b px-4 py-2">
         <h1 className="font-heading text-lg font-semibold">{tr("Kitchen display")}</h1>
         <nav className="flex items-center gap-3 text-sm">

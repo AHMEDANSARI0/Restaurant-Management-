@@ -9,8 +9,13 @@ import { error as logError } from "@/lib/logger";
 import { apiTr } from "@/lib/i18n/api";
 import { notifyRefund } from "@/lib/notifications/events";
 import { originGuard } from "@/lib/http/origin";
-
-const MANAGER_ROLES = new Set(["owner", "manager"]);
+import { requireSensitive } from "@/lib/auth/permission-service";
+import { PermissionDeniedError } from "@/lib/auth/permissions";
+import { loadSecuritySettings } from "@/lib/auth/security-settings";
+import { idleState } from "@/lib/auth/idle";
+import { ipFromHeaders } from "@/lib/security/events";
+import { createHash } from "node:crypto";
+import { overrideDecision } from "@/lib/auth/override-policy";
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const csrf = originGuard(request);
@@ -25,10 +30,39 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  if (!MANAGER_ROLES.has(session.role)) {
+  // Phase 57 — role ke bajaye permission (role_permissions se, DB sach).
+  // Tenant apne role bana sake, aur har mana hone par security event likha jaye.
+  try {
+    await requireSensitive({
+      tenantId: session.tenantId,
+      role: session.role,
+      profileId: session.profileId,
+      branchId: session.branchId,
+      action: "refund",
+      ip: ipFromHeaders(request.headers),
+    });
+  } catch (err) {
+    if (err instanceof PermissionDeniedError) {
+      return NextResponse.json(
+        { error: "forbidden", message: tr("Refund sirf manager ya owner kar sakta hai.") },
+        { status: 403 },
+      );
+    }
+    throw err;
+  }
+
+  // Phase 57 — idle session se paisa wapas nahi hota: pehle PIN dobara.
+  const security = await loadSecuritySettings(session.tenantId);
+  if (
+    idleState({
+      lastActivity: session.lastActivity,
+      now: Date.now(),
+      idleMinutes: security.idleMinutes,
+    }) === "locked"
+  ) {
     return NextResponse.json(
-      { error: "manager_only", message: tr("Refund sirf manager ya owner kar sakta hai.") },
-      { status: 403 },
+      { error: "idle_expired", message: tr("The session timed out — enter the PIN again.") },
+      { status: 401 },
     );
   }
 
@@ -46,6 +80,52 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   const input = parsed.data;
   const supabase = createAdminClient();
+
+  // Phase 58 — limit se zyada refund par manager ka one-time token.
+  // (Manager khud karta hai to `manager_role` — token ki zaroorat nahi.)
+  const approval = overrideDecision({
+    action: "refund",
+    role: session.role,
+    amountMinor: input.amountMinor,
+  });
+
+  if (approval.needsApproval) {
+    if (!input.overrideToken) {
+      return NextResponse.json(
+        {
+          error: "manager_approval_required",
+          reason: approval.reason,
+          message: tr("This refund needs a manager PIN."),
+        },
+        { status: 403 },
+      );
+    }
+
+    const tokenHash = createHash("sha256").update(input.overrideToken).digest("hex");
+    const { data: consumed, error: consumeError } = await supabase.rpc("consume_manager_override", {
+      p_payload: {
+        tenant_id: session.tenantId,
+        token_hash: tokenHash,
+        action: "refund",
+        order_id: input.orderId,
+      },
+    });
+
+    if (consumeError) {
+      logError("pos.refund.override_failed", { error: consumeError.message });
+      return NextResponse.json({ error: "override_failed" }, { status: 500 });
+    }
+
+    if (consumed !== true) {
+      return NextResponse.json(
+        {
+          error: "override_invalid",
+          message: tr("That manager approval has expired or was already used."),
+        },
+        { status: 403 },
+      );
+    }
+  }
 
   const { data: order } = await supabase
     .from("orders")
